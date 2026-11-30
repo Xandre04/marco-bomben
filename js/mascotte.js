@@ -58,7 +58,7 @@ export async function mount(stage, opts = {}) {
   fig.updateMatrixWorld(true); const floorY = new THREE.Box3().setFromObject(model).min.y;
   // occhi: perno al centro per il battito; pupille staccate dall'anello nero e mobili
   const eyes = [];
-  for (const name of ['occhio_grande', 'occhio_lato', 'occhio_piccolo']) {
+  for (const name of ['occhio_grande', 'occhio_lato']) {
     const node = model.getObjectByName(name); if (!node) continue;
     const ms = []; node.traverse(m => { if (m.isMesh) ms.push(m); });
     const bb = new THREE.Box3(); for (const m of ms) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox); }
