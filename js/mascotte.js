@@ -19,21 +19,36 @@ export async function mount(stage, opts = {}) {
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.4;
+  scene.environmentIntensity = 0.45;
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
   camera.position.set(-0.08, 0.05, 5.4);
   camera.lookAt(-0.08, -0.28, 0);
 
-  const key = new THREE.DirectionalLight(0xffffff, 1.35); key.position.set(-2.5, 3.5, 5); scene.add(key);
-  const fill = new THREE.DirectionalLight(0xfff0f6, 0.45); fill.position.set(3, 0.5, 4); scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.7); rim.position.set(2, 3, -4); scene.add(rim);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8c8d8, 0.5));
+  // luce da studio morbida: chiave calda, riempimento lilla come lo sfondo, controluce rosato
+  const key = new THREE.DirectionalLight(0xfff2e8, 1.9); key.position.set(-3.2, 3.6, 3.8); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xe4d8ff, 0.3); fill.position.set(3.5, 0.2, 3); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffe2f0, 1.5); rim.position.set(2.5, 3, -4); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xfff6fb, 0xa890bc, 0.35));
 
   const toy = new THREE.Group(); scene.add(toy);
   const fig = new THREE.Group(); toy.add(fig);
   const bodyPivot = new THREE.Group(); fig.add(bodyPivot);
   const model = gltf.scene; bodyPivot.add(model);
-  model.traverse(o => { if (o.isMesh) { o.material.side = THREE.FrontSide; if (o.material.map) o.material.map.anisotropy = 4; } });
+  // vinile satinato: base opaca morbida, velo di sheen e una vernice leggera che prende i riflessi
+  const vinyl = new Map();
+  model.traverse(o => {
+    if (!o.isMesh) return;
+    const m0 = o.material;
+    if (m0.map) {
+      let m = vinyl.get(m0);
+      if (!m) {
+        m = new THREE.MeshPhysicalMaterial({ map: m0.map, roughness: 0.5, metalness: 0, sheen: 0.45, sheenRoughness: 0.55, sheenColor: new THREE.Color(0xffe6f0), clearcoat: 0.18, clearcoatRoughness: 0.32, specularIntensity: 0.6 });
+        m.name = m0.name; m0.map.anisotropy = 4; vinyl.set(m0, m);
+      }
+      o.material = m;
+    }
+    o.material.side = THREE.FrontSide;
+  });
   // piedi a y=0, alto ~2.22: lo porto alla scala della scena precedente (alto ~1.9, centrato)
   const S = 0.86; model.scale.setScalar(S);
   const box0 = new THREE.Box3().setFromObject(model); const c0 = box0.getCenter(new THREE.Vector3());
