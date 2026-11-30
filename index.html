@@ -426,7 +426,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   transform:translate(calc((var(--c) - .25)*var(--tw)),calc((var(--r) - .25)*var(--th)));transition:transform .38s cubic-bezier(.3,1.35,.5,1),filter .25s;will-change:transform;
   filter:drop-shadow(0 0 .7px rgba(0,0,0,.95)) drop-shadow(0 3px 4px rgba(0,0,0,.35))}
 /* il pezzo: la tela ritagliata con linguette e incastri, la zona da toccare è solo il centro */
-.pz-t i{position:absolute;inset:0;background:var(--img) no-repeat;background-size:var(--bw) var(--bh);background-position:calc((.25 - var(--pc))*var(--tw)) calc((.25 - var(--pr))*var(--th));-webkit-mask:var(--sh) 0 0/100% 100% no-repeat;mask:var(--sh) 0 0/100% 100% no-repeat;transition:filter .2s}
+.pz-t i{position:absolute;inset:0;background:var(--img) no-repeat;background-size:var(--iw,var(--bw)) var(--ih,var(--bh));background-position:calc((.25 - var(--pc))*var(--tw) - var(--ox,0px)) calc((.25 - var(--pr))*var(--th) - var(--oy,0px));-webkit-mask:var(--sh) 0 0/100% 100% no-repeat;mask:var(--sh) 0 0/100% 100% no-repeat;transition:filter .2s}
 .pz-t b{position:absolute;left:16.667%;top:16.667%;width:66.667%;height:66.667%;pointer-events:auto;cursor:grab;touch-action:none}
 .pz-t:focus-visible{outline:0!important}.pz-t:focus-visible i{filter:brightness(1.15)}.pz-t:focus-visible{z-index:3;filter:drop-shadow(0 0 2px var(--pink)) drop-shadow(0 0 2px var(--pink))}
 .pz-t.sel{z-index:2;filter:drop-shadow(0 0 2px var(--glow,var(--pink))) drop-shadow(0 0 2px var(--glow,var(--pink))) drop-shadow(0 0 8px var(--glow,var(--pink)))}
@@ -436,8 +436,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @keyframes pzok{40%{filter:brightness(1.35)}}
 .pz-board.won .pz-t{filter:none}.pz-board.won .pz-t b{cursor:default}
 .pz-board.won .pz-ghost{opacity:1;transition-delay:.35s}
-.pz-ghost{position:absolute;inset:0;background:var(--img) 0 0/100% 100%;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}
-.pz-board.peek .pz-ghost{opacity:1}
+.pz-ghost{position:absolute;inset:0;background:var(--img) calc(-1*var(--ox,0px)) calc(-1*var(--oy,0px))/var(--iw,100%) var(--ih,100%) no-repeat;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}
+.pz-board.spia .pz-ghost{opacity:1}
 .pz-sheen{position:absolute;inset:0;z-index:7;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%) -150% 0/250% 100% no-repeat;opacity:0}
 .pz-board.won .pz-sheen{animation:pzsheen 1.1s .25s ease-out}
 @keyframes pzsheen{0%{opacity:1;background-position:150% 0}100%{opacity:1;background-position:-150% 0}}
@@ -633,7 +633,8 @@ addEventListener('resize',()=>requestAnimationFrame(fitAll));
 // pausa tra le opere: una tela tagliata a pezzi da rimettere insieme
 (function(){const AFTER=4,sec=document.createElement('section');sec.className='pausa';sec.id='pausa';sec.setAttribute('aria-labelledby','pz-t');
  // tele adatte: niente tonda e niente troppo stretta
- const pool=[5,6,1,7,2,9,11,8,12,10].map(n=>({n,w:n<=works.length?works[n-1]:extra[n-works.length-1]})).filter(o=>o.w&&!o.w.mostra);
+ // solo tele fotografate dritte e ritagliate sul bordo; cr = quanto togliere ai lati [su,destra,giù,sinistra] per non avere muro o cornice
+ const pool=[{n:5,cr:[0,0,.016,0]},{n:6},{n:1,cr:[0,.012,0,0]},{n:7},{n:2,cr:[0,.012,0,0]}].map(o=>({...o,cr:o.cr||[0,0,0,0],w:works[o.n-1]}));
  sec.innerHTML=`<div class="aura" aria-hidden="true"></div><div class="pz-in">
   <div class="pz-head"><span class="pz-tag">Pausa ✺</span><h3 id="pz-t">Rimetti insieme <span id="pz-name"></span></h3></div><p class="pz-how" id="pz-how">Trascina un pezzo sopra un altro per scambiarli, oppure tocca due pezzi uno dopo l'altro.</p>
   <div class="pz-box" id="pz-box"><div class="pz-board" id="pz-board" role="group" aria-label="Puzzle"></div></div>
@@ -645,7 +646,9 @@ addEventListener('resize',()=>requestAnimationFrame(fitAll));
  let N=3,pi=0,img=null,ratio=1,tiles=[],pos=[],moves=0,sel=null,won=false,started=false,loaded=false,goBtn=null;
  const vib=ms=>navigator.vibrate&&navigator.vibrate(ms);
  function fit(){if(!img)return;const mob=matchMedia('(max-width:900px)').matches,W=box.clientWidth,H=mob?Math.min(innerHeight*.62,W/ratio):box.clientHeight;
-  let w=W,h=W/ratio;if(h>H){h=H;w=H*ratio}board.style.setProperty('--bw',Math.floor(w)+'px');board.style.setProperty('--bh',Math.floor(h)+'px')}
+  let w=W,h=W/ratio;if(h>H){h=H;w=H*ratio}w=Math.floor(w);h=Math.floor(h);board.style.setProperty('--bw',w+'px');board.style.setProperty('--bh',h+'px');
+  // il ritaglio: l'immagine intera è più grande del tabellone e spostata quanto basta a nascondere i bordi
+  const [ct,cr,cb,cl]=pool[pi].cr,iw=w/(1-cl-cr),ih=h/(1-ct-cb);board.style.setProperty('--iw',iw+'px');board.style.setProperty('--ih',ih+'px');board.style.setProperty('--ox',cl*iw+'px');board.style.setProperty('--oy',ct*ih+'px')}
  const place=(t,cell)=>{t.style.setProperty('--c',cell%N);t.style.setProperty('--r',Math.floor(cell/N))};
  const okCount=()=>pos.filter((c,k)=>c===k).length;
  const stat=()=>{mvEl.textContent=moves;okEl.textContent=`${okCount()}/${N*N}`};
@@ -696,14 +699,14 @@ addEventListener('resize',()=>requestAnimationFrame(fitAll));
   t.addEventListener('click',e=>{if(e.detail===0)return;e.preventDefault()})}
  function load(i,thenMix){pi=(i+pool.length)%pool.length;const o=pool[pi],src=`img/opera${o.n}-grande.${o.w.x}`,im=new Image();
   $('pz-name').textContent=o.w.t;board.setAttribute('aria-label',`Puzzle di ${o.w.t}, ${N*N} pezzi`);
-  im.onload=()=>{img=im;ratio=im.naturalWidth/im.naturalHeight;board.style.setProperty('--img',`url("${src}")`);fit();build();
+  im.onload=()=>{img=im;const [ct,cr,cb,cl]=o.cr;ratio=im.naturalWidth*(1-cl-cr)/(im.naturalHeight*(1-ct-cb));board.style.setProperty('--img',`url("${src}")`);fit();build();
    const g=glowOf(im);if(g)sec.style.setProperty('--glow',css(g));if(thenMix)setTimeout(shuffle,reduce?0:650)};im.src=src}
  $('pz-mix').onclick=()=>{if(!started){started=true}shuffle()};
  $('pz-next').onclick=()=>{started=true;load(pi+1,true)};
  sec.querySelectorAll('.pz-seg button').forEach(b=>b.onclick=()=>{N=+b.dataset.n;sec.querySelectorAll('.pz-seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));started=true;build();setTimeout(shuffle,reduce?0:350)});
- const pk=$('pz-peek'),peek=v=>e=>{e.preventDefault();board.classList.toggle('peek',v)};
+ const pk=$('pz-peek'),peek=v=>e=>{e.preventDefault();board.classList.toggle('spia',v)};
  pk.addEventListener('pointerdown',peek(true));['pointerup','pointerleave','pointercancel'].forEach(ev=>pk.addEventListener(ev,peek(false)));
- pk.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')board.classList.add('peek')});pk.addEventListener('keyup',()=>board.classList.remove('peek'));pk.addEventListener('contextmenu',e=>e.preventDefault());
+ pk.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')board.classList.add('spia')});pk.addEventListener('keyup',()=>board.classList.remove('spia'));pk.addEventListener('contextmenu',e=>e.preventDefault());
  addEventListener('resize',()=>requestAnimationFrame(fit));
  // la tela arriva intera e si rompe in pezzi quando la guardi
  new IntersectionObserver((es,io)=>{if(!es[0].isIntersecting)return;io.disconnect();loaded=true;load(0,false)},{rootMargin:'900px 0px'}).observe(sec);
