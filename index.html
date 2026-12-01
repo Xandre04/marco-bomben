@@ -492,7 +492,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <section id="indice"><div class="wrap">
  <div class="top"><h2 class="big">Tutte e sette</h2><p>Tocca una tela per tornarci. Oppure apri la parete: altre sei opere, la sera della mostra, tutte le foto e i video.<br><button class="pill openwall" type="button" id="openwall2" style="color:#fff">Apri la parete ⊞</button></p></div>
  <div class="index" id="index"></div>
- <div class="more"><div class="top"><h3 class="big2">E non solo sette</h3><p>Altre tele viste alla mostra e una bottiglia dipinta a mano. Tocca per aprirle.</p></div><div class="altre" id="altre"></div></div>
+ <div class="more"><div class="top"><h3 class="big2">E non solo sette</h3><p>Altre tele viste alla mostra, una bottiglia dipinta a mano e i video: lo studio, gli oggetti, i muri. Tocca per aprirli.</p></div><div class="altre" id="altre"></div></div>
 </div></section>
 
 <section id="marco"><div class="wrap marco">
@@ -585,8 +585,12 @@ const extra=[
  {t:"Opera X",m:"Spray e acrilico su tela",d:2,x:"jpg",p:"Forme da graffito che si incastrano e gocciolano: arancio, blu petrolio e un occhio che ti fissa.",alt:"Forme arancio, blu e grigie con colature e contorni neri"},
  {t:"Opera XI",m:"Acrilico e spray su tela",d:2,x:"jpg",p:"Una sola bolla arancio, enorme, che sembra spingere fuori dalla tela.",alt:"Grande forma lucida arancio con riflesso bianco e contorno blu"},
  {t:"Opera XII",m:"Tecnica mista su tela",d:2,x:"jpg",p:"Il colore cade in verticale: pesca, magenta e viola che colano su un fondo bianco.",alt:"Forme pesca, magenta e viola con lunghe colature verticali"},
- {t:"Opera XIII",m:"Acrilico e spray su bottiglia",d:2,x:"jpg",p:"La pittura esce dalla tela: una bottiglia magnum dipinta a mano, giro dopo giro.",alt:"Bottiglia magnum dipinta a mano con forme geometriche colorate",vids:["0011-04","0011-05","0011-06","0011-07"]},
- {t:"La mostra",mostra:1,m:"Banca Mediolanum, Azzano Decimo",p:"La sera dell'apertura e le sale con le tele appese.",alt:"Foto dalla mostra",ph:["0005-01", "0005-02", "0005-04", "0005-05", "0005-06", "0005-08", "0005-09", "0005-10", "0005-11", "0005-13", "0005-14", "0005-15", "0005-16", "0005-17", "0005-18", "0005-19"],vids:["0005-03","0005-07","0005-12"]}];
+ {t:"Opera XIII",m:"Acrilico e spray su bottiglia",d:2,x:"jpg",p:"La pittura esce dalla tela: una bottiglia magnum dipinta a mano, giro dopo giro.",alt:"Bottiglia magnum dipinta a mano con forme geometriche colorate",vids:["0011-04","0011-05","0011-06","0011-07","0011-08"]},
+ {t:"La mostra",mostra:1,m:"Banca Mediolanum, Azzano Decimo",p:"La sera dell'apertura e le sale con le tele appese.",alt:"Foto dalla mostra",ph:["0005-01", "0005-02", "0005-04", "0005-05", "0005-06", "0005-08", "0005-09", "0005-10", "0005-11", "0005-13", "0005-14", "0005-15", "0005-16", "0005-17", "0005-18", "0005-19"],vids:["0005-03","0005-07","0005-12","0005-20","0005-21","0005-22"]},
+ {t:"Tele nuove",grp:1,m:"Dallo studio, 2026",p:"Le ultime tele appena finite: prima il dettaglio, poi un passo indietro.",alt:"Video delle tele nuove",vids:["0015-01","0015-02","0015-03","0015-04"]},
+ {t:"Oggetti dipinti",grp:1,m:"Caschi, chitarre, skate, carrozzerie",p:"La stessa mano delle tele, su tutto quello che gira, si indossa o si suona.",alt:"Video degli oggetti dipinti",vids:["0013-01","0013-04","0013-06","0013-08","0013-02","0013-05","0013-07","0013-09","0013-03","0013-10","0013-11","0013-12"]},
+ {t:"Muri e chioschi",grp:1,m:"Pittura murale e spray",p:"Quando la tela diventa una parete, o un chiosco intero.",alt:"Video dei muri dipinti",vids:["0014-01","0014-02","0014-03","0014-04","0014-05","0014-06"]},
+ {t:"In studio",grp:1,m:"Spray, pennarelli, aerografo",p:"Come nasce un lavoro: la bomboletta, il pennarello, la lucidatura.",alt:"Video di Marco al lavoro",vids:["0012-01","0012-02","0012-03","0012-04","0012-05","0012-06"]}];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // scorrimento morbido: la rotella scorre con inerzia, il dito resta nativo
 let lenis=null;if(!reduce&&window.Lenis&&window.gsap){lenis=new Lenis({duration:1.3,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),wheelMultiplier:.9,anchors:{duration:1.6}});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop()}
@@ -906,18 +910,22 @@ document.fonts.ready.then(()=>entered).then(()=>requestAnimationFrame(stage));
 // visore: tutte le immagini di tutte le tele in fila, zoom, frecce, swipe
 const lb=document.getElementById('lb'),li=document.getElementById('lb-img'),th=document.getElementById('lb-th'),lm=document.getElementById('lb-main');
 const seq=[];[...works,...extra].forEach((w,i)=>{const n=i+1;
- if(!w.mostra){seq.push({w,n,k:0,c:'tela',src:`img/opera${n}-grande.${w.x}`,th:`img/th/opera${n}-grande.jpg`});for(let k=1;k<=w.d;k++)seq.push({w,n,k,c:'det',src:`img/opera${n}-dettaglio${k}.jpg`,th:`img/th/opera${n}-dettaglio${k}.jpg`})}
+ if(!w.mostra&&!w.grp){seq.push({w,n,k:0,c:'tela',src:`img/opera${n}-grande.${w.x}`,th:`img/th/opera${n}-grande.jpg`});for(let k=1;k<=w.d;k++)seq.push({w,n,k,c:'det',src:`img/opera${n}-dettaglio${k}.jpg`,th:`img/th/opera${n}-dettaglio${k}.jpg`})}
  (ph[n]||w.ph||[]).forEach((g,q)=>seq.push({w,n,k:'f'+(q+1),q:q+1,c:'foto',src:`img/g/${g}.jpg`,th:`img/g/th/${g}.jpg`}));
  (w.vids||[]).forEach((v,q)=>seq.push({w,n,k:'v'+(q+1),q:q+1,c:'video',src:`img/g/th/v${v}.jpg`,th:`img/g/th/v${v}.jpg`,v:`vid/${v}.mp4`}))});
-const glowOfN=n=>{const e=document.getElementById('opera-'+n);return e?e.style.getPropertyValue('--glow'):''},nameOf=it=>it.w.mostra?it.w.t:`${pad(it.n)} ${it.w.t}`;
+const glowOfN=n=>{const e=document.getElementById('opera-'+n);return e?e.style.getPropertyValue('--glow'):''},nameOf=it=>it.w.mostra||it.w.grp?it.w.t:`${pad(it.n)} ${it.w.t}`;
 const lv=document.getElementById('lb-v');
 // a tutto schermo i video arrivano in alta qualità (vid/hd), tranne con il risparmio dati attivo
 const lvHD=!(navigator.connection&&navigator.connection.saveData);
 // altre opere: le tele della mostra e la bottiglia, aperte nel visore
 (function(){const box=document.getElementById('altre');if(!box)return;
- extra.forEach((w,i)=>{if(w.mostra)return;const n=works.length+i+1,j=seq.findIndex(o=>o.n===n&&o.c==='tela'),b=document.createElement('button');b.type='button';
+ extra.forEach((w,i)=>{if(w.mostra||w.grp)return;const n=works.length+i+1,j=seq.findIndex(o=>o.n===n&&o.c==='tela'),b=document.createElement('button');b.type='button';
   const vid=w.vids&&w.vids[2];
   b.innerHTML=`<span class="th">${vid?`<video muted loop playsinline preload="none" poster="img/th/opera${n}-grande.jpg" data-src="vid/${vid}.mp4"></video>`:`<img src="img/th/opera${n}-grande.jpg" alt="${w.alt}" loading="lazy">`}</span>${vid?'<i class="tag">Oggetto</i>':''}<b>${pad(n)} ${w.t}</b><span>${w.m}</span>`;
+  b.onclick=()=>openAt(j);box.appendChild(b)});
+ // gruppi di video (studio, oggetti, muri, tele nuove): una scheda che si apre sul primo video
+ extra.forEach((w,i)=>{if(!w.grp)return;const n=works.length+i+1,j=seq.findIndex(o=>o.n===n&&o.c==='video'),v0=w.vids[0],b=document.createElement('button');b.type='button';
+  b.innerHTML=`<span class="th"><video muted loop playsinline preload="none" poster="img/g/th/v${v0}.jpg" data-src="vid/${v0}.mp4" aria-label="${w.alt}"></video></span><i class="tag">${w.vids.length} video</i><b>${w.t}</b><span>${w.m}</span>`;
   b.onclick=()=>openAt(j);box.appendChild(b)});
  if(window.gsap&&!reduce&&window.ScrollTrigger)gsap.from('.altre button',{y:50,opacity:0,duration:.6,ease:'power3.out',stagger:.06,scrollTrigger:{trigger:'.altre',start:'top 88%',once:true}});
  // i video partono solo quando li vedi
