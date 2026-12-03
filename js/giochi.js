@@ -99,16 +99,17 @@ function splash(el,cols){if(!window.gsap||reduce)return;const r=el.getBoundingCl
 
 /* ───────── 2 · di che tela è? ───────── */
 (function(){const sec=$('dettaglio'),shot=$('qz-shot'),im=$('qz-img'),opts=$('qz-opts'),nEl=$('qz-n'),scEl=$('qz-sc'),stEl=$('qz-st'),dots=$('qz-dots'),recEl=$('qz-rec'),boxEl=$('qz-box');
- const ROUNDS=10;let rounds=[],r=0,score=0,streak=0,best=0;
+ // solo le sette tele fotografate dritte e intere: le altre (muro intorno, foto storte, la bottiglia) si riconoscono male
+ const QW=works.slice(0,7),ROUNDS=10;let rounds=[],r=0,score=0,streak=0,best=0;
  const showRec=()=>{const b=store.get('qz.best');recEl.innerHTML=b!=null?`Il tuo record: <b>${b}/${ROUNDS}</b>`:''};
- function start(){rounds=shuffled(works).slice(0,ROUNDS).map(w=>({n:w.n,k:1+Math.floor(Math.random()*w.det),res:null}));r=0;score=0;streak=0;best=0;
+ function start(){rounds=shuffled(QW.flatMap(w=>Array.from({length:w.det},(_,i)=>({n:w.n,k:i+1,res:null})))).slice(0,ROUNDS);r=0;score=0;streak=0;best=0;
   boxEl.innerHTML='';boxEl.append(shot,opts);dots.innerHTML=rounds.map(()=>'<i></i>').join('');scEl.textContent=0;stEl.textContent=0;showRec();show()}
  function show(){const q=rounds[r];nEl.textContent=`${r+1} di ${ROUNDS}`;[...dots.children].forEach((d,i)=>d.classList.toggle('now',i===r));
   im.classList.remove('in');im.style.opacity=0;const src=`img/opera${q.n}-dettaglio${q.k}.jpg`,pre=new Image();
   pre.onload=()=>{im.src=src;im.alt=`Un dettaglio da vicino di una tela di Marco`;void im.offsetWidth;im.style.opacity=1;im.classList.add('in')};pre.src=src;tint(sec,src);
   // la prossima la scarico già
   const nx=rounds[r+1];if(nx)new Image().src=`img/opera${nx.n}-dettaglio${nx.k}.jpg`;
-  const choices=shuffled([q.n,...shuffled(works.filter(w=>w.n!==q.n)).slice(0,3).map(w=>w.n)]);
+  const choices=shuffled([q.n,...shuffled(QW.filter(w=>w.n!==q.n)).slice(0,3).map(w=>w.n)]);
   opts.removeAttribute('aria-busy');opts.innerHTML='';
   choices.forEach(n=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<img src="${thumb(n)}" alt="" loading="lazy"><span>${works[n-1].t}</span>`;b.onclick=()=>answer(b,n);b.dataset.n=n;opts.appendChild(b)})}
  function answer(b,n){const q=rounds[r];if(q.res!==null)return;const ok=n===q.n;q.res=ok;opts.setAttribute('aria-busy','true');
