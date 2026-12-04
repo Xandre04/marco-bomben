@@ -330,9 +330,46 @@ footer .wrap:not(.priv){display:flex;justify-content:space-between;gap:var(--s2)
 @media (max-width:900px){
  .mb-pswp .pswp__top-bar{height:64px}
  .mb-pswp .pswp__mb-foot{grid-template-columns:1fr;justify-items:center;text-align:center;gap:10px}.mb-pswp .mb-d{display:none}.mb-pswp .ask{justify-self:center}
- .mb-pswp .pv{padding:64px 0 136px}
+ .mb-pswp .pv{padding:64px 0 150px}
  .mb-pswp .pswp__button--arrow{width:44px;height:44px;margin-top:-22px}
 }
+/* sul tuo muro: la tela in realtà aumentata */
+@media (min-width:901px){.mb-pswp .pswp__mb-foot{grid-template-columns:minmax(0,1fr) minmax(0,auto) max-content}}
+@media (min-width:901px) and (max-width:1280px){.mb-pswp .pswp__mb-foot{grid-template-columns:minmax(0,1fr) max-content}.mb-pswp .mb-d{display:none}.mb-pswp .mb-th{justify-self:start}}
+.ar-qr[hidden]{display:none!important}
+.mb-pswp .mb-act{justify-self:end;display:flex;align-items:center;gap:var(--s3)}.mb-pswp .mb-act .ask{white-space:nowrap}
+.arb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;background:var(--glow,var(--pink));color:var(--ink);font:800 var(--t-s)/1 var(--display);white-space:nowrap;box-shadow:3px 3px 0 #fff;transition:transform .32s cubic-bezier(.3,1.7,.5,1),box-shadow .15s}
+.arb .ic{width:20px;height:20px}
+.arb[hidden]{display:none}
+@media (hover:hover){.arb:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #fff}}
+.arb:active{transform:scale(.94);box-shadow:1px 1px 0 #fff}
+.arb:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.arb.hint{animation:arhint 1.4s cubic-bezier(.3,1.7,.5,1) 3}
+@keyframes arhint{0%,100%{transform:none}30%{transform:scale(1.12) rotate(-3deg)}55%{transform:scale(.97)}}
+#ardlg{border:0;padding:0;margin:auto;width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--wall);color:var(--ink);box-shadow:8px 8px 0 var(--glow,var(--pink));font-family:var(--display);overflow:auto}
+#ardlg[open]{display:grid;grid-template-columns:1.15fr 1fr}
+#ardlg::backdrop{background:rgba(11,11,11,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#ardlg .ar-x{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;background:var(--wall);transition:background .15s,transform .32s cubic-bezier(.3,1.7,.5,1)}
+#ardlg .ar-x:hover{background:var(--glow,var(--pink))}#ardlg .ar-x:active{transform:scale(.92)}#ardlg .ar-x:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#ardlg .ar-x .ic{width:20px;height:20px}
+/* stanza in scala: --u è un centimetro (320 cm di muro), divano da 210 cm, tela appesa 25 cm sopra lo schienale */
+.ar-room{position:relative;min-height:340px;background:linear-gradient(#f4f1eb,#e6e1d8);overflow:hidden;container-type:size}
+.ar-room>*{--u:calc(100cqw / 320)}
+.ar-room .ar-floor{position:absolute;left:0;right:0;bottom:0;height:calc(20 * var(--u));background:linear-gradient(#d6cfc2,#c9c0b1);border-top:2px solid #0a0a0a}
+.ar-room .ar-sofa{position:absolute;left:50%;bottom:calc(14 * var(--u));width:calc(210 * var(--u));transform:translateX(-50%);display:block}
+.ar-room .ar-pic{position:absolute;left:50%;bottom:calc((14 + 88 + 25) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u));transform:translateX(-50%);box-shadow:0 2px 0 rgba(0,0,0,.25),6px 14px 22px rgba(0,0,0,.28);background:#ccc center/cover}
+.ar-room .ar-pic.round{border-radius:50%}
+.ar-room .ar-dim{position:absolute;left:50%;transform:translateX(-50%);bottom:calc((14 + 88 + 25 + var(--h)) * var(--u) + 10px);font:700 .8125rem/1 var(--display);color:var(--grey);white-space:nowrap}
+.ar-tx{padding:var(--s5) var(--s4) var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+.ar-k{margin:0;font-weight:700;font-size:var(--t-s);color:var(--grey);text-transform:uppercase;letter-spacing:.08em}
+.ar-tx h2{margin:0;font:800 var(--t-xl)/.95 var(--display);font-variation-settings:"wdth" 80}
+.ar-tx p{margin:0}
+.ar-qr{display:grid;grid-template-columns:auto 1fr;gap:var(--s2);align-items:center;margin-top:var(--s1)}
+.ar-qr svg{width:148px;height:148px;display:block;border:2px solid var(--ink);padding:8px;background:#fff}
+.ar-qr p{font-size:var(--t-s);color:var(--grey)}
+.ar-s{font-size:.8125rem;color:var(--grey);margin-top:auto!important}
+@media (max-width:700px){#ardlg[open]{grid-template-columns:1fr}.ar-room{min-height:0;aspect-ratio:320/300}.ar-tx{padding:var(--s3)}}
+@media (max-width:900px){.mb-pswp .mb-act{justify-self:center;gap:14px}.mb-pswp .mb-act .ask{white-space:nowrap;font-size:.8125rem}.arb{height:40px;padding:0 14px 0 12px;font-size:.875rem}}
 #wall .tile .play{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:var(--pink);color:var(--ink);display:grid;place-items:center;font-size:13px;border:2px solid var(--ink)}
 #wall .tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
@@ -455,12 +492,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- icone: Lucide (lucide.dev), licenza ISC --><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="i-square" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 12h18"/><rect x="3" y="3" width="18" height="18" rx="2"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- icone: Lucide (lucide.dev), licenza ISC --><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="i-square" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 12h18"/><rect x="3" y="3" width="18" height="18" rx="2"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="i-wall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol><symbol id="i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol></svg>
 
 <div id="pre" aria-hidden="true"><div class="pc"><span id="pcn">00</span></div><div class="pl"><span>Marco Bomben</span><span>Sensazioni senza contorni</span></div>
 <svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path fill="#ff2e88" d="M0,0H1000V18C990,18 985,30 984,48C983,62 975,62 974,48C973,30 960,20 930,20C900,20 890,26 889,70C888,92 876,92 875,70C874,40 860,22 800,22C760,22 752,28 751,40C750,52 740,52 739,40C738,28 700,20 640,20C600,20 590,30 589,84C588,100 574,100 573,84C572,40 560,22 520,22C470,22 462,30 461,52C460,66 448,66 447,52C446,30 420,18 360,18C320,18 312,24 311,36C310,46 300,46 299,36C298,24 270,20 230,20C190,20 182,30 181,76C180,96 166,96 165,76C164,40 150,20 100,20C60,20 52,28 51,44C50,58 38,58 37,44C36,26 20,18 0,18Z"/></svg></div>
 <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 <header id="bar"><div class="wrap"><a class="logo" href="#top" aria-label="Marco Bomben, torna su"><span>Marco</span><span>Bomben</span></a><nav aria-label="Sezioni"><a href="#opere">Opere</a><a href="#parete" id="navwall">Parete</a><a href="#indice">Indice</a><a href="#marco">Marco</a><a href="giochi.html">Giochi</a><a href="#contatti">Contatti</a><button class="mbtn" type="button" id="mbtn" aria-haspopup="dialog" aria-controls="mnav"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span>Menu</span></button></nav></div></header>
+<dialog id="ardlg" aria-labelledby="ar-t" data-lenis-prevent><button class="ar-x" type="button" id="arx" aria-label="Chiudi"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button><div class="ar-room" aria-hidden="true"><span class="ar-floor"></span><span class="ar-dim" id="ar-dim"></span><span class="ar-pic" id="ar-pic"></span><svg class="ar-sofa" viewBox="0 0 210 88" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linejoin="round"><path d="M14 30V10a8 8 0 0 1 8-8h166a8 8 0 0 1 8 8v20" fill="#0a0a0a" fill-opacity=".08"/><path d="M4 38a10 10 0 0 1 20 0v34h162V38a10 10 0 0 1 20 0v40H4z" fill="#ff2e88" fill-opacity=".85"/><path d="M24 50h162M105 50v22"/><path d="M14 78v8M196 78v8"/></svg></div><div class="ar-tx"><p class="ar-k">Sul tuo muro</p><h2 id="ar-t"></h2><p>Guarda questa tela appesa a casa tua, con la fotocamera del telefono. Niente app da scaricare.</p><div class="ar-qr"><span id="ar-qr" role="img" aria-label="Codice QR per aprire questa tela sul telefono"></span><p>Inquadra il codice con il telefono, tocca <b>Vedi sul tuo muro</b> e punta un muro libero.</p></div><p class="ar-s">Funziona con Safari su iPhone e iPad, e con Chrome sui telefoni Android con realtà aumentata. Misura <span id="ar-m"></span>.</p></div></dialog>
 <dialog id="mnav" aria-label="Menu" data-lenis-prevent><div class="mn-top"><span class="mn-k">Marco Bomben</span><button class="mn-x" type="button" id="mnx" aria-label="Chiudi il menu"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><nav class="mn-l" aria-label="Sezioni"><a href="#opere"><i>01</i>Opere</a><a href="#parete"><i>02</i>La parete</a><a href="#indice"><i>03</i>Indice</a><a href="#marco"><i>04</i>Marco</a><a href="#personaggio"><i>05</i>Il personaggio</a><a href="giochi.html"><i>06</i>Giochi</a><a href="#contatti"><i>07</i>Contatti</a></nav><a class="mn-ig" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener">@mbomben <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></dialog>
 
 <main>
@@ -565,13 +603,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <script src="js/lenis.min.js"></script>
 <script>
 const works=[
- {t:"Opera I",room:"0001-07",m:"Tecnica mista su tela",d:3,x:"jpg",p:"Forme nere che si annodano su un fondo azzurro, attraversate da colature rosa e graffi.",alt:"Tela astratta con forme nere su fondo azzurro, rosa, lilla e giallo"},
- {t:"Opera II",room:"0002-02",m:"Tecnica mista su tela",d:2,x:"jpg",p:"Due fasce di schizzi corrono da un bordo all'altro e lasciano al centro una linea di bianco.",alt:"Fasce orizzontali di schizzi di colore su fondo bianco"},
- {t:"Opera III",room:"0003-07",m:"Acrilico e spray su tela",d:3,x:"jpg",p:"Sfere lucide che sembrano gonfiarsi verso chi guarda, chiuse da un contorno nero deciso.",alt:"Tela orizzontale con forme sferiche lucide magenta, blu e arancio"},
- {t:"Opera IV",room:"0004-04",m:"Tecnica mista su tela tonda",d:2,x:"webp",p:"Linee nere sottili legano quadrati, cerchi e triangoli. Un omaggio alla geometria del Novecento.",alt:"Tela tonda con linee nere e forme geometriche colorate"},
- {t:"Opera V",room:"0006-10",m:"Acrilico e spray su tela",d:3,x:"jpg",p:"Il verde acido al centro spinge tutte le altre forme verso i bordi.",alt:"Forme lucide verdi, azzurre e gialle su fondo nero"},
- {t:"Opera VI",room:"0007-08",m:"Acrilico e spray su tela",d:3,x:"jpg",p:"Magenta, viola e blu: le forme si toccano senza confondersi.",alt:"Forme lucide magenta, viola e blu su fondo nero"},
- {t:"Opera VII",m:"Acrilico e spray su tela",d:2,x:"jpg",p:"Rosso, arancio e argento, così lucidi che sembra di poterli toccare.",alt:"Forme lucide rosse, arancio e argento su fondo nero"}];
+ {t:"Opera I",cm:[100,76],room:"0001-07",m:"Tecnica mista su tela",d:3,x:"jpg",p:"Forme nere che si annodano su un fondo azzurro, attraversate da colature rosa e graffi.",alt:"Tela astratta con forme nere su fondo azzurro, rosa, lilla e giallo"},
+ {t:"Opera II",cm:[100,96],room:"0002-02",m:"Tecnica mista su tela",d:2,x:"jpg",p:"Due fasce di schizzi corrono da un bordo all'altro e lasciano al centro una linea di bianco.",alt:"Fasce orizzontali di schizzi di colore su fondo bianco"},
+ {t:"Opera III",cm:[140,71],room:"0003-07",m:"Acrilico e spray su tela",d:3,x:"jpg",p:"Sfere lucide che sembrano gonfiarsi verso chi guarda, chiuse da un contorno nero deciso.",alt:"Tela orizzontale con forme sferiche lucide magenta, blu e arancio"},
+ {t:"Opera IV",cm:[80,80],round:1,room:"0004-04",m:"Tecnica mista su tela tonda",d:2,x:"webp",p:"Linee nere sottili legano quadrati, cerchi e triangoli. Un omaggio alla geometria del Novecento.",alt:"Tela tonda con linee nere e forme geometriche colorate"},
+ {t:"Opera V",cm:[100,100],room:"0006-10",m:"Acrilico e spray su tela",d:3,x:"jpg",p:"Il verde acido al centro spinge tutte le altre forme verso i bordi.",alt:"Forme lucide verdi, azzurre e gialle su fondo nero"},
+ {t:"Opera VI",cm:[100,100],room:"0007-08",m:"Acrilico e spray su tela",d:3,x:"jpg",p:"Magenta, viola e blu: le forme si toccano senza confondersi.",alt:"Forme lucide magenta, viola e blu su fondo nero"},
+ {t:"Opera VII",cm:[100,100],m:"Acrilico e spray su tela",d:2,x:"jpg",p:"Rosso, arancio e argento, così lucidi che sembra di poterli toccare.",alt:"Forme lucide rosse, arancio e argento su fondo nero"}];
 const ph={"1": ["0001-01", "0001-03", "0001-04", "0001-05", "0001-06", "0001-07"], "2": ["0002-01", "0002-02", "0002-04", "0002-05", "0002-06", "0002-07"], "3": ["0003-02", "0003-03", "0003-04", "0003-05", "0003-06", "0003-07"], "4": ["0004-02", "0004-03", "0004-04", "0004-05", "0004-06"], "5": ["0006-01", "0006-03", "0006-04", "0006-05", "0006-06", "0006-07", "0006-08", "0006-09", "0006-10"], "6": ["0007-01", "0007-03", "0007-04", "0007-05", "0007-06", "0007-07", "0007-08"], "7": ["0008-02", "0008-03"]};
 const extra=[
  {t:"Opera VIII",m:"Spray e acrilico su tela",d:2,x:"jpg",p:"Una scrittura che non si lascia leggere: segni azzurri, rosa e neri che si sovrappongono fino a diventare trama.",alt:"Tela quadrata coperta da segni intrecciati azzurri, rosa e neri"},
@@ -868,11 +906,11 @@ const slideOf=it=>{const d=DIM[it.src.slice(4)];
  if(it.v){const [w,h]=d||[9,16];return{html:`<div class="pv"><video muted loop playsinline controls preload="none" poster="${it.src}" data-src="${lvHD?it.v.replace('vid/','vid/hd/'):it.v}" style="aspect-ratio:${w}/${h}" aria-label="${altOf(it)}"></video></div>`}}
  const [w,h]=d||[1600,1200];return{src:it.src,msrc:it.th,width:w,height:h,alt:altOf(it)}};
 const countOf=it=>{const cnt=c=>seq.filter(o=>o.n===it.n&&o.c===c).length;return it.c==='tela'?'tela intera':it.c==='det'?`dettaglio ${it.k} di ${it.w.d}`:it.c==='foto'?`foto ${it.q} di ${cnt('foto')}`:`video ${it.q} di ${cnt('video')}`};
-async function openAt(j,from){if(pswp||j<0)return;const PS=await loadPS();if(pswp)return;
- const mob=()=>innerWidth<900;let curWork=-1,ttl,foot,thumbs,desc;
+async function openAt(j,from){if(pswp||j<0)return pswp;const PS=await loadPS();if(pswp)return;
+ const mob=()=>innerWidth<900;let curWork=-1,ttl,foot,thumbs,desc,arb;
  pswp=new PS({dataSource:seq.map(slideOf),index:j,mainClass:'mb-pswp',bgOpacity:1,spacing:.08,loop:true,
   showHideAnimationType:from&&!reduce?'zoom':reduce?'none':'fade',showAnimationDuration:420,hideAnimationDuration:320,
-  paddingFn:vp=>mob()?{top:64,bottom:136,left:0,right:0}:{top:84,bottom:118,left:104,right:104},
+  paddingFn:vp=>mob()?{top:64,bottom:150,left:0,right:0}:{top:84,bottom:118,left:104,right:104},
   imageClickAction:'zoom',tapAction:'toggle-controls',doubleTapAction:'zoom',bgClickAction:'close',wheelToZoom:true,
   secondaryZoomLevel:2.5,maxZoomLevel:4,counter:false,zoom:true,
   closeTitle:'Chiudi',zoomTitle:'Ingrandisci',arrowPrevTitle:'Precedente',arrowNextTitle:'Successiva',errorMsg:'Immagine non disponibile',
@@ -880,25 +918,70 @@ async function openAt(j,from){if(pswp||j<0)return;const PS=await loadPS();if(psw
  if(from)pswp.addFilter('thumbEl',(el,data,i)=>i===j?from:el);
  if(from)pswp.addFilter('placeholderSrc',(src,content)=>content.index===j&&from.currentSrc?from.currentSrc:src);
  // i comandi del video e la striscia in basso restano cliccabili col mouse
- pswp.on('pointerDown',e=>{const t=e.originalEvent.target;if(t.closest('.mb-foot')||t.closest('video')&&e.originalEvent.pointerType==='mouse')e.preventDefault()});
+ pswp.on('pointerDown',e=>{const t=e.originalEvent.target;if(t.closest('#ardlg'))return e.preventDefault();if(t.closest('.mb-foot')||t.closest('video')&&e.originalEvent.pointerType==='mouse')e.preventDefault()});
  pswp.on('uiRegister',()=>{
   pswp.ui.registerElement({name:'mb-title',order:5,isButton:false,appendTo:'bar',onInit:el=>{ttl=el}});
   pswp.ui.registerElement({name:'mb-foot',order:6,isButton:false,appendTo:'wrapper',onInit:el=>{foot=el;
-   el.innerHTML=`<p class="mb-d"></p><div class="mb-th" role="group" aria-label="Immagini di quest'opera"></div><a class="ask" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener">Chiedi di quest'opera ${ic('arrow-up-right')}</a>`;
-   desc=el.querySelector('.mb-d');thumbs=el.querySelector('.mb-th')}});
+   el.innerHTML=`<p class="mb-d"></p><div class="mb-th" role="group" aria-label="Immagini di quest'opera"></div><div class="mb-act"><button class="arb" type="button" hidden>${ic('wall')}Vedi sul tuo muro</button><a class="ask" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener">Chiedi di quest'opera ${ic('arrow-up-right')}</a></div>`;
+   desc=el.querySelector('.mb-d');thumbs=el.querySelector('.mb-th');arb=el.querySelector('.arb');arb.onclick=()=>arOpen(curWork,arb)}});
  });
  const sync=()=>{const i=pswp.currIndex,it=seq[i];if(!it||!ttl)return;
-  if(it.n!==curWork){curWork=it.n;const g=glowOfN(it.n)||'#ff2e88';pswp.element.style.setProperty('--lbg',g);foot.style.setProperty('--glow',g);desc.textContent=`${it.w.m}. ${it.w.p}`;thumbs.innerHTML='';
+  if(it.n!==curWork){curWork=it.n;const g=glowOfN(it.n)||'#ff2e88';pswp.element.style.setProperty('--lbg',g);foot.style.setProperty('--glow',g);desc.textContent=`${it.w.m}. ${it.w.p}`;thumbs.innerHTML='';arb.hidden=!it.w.cm;
    seq.forEach((o,jj)=>{if(o.n!==it.n)return;const b=document.createElement('button');b.type='button';b.dataset.j=jj;b.setAttribute('aria-label',o.c==='tela'?'Opera intera':o.c==='det'?`Dettaglio ${o.k}`:o.c==='video'?`Video ${o.q}`:`Foto ${o.q}`);b.innerHTML=`<img src="${o.th}" alt="" loading="lazy">`+(o.v?ic('play','pl'):'');b.onclick=()=>pswp.goTo(jj);thumbs.appendChild(b)})}
   ttl.innerHTML='';const b=document.createElement('b');b.textContent=nameOf(it);const s=document.createElement('span');s.textContent=countOf(it);ttl.append(b,s);
   [...thumbs.children].forEach(c=>c.setAttribute('aria-current',+c.dataset.j===i));thumbs.querySelector('[aria-current="true"]')?.scrollIntoView({block:'nearest',inline:'center'});
   // video: parte solo quello che hai davanti
   pswp.element.querySelectorAll('video').forEach(v=>v.pause());const v=pswp.currSlide?.container.querySelector('video');if(v){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}};
  pswp.on('change',sync);pswp.on('afterInit',sync);pswp.on('contentAppend',()=>requestAnimationFrame(sync));
- pswp.on('close',()=>pswp.element.querySelectorAll('video').forEach(v=>v.pause()));
+ pswp.on('close',()=>{pswp.element.querySelectorAll('video').forEach(v=>v.pause());arClose()});
+ pswp.on('keydown',e=>{if(document.getElementById('ardlg').open)e.preventDefault()});
  pswp.on('destroy',()=>{pswp=null;if(!document.getElementById('wall').classList.contains('open'))lenis&&lenis.start()});
- lenis&&lenis.stop();pswp.init()}
+ lenis&&lenis.stop();pswp.init();return pswp}
 function openLb(w,n,from){openAt(seq.findIndex(o=>o.n===n&&o.c==='tela'),from)}
+// sul tuo muro: la tela in realtà aumentata. iPhone e iPad: Quick Look (ar/operaN.usdz); Android: Scene Viewer (ar/operaN.glb);
+// computer: un riquadro con la tela in scala accanto a un divano e il QR per aprirla sul telefono. Modelli fatti da strumenti/genera-ar.py
+const arMode=(()=>{const a=document.createElement('a'),ua=navigator.userAgent,touch=navigator.maxTouchPoints>1;
+ if(/iPhone|iPad|iPod/.test(ua)||touch&&(a.relList?.supports?.('ar')||/Macintosh/.test(ua)))return 'ios';return /Android/i.test(ua)?'android':'qr'})();
+const sizeOf=w=>w.round?`⌀ ${w.cm[0]} cm`:`${w.cm[0]} × ${w.cm[1]} cm`;
+const IG='https://www.instagram.com/mbomben/';
+let arLink=null,qrLib=null;
+function arOpen(n,btn){const w=works[n-1];if(!w||!w.cm)return;const name=`${w.t} · Marco Bomben`,glb=new URL(`ar/opera${n}.glb`,location.href).href;
+ if(arMode==='ios'){
+  // Quick Look parte da un <a rel="ar"> con un'immagine dentro; il bottone nel banner porta a Instagram
+  if(!arLink){arLink=document.createElement('a');arLink.rel='ar';arLink.hidden=true;arLink.appendChild(document.createElement('img'));document.body.appendChild(arLink);
+   arLink.addEventListener('message',e=>{if(e.data==='_apple_ar_quicklook_button_tapped')location.href=IG})}
+  const q=new URLSearchParams({checkoutTitle:name,checkoutSubtitle:`${w.m}, ${sizeOf(w)}`,callToAction:"Chiedi di quest'opera"});
+  arLink.href=`ar/opera${n}.usdz#${q.toString().replace(/\+/g,'%20')}`;arLink.click();return}
+ if(arMode==='android'){
+  // se il telefono non ha Scene Viewer torna qui con #muro-N!: lo diciamo invece di riprovare
+  const back=location.href.split('#')[0]+`#muro-${n}!`,q=new URLSearchParams({mode:'ar_preferred',enable_vertical_placement:'true',disable_occlusion:'true',title:name,link:IG});
+  location.href=`intent://arvr.google.com/scene-viewer/1.2?${q}&file=${encodeURIComponent(glb)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(back)};end;`;return}
+ arDialog(n,btn)}
+async function arDialog(n,btn,noAR){const d=document.getElementById('ardlg'),w=works[n-1],g=glowOfN(n)||'#ff2e88';
+ d.style.setProperty('--glow',g);document.getElementById('ar-t').textContent=w.t;document.getElementById('ar-m').textContent=sizeOf(w);
+ const room=d.querySelector('.ar-room'),pic=document.getElementById('ar-pic');
+ // il divano (210 × 88 cm) dà la scala
+ room.style.setProperty('--w',w.cm[0]);room.style.setProperty('--h',w.cm[1]);
+pic.style.backgroundImage=`url("img/opera${n}-grande.${w.x}")`;pic.classList.toggle('round',!!w.round);
+ document.getElementById('ar-dim').textContent=sizeOf(w);
+ const box=document.getElementById('ar-qr'),url=location.href.split('#')[0]+`#muro-${n}`;
+ d.querySelector('.ar-qr').hidden=!!noAR;d.querySelector('.ar-tx > p:not(.ar-k):not(.ar-s)').textContent=noAR?'Questo telefono non apre la realtà aumentata dal browser. Prova da un iPhone, un iPad o un Android con Chrome, oppure guarda qui la tela in scala.':'Guarda questa tela appesa a casa tua, con la fotocamera del telefono. Niente app da scaricare.';
+ if(!noAR){qrLib=qrLib||new Promise((res,rej)=>{const s=document.createElement('script');s.src='js/qrcode.js';s.onload=()=>res(window.qrcode);s.onerror=rej;document.head.appendChild(s)});
+  try{const qr=(await qrLib)(0,'M');qr.addData(url);qr.make();box.innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){box.textContent=url}}
+ const host=pswp?pswp.element:document.body;if(d.parentNode!==host)host.appendChild(d);
+ d.showModal();d._from=btn||null;
+ if(window.gsap&&!reduce){gsap.fromTo(d,{y:30,scale:.96,opacity:0},{y:0,scale:1,opacity:1,duration:.45,ease:'power3.out',clearProps:'all'});gsap.from(pic,{y:-40,rotate:-4,opacity:0,duration:.7,delay:.15,ease:'elastic.out(1,.6)',clearProps:'transform,opacity'})}}
+function arClose(){const d=document.getElementById('ardlg');if(d.open)d.close()}
+(function(){const d=document.getElementById('ardlg');document.getElementById('arx').onclick=arClose;
+ d.addEventListener('click',e=>{if(e.target===d)arClose()});
+ d.addEventListener('close',()=>{if(d.parentNode!==document.body)document.body.appendChild(d);d._from?.focus?.()});
+ // dal QR: #muro-N apre la tela nel visore e fa ballare il bottone (la realtà aumentata deve partire da un tocco)
+ const m=location.hash.match(/^#muro-(\d+)(!?)$/);if(!m)return;const n=+m[1];if(!works[n-1]?.cm)return;
+ history.replaceState(null,'',location.href.split('#')[0]);
+ const go=async()=>{const p=await openAt(seq.findIndex(o=>o.n===n&&o.c==='tela'));if(!p)return;
+  if(m[2]){setTimeout(()=>arDialog(n,null,true),500);return}
+  setTimeout(()=>{const b=p.element.querySelector('.arb');if(b){b.classList.remove('hint');void b.offsetWidth;b.classList.add('hint')}},700)};
+ if(document.readyState==='complete')setTimeout(go,900);else addEventListener('load',()=>setTimeout(go,900))})();
 
 // menu sul telefono: dialog nativo, quindi Esc, focus intrappolato e ritorno del focus gratis
 (function(){const d=document.getElementById('mnav'),b=document.getElementById('mbtn');if(!d||!b)return;
