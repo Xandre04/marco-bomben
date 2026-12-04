@@ -143,10 +143,9 @@ def usdz(parts, jpg, path, title):
     UsdGeom.SetStageUpAxis(st, UsdGeom.Tokens.y); UsdGeom.SetStageMetersPerUnit(st, 1.0)
     root = UsdGeom.Xform.Define(st, '/Tela'); st.SetDefaultPrim(root.GetPrim())
     rp = root.GetPrim()
-    # Quick Look: appendila a un piano verticale (il muro)
-    rp.SetMetadata('apiSchemas', Sdf.TokenListOp.Create(prependedItems=['Preliminary_AnchoringAPI']))
-    rp.CreateAttribute('preliminary:anchoring:type', Sdf.ValueTypeNames.Token, custom=False, variability=Sdf.VariabilityUniform).Set('plane')
-    rp.CreateAttribute('preliminary:planeAnchoring:alignment', Sdf.ValueTypeNames.Token, custom=False, variability=Sdf.VariabilityUniform).Set('vertical')
+    # Quick Look: niente preliminary:anchoring. Con alignment "vertical" Quick Look ruota il modello di 90° e la tela
+    # resta piatta, perpendicolare al muro. Senza ancoraggio la tela parte dritta e si trascina sul muro
+    # (è quello che fa anche <model-viewer> con ar-placement="wall").
     rp.SetAssetInfoByKey('name', title)
 
     def material(name, textured):
