@@ -40,7 +40,7 @@
    Ogni tela si guarda come dal vero: prima il dettaglio a tutto schermo, poi un passo indietro e la tela intera.
    Dopo: indice delle sette, Marco con ritratto fisso, contatti su rosa. */
 :root{
-  --wall:#fff;--ink:#0a0a0a;--grey:#55544f;--rule:#e3e2de;--pink:#ff2e88;--dark:#0b0b0b;
+  --wall:#faf9f6;--ease:cubic-bezier(.23,1,.32,1);--ink:#0a0a0a;--grey:#55544f;--rule:#e3e2de;--pink:#ff2e88;--dark:#0b0b0b;
   --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
   --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:clamp(80px,10vw,140px);
   --t-s:.9375rem;--t-b:1.125rem;--t-l:1.5rem;--t-xl:clamp(1.9rem,3vw,3rem);--t-xxl:clamp(3rem,7vw,7rem);
@@ -64,25 +64,25 @@ header .wrap{height:68px;display:flex;align-items:center;justify-content:space-b
 header a{pointer-events:auto}
 header .logo{display:grid;font-weight:800;font-size:18px;line-height:.82;letter-spacing:-.02em;font-variation-settings:"opsz" 96,"wdth" 75;text-transform:uppercase;text-decoration:none;
   background:url(img/opera6-grande.jpg) 30% 50%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;padding:8px 12px;position:relative}
-header .logo::before{content:"";position:absolute;inset:0;background:#fff;border:2px solid var(--ink);border-radius:10px;z-index:-1}
+header .logo::before{content:"";position:absolute;inset:0;background:var(--wall);border:2px solid var(--ink);border-radius:10px;z-index:-1}
 header .logo span+span{margin-left:.12em}
 .anim header .logo{visibility:hidden}.anim header .logo.on{visibility:visible}
-header nav{pointer-events:auto;display:flex;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px}
+header nav{pointer-events:auto;display:flex;background:var(--wall);border:2px solid var(--ink);border-radius:999px;padding:3px}
 header nav a{font-size:15px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:999px;transition:background .15s}
 header nav a:hover,header nav a.on{background:var(--pink)}
 
 /* menu sul telefono: tutte le sezioni, anche quelle che non entrano nella barra */
 .mbtn{all:unset;cursor:pointer;display:none;align-items:center;gap:6px;font-size:15px;font-weight:700;padding:6px 14px 6px 12px;border-radius:999px;background:var(--ink);color:#fff}
 .mbtn .ic{width:18px;height:18px}
-#mnav{border:0;padding:max(14px,env(safe-area-inset-top)) var(--side) max(var(--s4),env(safe-area-inset-bottom));margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:var(--pink);color:var(--ink);overflow:auto}
+#mnav{border:0;padding:max(14px,env(safe-area-inset-top)) var(--side) max(var(--s4),env(safe-area-inset-bottom));margin:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;background:var(--pink);color:var(--ink);overflow:auto}
 #mnav[open]{display:grid;grid-template-rows:auto 1fr auto;gap:var(--s3)}
 #mnav::backdrop{background:var(--pink)}
 .mn-top{display:flex;justify-content:space-between;align-items:center;height:54px}
-.mn-k{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.mn-k{font-weight:800;font-size:15px}
 .mn-x{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;background:#fff}.mn-x .ic{width:22px;height:22px}
 .mn-l{display:grid;align-content:center;gap:2px}
 .mn-l a{display:flex;align-items:baseline;gap:14px;text-decoration:none;font:800 clamp(2.6rem,13vw,4.5rem)/1 var(--display);font-variation-settings:"opsz" 96,"wdth" 75;letter-spacing:-.02em;padding-block:6px;border-bottom:3px solid var(--ink)}
-.mn-l a i{font-style:normal;font-size:14px;letter-spacing:.04em;font-variant-numeric:tabular-nums;transform:translateY(-1.6em)}
+.mn-l a i{font-style:normal;font-size:14px;font-variant-numeric:tabular-nums;transform:translateY(-1.6em)}
 .mn-l a:active{color:#fff}
 .mn-ig{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:1.25rem;text-decoration:none;border-bottom:3px solid currentColor}
 #mnav :focus-visible{outline-color:var(--ink)!important}
@@ -99,6 +99,7 @@ header nav a:hover,header nav a.on{background:var(--pink)}
 .sticker svg{position:absolute;inset:6%;width:88%;height:88%;animation:spin 16s linear infinite}
 .sticker b{font:800 clamp(1.5rem,2.4vw,2.3rem)/.85 var(--display);font-variation-settings:"opsz" 96,"wdth" 75;text-align:center;text-transform:uppercase}
 @keyframes spin{to{transform:rotate(360deg)}}
+.sticker:hover svg{animation-play-state:paused}
 .intro{position:relative;z-index:21;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--s3);align-items:end;padding-bottom:var(--s5)}
 .intro h2{grid-column:1/6;justify-self:start;margin:0;font:800 var(--t-xl)/1 var(--display);font-variation-settings:"opsz" 48,"wdth" 85;letter-spacing:-.02em;background:var(--pink);padding:.12em .35em .18em;transform:rotate(-2deg);border:3px solid var(--ink);box-shadow:var(--hard)}
 .intro p{grid-column:7/11;margin:0;font-size:1.25rem;line-height:1.45}
@@ -107,8 +108,7 @@ header nav a:hover,header nav a.on{background:var(--pink)}
 
 /* soglia: si entra al buio */
 .door{background:var(--dark);color:#fff;padding-block:var(--s6) var(--s5)}
-.door .big{max-width:14ch}
-.door .big em{font-style:normal;color:var(--pink)}
+.door .big{max-width:none}
 .door p{max-width:46ch;color:#a3a29d;margin:var(--s3) 0 0}
 
 .door-acts{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4)}
@@ -147,13 +147,13 @@ html.gyro-on .tiltnote{display:block}
 .rail{position:fixed;z-index:25;right:14px;top:50%;transform:translateY(-50%);display:grid;gap:6px;opacity:0;pointer-events:none;transition:opacity .4s}
 .rail.show{opacity:1;pointer-events:auto}
 .rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;height:20px;color:#fff}
-.rail i{display:block;width:16px;height:3px;border-radius:2px;background:rgba(255,255,255,.45);transition:width .35s cubic-bezier(.3,1.6,.5,1),background .3s}
+.rail i{display:block;width:36px;height:3px;border-radius:2px;background:rgba(255,255,255,.45);transform-origin:100% 50%;transform:scaleX(.444);transition:transform .35s var(--ease),background .3s}
 .rail span{font:700 13px/1 var(--display);white-space:nowrap;opacity:0;transform:translateX(8px);transition:opacity .2s,transform .2s;text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .rail button:hover span,.rail button:focus-visible span{opacity:1;transform:none}
-.rail button:hover i{background:#fff;width:26px}
-.rail .on i{width:36px;background:var(--pink)}
+.rail button:hover i{background:#fff;transform:scaleX(.722)}
+.rail .on i{transform:none;background:var(--pink)}
 .info{grid-column:1;grid-row:1;align-self:end;position:relative;z-index:2;display:grid;gap:var(--s2);justify-items:start;padding-bottom:var(--s3)}
-.num{font:800 clamp(5rem,11vw,10rem)/.78 var(--display);font-variation-settings:"opsz" 96,"wdth" 75;color:transparent;-webkit-text-stroke:2px var(--glow,#fff)}
+.num{font:800 clamp(5rem,11vw,10rem)/.78 var(--display);font-variant-numeric:tabular-nums;font-variation-settings:"opsz" 96,"wdth" 75;color:transparent;-webkit-text-stroke:2px var(--glow,#fff)}
 .info h3{margin:0;font:800 clamp(2.2rem,3.6vw,3.6rem)/.9 var(--display);font-variation-settings:"opsz" 96,"wdth" 75;letter-spacing:-.02em}
 .info .m{color:#a3a29d;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.info .m .chip,.info .m .share{margin-left:0}
 .info p{margin:0;max-width:34ch}
@@ -161,7 +161,7 @@ html.gyro-on .tiltnote{display:block}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
 .info .pill.room{border-color:transparent;background:rgba(255,255,255,.1)}
 .ask{font-weight:700;font-size:var(--t-s);color:#fff;text-decoration:none;border-bottom:2px solid var(--glow,var(--pink));padding-bottom:2px}.ask:hover{color:var(--glow,var(--pink))}
-.chip{display:inline-block;margin-left:.5em;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);background:color-mix(in srgb,var(--glow,var(--pink)) 55%,#fff);padding:3px 8px;border-radius:999px;vertical-align:1px}
+.chip{display:inline-block;margin-left:.5em;font-size:13px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--glow,var(--pink)) 55%,#fff);padding:3px 8px;border-radius:999px;vertical-align:1px}
 .keys{display:none;font-size:12px;font-weight:700;color:#a3a29d;text-align:right;margin-top:6px}@media (hover:hover) and (pointer:fine){.keys{display:block}}
 .up{all:unset;cursor:pointer;font-weight:700;color:#fff}.up:hover{color:var(--pink)}.info .pill:hover{background:var(--glow,var(--pink));border-color:var(--glow,var(--pink));color:var(--ink)}
 .det.rest{pointer-events:auto;cursor:zoom-in}.det.rest:hover{outline:3px solid var(--glow,var(--pink));outline-offset:-3px}
@@ -174,25 +174,23 @@ html.gyro-on .tiltnote{display:block}
 .hint b{font:800 clamp(2.4rem,5vw,4.5rem)/.9 var(--display);font-variation-settings:"opsz" 96,"wdth" 75;letter-spacing:-.02em}
 .hint span{font-weight:600}
 
-/* la parete: tutto in un colpo d'occhio */
-.wallbtn{all:unset;cursor:pointer;position:fixed;z-index:27;left:50%;margin-left:-82px;bottom:22px;display:flex;align-items:center;gap:10px;background:var(--pink);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:10px 18px 10px 12px;font:800 16px/1 var(--display);box-shadow:4px 4px 0 var(--ink);transform:translateY(140%);transition:transform .45s cubic-bezier(.3,1.5,.5,1),box-shadow .15s}
+/* la parete: tutto in un colpo d’occhio */
+.wallbtn{all:unset;cursor:pointer;position:fixed;z-index:27;left:50%;margin-left:-82px;bottom:22px;display:flex;align-items:center;gap:10px;background:var(--pink);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:10px 18px 10px 12px;font:800 16px/1 var(--display);box-shadow:4px 4px 0 var(--ink);transform:translateY(140%);transition:transform .45s var(--ease),box-shadow .15s}
 .wallbtn:not(.show){pointer-events:none;visibility:hidden;transition:transform .45s,visibility 0s .45s}.wallbtn.show{transform:none}.wallbtn:hover{box-shadow:6px 6px 0 var(--ink);transform:translate(-2px,-2px)}
 .wallbtn i{display:grid;grid-template-columns:repeat(2,8px);gap:3px}.wallbtn i b{width:8px;height:8px;background:var(--ink);border-radius:2px}
 #wall{position:fixed;inset:0;z-index:90;background:var(--dark);overflow:hidden;display:none;touch-action:none;cursor:grab;user-select:none}
 #wall.open{display:block}#wall.drag{cursor:grabbing}
 #wall .tile{position:absolute;left:0;top:0;padding:clamp(6px,1vw,14px);will-change:transform;contain:layout paint}
-#wall .tile button{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative;overflow:hidden;background:#161616;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-#wall .tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#wall .tile button{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative;overflow:hidden;background:#161616;transition:transform .35s var(--ease)}
+#wall .tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:transform .3s var(--ease)}
 #wall .tile.whole img{object-fit:contain;padding:8%}
-#wall .tile button:hover{transform:rotate(-2deg) scale(1.04);z-index:2;outline:3px solid var(--glow,var(--pink))}
-#wall .tile button:hover img{transform:scale(1.08)}
+#wall .tile button:hover{transform:rotate(-1.5deg);z-index:2;outline:3px solid var(--glow,var(--pink))}
 #wall .tile b{position:absolute;left:8px;bottom:8px;background:var(--ink);color:#fff;font:800 13px/1 var(--display);padding:5px 8px;opacity:0;transform:translateY(6px);transition:.2s}
 #wall .tile.whole b{background:var(--glow,var(--pink));color:var(--ink);opacity:1;transform:none}
 #wall .tile button:hover b{opacity:1;transform:none}
 .wtop{position:fixed;z-index:91;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px var(--side) 40px;pointer-events:none;background:linear-gradient(#0b0b0bf0 55%,#0b0b0b00)}
 .wtop>*{pointer-events:auto}
 .wtop h2{margin:0;font:800 clamp(1.6rem,3vw,2.6rem)/1 var(--display);font-variation-settings:"opsz" 96,"wdth" 75;color:#fff}
-.wtop h2 span{color:var(--pink)}
 .wtop p{margin:4px 0 0;color:#a3a29d;font-size:var(--t-s)}
 .wtop .pill{color:#fff;background:#0b0b0b}
 #wallin{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform;contain:strict}
@@ -208,7 +206,7 @@ html.gyro-on .tiltnote{display:block}
 #indice .top p{margin:0;color:#a3a29d;max-width:36ch}
 .index{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--gap)}
 .index button{all:unset;cursor:pointer;display:grid;gap:var(--s1);align-content:start}
-.index .th{aspect-ratio:1;background:#161616;display:grid;place-items:center;padding:12%;transition:background .3s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.index .th{aspect-ratio:1;background:#161616;display:grid;place-items:center;padding:12%;transition:background .3s,transform .3s var(--ease)}
 .index .th{overflow:hidden}.index img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
 .index b{margin-top:var(--s1);font:800 1.25rem/1 var(--display);font-variation-settings:"wdth" 80}
 .index span{font-size:var(--t-s);color:#a3a29d}
@@ -221,9 +219,8 @@ html.gyro-on .tiltnote{display:block}
 .portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:10px solid #fff;outline:3px solid var(--ink);box-shadow:12px 12px 0 var(--pink)}
 .portrait figcaption{margin-top:var(--s3)}
 .story{grid-column:7/13;display:grid;gap:var(--s4)}
-.story .kicker{font-weight:700;color:var(--pink);text-transform:uppercase;letter-spacing:.08em;font-size:var(--t-s);margin:0 0 calc(-1*var(--s3))}
+.story .sub{margin:0 0 calc(-1*var(--s2));font:800 var(--t-l)/1 var(--display);font-variation-settings:"wdth" 80;letter-spacing:-.01em}
 .story blockquote{margin:0;font:800 clamp(2rem,3.8vw,3.6rem)/1 var(--display);font-variation-settings:"opsz" 96,"wdth" 80;letter-spacing:-.025em;text-wrap:balance}
-.story blockquote em{font-style:normal;background:var(--pink);padding:0 .12em}
 .story p{margin:0}
 dl.cv{margin:0;display:grid}
 dl.cv div{display:grid;grid-template-columns:5rem 1fr;gap:var(--s2);padding-block:14px;border-top:2px solid var(--ink)}
@@ -246,8 +243,8 @@ dl.cv dt{font-weight:800;font-variant-numeric:tabular-nums}dl.cv dd{margin:0}
 /* pallino "disponibile" che respira */
 .chip::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#0b6b36;margin-right:6px;vertical-align:1px;box-shadow:0 0 0 0 rgba(11,107,54,.5);animation:live 2.4s ease-out infinite}
 @keyframes live{0%{box-shadow:0 0 0 0 rgba(11,107,54,.55)}70%,100%{box-shadow:0 0 0 7px rgba(11,107,54,0)}}
-/* "Chiedi di quest'opera": la sottolineatura diventa evidenziatore */
-.ask{border-bottom:0;background:linear-gradient(var(--glow,var(--pink)),var(--glow,var(--pink))) 0 100%/100% 2px no-repeat;padding:2px 3px;margin:-2px -3px;transition:background-size .22s cubic-bezier(.2,.8,.2,1),color .22s}
+/* "Chiedi di quest’opera": la sottolineatura diventa evidenziatore */
+.ask{border-bottom:0;background:linear-gradient(var(--glow,var(--pink)),var(--glow,var(--pink))) 0 100%/100% 2px no-repeat;padding:2px 3px;margin:-2px -3px;transition:background-size .22s var(--ease),color .22s}
 @media (hover:hover){.ask:hover{background-size:100% 100%;color:var(--ink)}}
 /* schizzi di vernice al clic sui contatti */
 .splat{position:fixed;z-index:200;left:0;top:0;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;pointer-events:none}
@@ -256,11 +253,9 @@ dl.cv dt{font-weight:800;font-variant-numeric:tabular-nums}dl.cv dd{margin:0}
 #contatti :focus-visible,.band :focus-visible{outline-color:var(--ink)!important}
 @media (prefers-reduced-motion:reduce){.chip::before{animation:none}.band .tr{transform:none!important}}
 /* il personaggio: sezione pastello come le tele da cui nasce */
-.pers{background:linear-gradient(160deg,#f7c6e1 0%,#e9bdea 55%,#d6b8f1 100%);color:var(--ink);padding-block:var(--s6);overflow:hidden}
+.pers{background:#f5cce2;color:var(--ink);padding-block:var(--s6);overflow:hidden}
 .pers-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center}
 .pers-txt{grid-column:1/6;display:grid;gap:var(--s3);align-content:center}
-.pers .kicker{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:var(--t-s);color:#7a1450}
-.pers .big mark{background:var(--pink);color:var(--ink);padding:0 .08em}
 .pers-txt>p{margin:0;max-width:40ch}
 .pers-how{font-weight:700}
 .pers-src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:var(--s2)}
@@ -292,6 +287,7 @@ footer{background:var(--dark);color:#a3a29c}
 .priv{padding-block:var(--s2) var(--s5);display:grid;gap:var(--s2);max-width:calc(68ch + 2*var(--side));margin-inline:0;font-size:var(--t-s)}
 .priv[hidden]{display:none}.priv h2{margin:0;color:#fff;font:800 var(--t-l)/1 var(--display);font-variation-settings:"wdth" 80}
 .priv p{margin:0;color:#a3a29c}.priv b{color:#e8e7e2}.priv a{color:#fff}.priv .upd{font-size:13px}footer .m,footer span{color:#a3a29c}
+h2,h3,blockquote{text-wrap:balance}
 ::selection{background:var(--pink);color:var(--ink)}
 html{scrollbar-color:#55544f var(--dark)}
 .bigname{pointer-events:none;display:block;font-weight:800;font-size:30vw;line-height:.8;letter-spacing:-.03em;font-variation-settings:"opsz" 96,"wdth" 75;text-transform:uppercase;white-space:nowrap;text-align:center;overflow:hidden;padding-top:var(--s4);
@@ -305,7 +301,7 @@ footer .wrap:not(.priv){display:flex;justify-content:space-between;gap:var(--s2)
 .mb-pswp .pswp__mb-title{margin-right:auto;min-width:0;display:flex;align-items:baseline;gap:.6em;pointer-events:none;white-space:nowrap;overflow:hidden}
 .mb-pswp .pswp__mb-title b{font:800 var(--t-l)/1 var(--display);font-variation-settings:"wdth" 80;overflow:hidden;text-overflow:ellipsis}
 .mb-pswp .pswp__mb-title span{color:#a3a29d;font-weight:600;font-size:var(--t-s)}
-.mb-pswp .pswp__button{width:48px;height:48px;margin:0;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;opacity:1;color:#fff;background:rgba(11,11,11,.35);transition:background .15s,color .15s,border-color .15s,transform .32s cubic-bezier(.3,1.7,.5,1)}
+.mb-pswp .pswp__button{width:48px;height:48px;margin:0;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;opacity:1;color:#fff;background:rgba(11,11,11,.35);transition:background .15s,color .15s,border-color .15s,transform .32s var(--ease)}
 .mb-pswp .pswp__button:hover{background:var(--glow2,var(--pink));border-color:var(--glow2,var(--pink));color:var(--ink)}
 .mb-pswp .pswp__button:active{transform:scale(.92)}
 .mb-pswp .pswp__button--zoom{display:none}.mb-pswp.pswp--zoom-allowed .pswp__button--zoom{display:grid}
@@ -321,7 +317,7 @@ footer .wrap:not(.priv){display:flex;justify-content:space-between;gap:var(--s2)
 .mb-pswp .mb-d{margin:0;color:#a3a29d;font-size:var(--t-s);max-width:42ch}
 .mb-pswp .ask{justify-self:end;display:inline-flex;align-items:center;gap:6px}.mb-pswp .ask .ic{width:16px;height:16px}
 .mb-th{display:flex;justify-content:safe center;gap:var(--s1);overflow-x:auto;max-width:min(460px,88vw);scrollbar-width:none;padding:4px}
-.mb-th button{all:unset;cursor:pointer;position:relative;flex:none;opacity:.45;transition:opacity .2s,transform .32s cubic-bezier(.3,1.7,.5,1)}
+.mb-th button{all:unset;cursor:pointer;position:relative;flex:none;opacity:.45;transition:opacity .2s,transform .32s var(--ease)}
 .mb-th button[aria-current="true"]{opacity:1;outline:2px solid var(--glow,var(--pink));outline-offset:2px}.mb-th button:hover{opacity:1}.mb-th button:active{transform:scale(.94)}
 .mb-th img{width:58px;height:58px;object-fit:cover;display:block}
 .mb-th .pl{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;color:#fff;fill:#fff;filter:drop-shadow(0 1px 3px #000)}
@@ -338,18 +334,18 @@ footer .wrap:not(.priv){display:flex;justify-content:space-between;gap:var(--s2)
 @media (min-width:901px) and (max-width:1280px){.mb-pswp .pswp__mb-foot{grid-template-columns:minmax(0,1fr) max-content}.mb-pswp .mb-d{display:none}.mb-pswp .mb-th{justify-self:start}}
 .ar-qr[hidden]{display:none!important}
 .mb-pswp .mb-act{justify-self:end;display:flex;align-items:center;gap:var(--s3)}.mb-pswp .mb-act .ask{white-space:nowrap}
-.arb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;background:var(--glow,var(--pink));color:var(--ink);font:800 var(--t-s)/1 var(--display);white-space:nowrap;box-shadow:3px 3px 0 #fff;transition:transform .32s cubic-bezier(.3,1.7,.5,1),box-shadow .15s}
+.arb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;background:var(--glow,var(--pink));color:var(--ink);font:800 var(--t-s)/1 var(--display);white-space:nowrap;box-shadow:3px 3px 0 #fff;transition:transform .32s var(--ease),box-shadow .15s}
 .arb .ic{width:20px;height:20px}
 .arb[hidden]{display:none}
 @media (hover:hover){.arb:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #fff}}
 .arb:active{transform:scale(.94);box-shadow:1px 1px 0 #fff}
 .arb:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.arb.hint{animation:arhint 1.4s cubic-bezier(.3,1.7,.5,1) 3}
+.arb.hint{animation:arhint 1.4s var(--ease) 3}
 @keyframes arhint{0%,100%{transform:none}30%{transform:scale(1.12) rotate(-3deg)}55%{transform:scale(.97)}}
-#ardlg{border:0;padding:0;margin:auto;width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--wall);color:var(--ink);box-shadow:8px 8px 0 var(--glow,var(--pink));font-family:var(--display);overflow:auto}
+#ardlg{border:0;padding:0;margin:auto;width:min(880px,calc(100% - 32px));max-height:calc(100dvh - 32px);background:var(--wall);color:var(--ink);box-shadow:8px 8px 0 var(--glow,var(--pink));font-family:var(--display);overflow:auto}
 #ardlg[open]{display:grid;grid-template-columns:1.15fr 1fr}
 #ardlg::backdrop{background:rgba(11,11,11,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#ardlg .ar-x{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;background:var(--wall);transition:background .15s,transform .32s cubic-bezier(.3,1.7,.5,1)}
+#ardlg .ar-x{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;background:var(--wall);transition:background .15s,transform .32s var(--ease)}
 #ardlg .ar-x:hover{background:var(--glow,var(--pink))}#ardlg .ar-x:active{transform:scale(.92)}#ardlg .ar-x:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #ardlg .ar-x .ic{width:20px;height:20px}
 /* stanza in scala: --u è un centimetro (320 cm di muro), divano da 210 cm, tela appesa 25 cm sopra lo schienale */
@@ -361,7 +357,7 @@ footer .wrap:not(.priv){display:flex;justify-content:space-between;gap:var(--s2)
 .ar-room .ar-pic.round{border-radius:50%}
 .ar-room .ar-dim{position:absolute;left:50%;transform:translateX(-50%);bottom:calc((14 + 88 + 25 + var(--h)) * var(--u) + 10px);font:700 .8125rem/1 var(--display);color:var(--grey);white-space:nowrap}
 .ar-tx{padding:var(--s5) var(--s4) var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
-.ar-k{margin:0;font-weight:700;font-size:var(--t-s);color:var(--grey);text-transform:uppercase;letter-spacing:.08em}
+.ar-k{margin:0;font-weight:700;font-size:var(--t-s);color:var(--grey)}
 .ar-tx h2{margin:0;font:800 var(--t-xl)/.95 var(--display);font-variation-settings:"wdth" 80}
 .ar-tx p{margin:0}
 .ar-qr{display:grid;grid-template-columns:auto 1fr;gap:var(--s2);align-items:center;margin-top:var(--s1)}
@@ -383,7 +379,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 /* il nero sale come una colata */
 .door{position:relative}
 .melt{position:absolute;left:0;right:0;bottom:calc(100% - 3px);height:clamp(90px,16vw,220px);display:block;width:100%;transform-origin:50% 100%;pointer-events:none}
-/* anteprima che segue il mouse nell'indice */
+/* anteprima che segue il mouse nell’indice */
 .peek{position:fixed;left:0;top:0;z-index:40;width:clamp(220px,22vw,340px);aspect-ratio:1;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .25s;display:grid;place-items:center}
 .peek img{max-width:100%;max-height:100%;object-fit:contain;display:block;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);outline:3px solid #fff}
 .peek.on{opacity:1}
@@ -403,7 +399,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  .cnt{top:auto;bottom:28px}
  .hint{bottom:auto;top:120px}
  .index{grid-template-columns:repeat(4,minmax(0,1fr))}
- .rail{right:4px;gap:2px}.rail span{display:none}.rail button{height:22px;padding-left:8px}.rail i{width:10px}.rail .on i{width:20px}
+ .rail{right:4px;gap:2px}.rail span{display:none}.rail button{height:22px;padding-left:8px}.rail i{width:20px;transform:scaleX(.5)}.rail .on i{transform:none}
  .portrait{grid-column:1/-1;position:relative;top:auto;width:min(80%,420px);margin-bottom:var(--s5)}
  .story{grid-column:1/-1}
 }
@@ -427,7 +423,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media (prefers-reduced-motion:reduce){.sticker svg,.cue{animation:none}.scene{height:auto}.stage{position:relative;height:auto;min-height:100vh}}
 
 /* tocco: si schiaccia quando premi e rimbalza quando lasci */
-:is(.pill,.playbtn,.wctl button,.up,.share,.ask,#wallx){transition-property:background,color,border-color,box-shadow,transform,opacity;transition-duration:.15s,.15s,.15s,.15s,.32s,.2s;transition-timing-function:ease,ease,ease,ease,cubic-bezier(.3,1.7,.5,1),ease}
+:is(.pill,.playbtn,.wctl button,.up,.share,.ask,#wallx){transition-property:background,color,border-color,box-shadow,transform,opacity;transition-duration:.15s,.15s,.15s,.15s,.32s,.2s;transition-timing-function:ease,ease,ease,ease,var(--ease),ease}
 :is(.pill,.playbtn,.wctl button,.up,.share,#wallx):active{transform:scale(.96)!important;transition-duration:.08s!important}
 .index button:active .th,.altre button:active .th{transform:scale(.97)!important;transition-duration:.08s!important}
 @media (max-width:640px){.index .th{padding:7%}}
@@ -451,10 +447,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .big2{margin:0;font:800 clamp(2rem,5vw,3.6rem)/.95 var(--display);font-variation-settings:"opsz" 96,"wdth" 78;letter-spacing:-.02em}
 .altre{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap)}
 .altre button{all:unset;cursor:pointer;display:grid;gap:var(--s1);align-content:start;position:relative}
-.altre .th{aspect-ratio:4/5;overflow:hidden;background:#161616;border:3px solid #fff;transition:transform .32s cubic-bezier(.3,1.6,.5,1),border-color .2s,box-shadow .2s}
-.altre .th img,.altre .th video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.altre .th{aspect-ratio:4/5;overflow:hidden;background:#161616;border:3px solid #fff;transition:transform .32s var(--ease),border-color .2s,box-shadow .2s}
+.altre .th img,.altre .th video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
 .altre button:hover .th{transform:rotate(-2deg) translateY(-6px);border-color:var(--pink);box-shadow:6px 6px 0 var(--pink)}
-.altre button:hover .th img{transform:scale(1.08)}
 .altre b{font:800 1.15rem/1 var(--display);font-variation-settings:"wdth" 80}
 .altre span{font-size:var(--t-s);color:#a3a29d}
 .altre .tag{position:absolute;top:10px;left:10px;background:var(--pink);color:var(--ink);font:800 12px/1 var(--display);padding:5px 8px;z-index:1}
@@ -469,21 +464,19 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .pausa .aura{opacity:.22}
 .pz-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--gap);row-gap:var(--s4);align-items:center}
 .pz-head{display:grid;gap:var(--s3);justify-items:start}
-.pz-tag{display:inline-block;font:800 1.05rem/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);background:var(--pink);border:3px solid #fff;padding:.4em .7em .45em;transform:rotate(-3deg);box-shadow:4px 4px 0 #fff}
 .pausa h3{margin:0;font:800 clamp(2.4rem,4.4vw,4.4rem)/.88 var(--display);font-variation-settings:"opsz" 96,"wdth" 75;letter-spacing:-.025em;text-wrap:balance}
-.pausa h3 span{color:var(--pink)}
 .pz-how{margin:0;color:#a3a29d;max-width:34ch}
 .pz-go{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:var(--ink);border:3px solid #fff;border-radius:999px;padding:12px 22px;font:800 1.05rem/1 var(--display);box-shadow:5px 5px 0 #fff;transition:transform .15s,box-shadow .15s}
 .pz-go:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #fff}
 .pz-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .pz-card{display:grid;gap:12px;align-content:start;text-decoration:none;color:#fff}
-.pz-card .im{position:relative;aspect-ratio:4/5;overflow:hidden;border:3px solid #fff;background:#161616 var(--bg) center/cover;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
+.pz-card .im{position:relative;aspect-ratio:4/5;overflow:hidden;border:3px solid #fff;background:#161616 var(--bg) center/cover;transition:transform .25s var(--ease),box-shadow .25s}
 .pz-card:hover .im{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:8px 8px 0 var(--pink)}
 .pz-card b{font:800 1.4rem/1 var(--display);font-variation-settings:"wdth" 85}
 .pz-card i{font-style:normal;font-size:var(--t-s);color:#a3a29d;display:block;margin-top:4px}
 /* il puzzle: la tela con le linee dei pezzi e un pezzo che si alza */
 .pz-card .grid{position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(33.33% - 1px),rgba(0,0,0,.7) calc(33.33% - 1px) calc(33.33% + 1px),transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgba(0,0,0,.7) calc(66.66% - 1px) calc(66.66% + 1px),transparent calc(66.66% + 1px)),linear-gradient(transparent calc(33.33% - 1px),rgba(0,0,0,.7) calc(33.33% - 1px) calc(33.33% + 1px),transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgba(0,0,0,.7) calc(66.66% - 1px) calc(66.66% + 1px),transparent calc(66.66% + 1px))}
-.pz-card .lift{position:absolute;left:33.33%;top:33.33%;width:33.34%;height:33.34%;background:var(--bg) 50% 50%/300% 300%;box-shadow:0 10px 18px rgba(0,0,0,.55);transform:translate(10%,-12%) rotate(6deg);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.pz-card .lift{position:absolute;left:33.33%;top:33.33%;width:33.34%;height:33.34%;background:var(--bg) 50% 50%/300% 300%;box-shadow:0 10px 18px rgba(0,0,0,.55);transform:translate(10%,-12%) rotate(6deg);transition:transform .35s var(--ease)}
 .pz-card:hover .lift{transform:none;box-shadow:none}
 .pz-card .q{position:absolute;right:10px;bottom:6px;font:800 4.5rem/1 var(--display);color:#fff;text-shadow:3px 3px 0 var(--ink)}
 .pz-card .drip{background:#fff}.pz-card .drip svg{position:absolute;inset:0;width:100%;height:100%}
@@ -492,13 +485,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- icone: Lucide (lucide.dev), licenza ISC --><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="i-square" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 12h18"/><rect x="3" y="3" width="18" height="18" rx="2"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="i-wall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol><symbol id="i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- icone: Lucide (lucide.dev), licenza ISC --><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="i-square" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 12h18"/><rect x="3" y="3" width="18" height="18" rx="2"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="i-wall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol><symbol id="i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol></svg>
 
 <div id="pre" aria-hidden="true"><div class="pc"><span id="pcn">00</span></div><div class="pl"><span>Marco Bomben</span><span>Sensazioni senza contorni</span></div>
 <svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path fill="#ff2e88" d="M0,0H1000V18C990,18 985,30 984,48C983,62 975,62 974,48C973,30 960,20 930,20C900,20 890,26 889,70C888,92 876,92 875,70C874,40 860,22 800,22C760,22 752,28 751,40C750,52 740,52 739,40C738,28 700,20 640,20C600,20 590,30 589,84C588,100 574,100 573,84C572,40 560,22 520,22C470,22 462,30 461,52C460,66 448,66 447,52C446,30 420,18 360,18C320,18 312,24 311,36C310,46 300,46 299,36C298,24 270,20 230,20C190,20 182,30 181,76C180,96 166,96 165,76C164,40 150,20 100,20C60,20 52,28 51,44C50,58 38,58 37,44C36,26 20,18 0,18Z"/></svg></div>
 <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 <header id="bar"><div class="wrap"><a class="logo" href="#top" aria-label="Marco Bomben, torna su"><span>Marco</span><span>Bomben</span></a><nav aria-label="Sezioni"><a href="#opere">Opere</a><a href="#parete" id="navwall">Parete</a><a href="#indice">Indice</a><a href="#marco">Marco</a><a href="giochi.html">Giochi</a><a href="#contatti">Contatti</a><button class="mbtn" type="button" id="mbtn" aria-haspopup="dialog" aria-controls="mnav"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span>Menu</span></button></nav></div></header>
-<dialog id="ardlg" aria-labelledby="ar-t" data-lenis-prevent><button class="ar-x" type="button" id="arx" aria-label="Chiudi"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button><div class="ar-room" aria-hidden="true"><span class="ar-floor"></span><span class="ar-dim" id="ar-dim"></span><span class="ar-pic" id="ar-pic"></span><svg class="ar-sofa" viewBox="0 0 210 88" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linejoin="round"><path d="M14 30V10a8 8 0 0 1 8-8h166a8 8 0 0 1 8 8v20" fill="#0a0a0a" fill-opacity=".08"/><path d="M4 38a10 10 0 0 1 20 0v34h162V38a10 10 0 0 1 20 0v40H4z" fill="#ff2e88" fill-opacity=".85"/><path d="M24 50h162M105 50v22"/><path d="M14 78v8M196 78v8"/></svg></div><div class="ar-tx"><p class="ar-k">Sul tuo muro</p><h2 id="ar-t"></h2><p>Guarda questa tela appesa a casa tua, con la fotocamera del telefono. Niente app da scaricare.</p><div class="ar-qr"><span id="ar-qr" role="img" aria-label="Codice QR per aprire questa tela sul telefono"></span><p>Inquadra il codice con il telefono, tocca <b>Vedi sul tuo muro</b> e punta un muro libero.</p></div><p class="ar-s">Funziona con Safari su iPhone e iPad, e con Chrome sui telefoni Android con realtà aumentata. Misura <span id="ar-m"></span>.</p></div></dialog>
+<dialog id="ardlg" aria-labelledby="ar-t" data-lenis-prevent><button class="ar-x" type="button" id="arx" aria-label="Chiudi"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button><div class="ar-room" aria-hidden="true"><span class="ar-floor"></span><span class="ar-dim" id="ar-dim"></span><span class="ar-pic" id="ar-pic"></span><svg class="ar-sofa" viewBox="0 0 210 88" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linejoin="round"><path d="M14 30V10a8 8 0 0 1 8-8h166a8 8 0 0 1 8 8v20" fill="#0a0a0a" fill-opacity=".08"/><path d="M4 38a10 10 0 0 1 20 0v34h162V38a10 10 0 0 1 20 0v40H4z" fill="#ff2e88" fill-opacity=".85"/><path d="M24 50h162M105 50v22"/><path d="M14 78v8M196 78v8"/></svg></div><div class="ar-tx"><h2 id="ar-t"></h2><p>Guarda questa tela appesa a casa tua, con la fotocamera del telefono. Niente app da scaricare.</p><div class="ar-qr"><span id="ar-qr" role="img" aria-label="Codice QR per aprire questa tela sul telefono"></span><p>Inquadra il codice con il telefono, tocca <b>Vedi sul tuo muro</b> e punta un muro libero.</p></div><p class="ar-s">Funziona con Safari su iPhone e iPad, e con Chrome sui telefoni Android con realtà aumentata. Misura <span id="ar-m"></span>.</p></div></dialog>
 <dialog id="mnav" aria-label="Menu" data-lenis-prevent><div class="mn-top"><span class="mn-k">Marco Bomben</span><button class="mn-x" type="button" id="mnx" aria-label="Chiudi il menu"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><nav class="mn-l" aria-label="Sezioni"><a href="#opere"><i>01</i>Opere</a><a href="#parete"><i>02</i>La parete</a><a href="#indice"><i>03</i>Indice</a><a href="#marco"><i>04</i>Marco</a><a href="#personaggio"><i>05</i>Il personaggio</a><a href="giochi.html"><i>06</i>Giochi</a><a href="#contatti"><i>07</i>Contatti</a></nav><a class="mn-ig" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener">@mbomben <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></dialog>
 
 <main>
@@ -515,17 +508,17 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </section>
 
 <section class="door" id="opere"><svg class="melt" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#0b0b0b" d="M0,100V70C40,70 60,40 90,40C120,40 125,62 140,62C150,62 152,20 160,20C168,20 170,58 185,58C230,58 240,30 300,30C350,30 360,66 400,66C430,66 435,44 450,44C460,44 462,8 470,8C478,8 480,40 500,40C560,40 570,70 630,70C680,70 690,36 740,36C760,36 762,14 770,14C778,14 780,50 800,50C850,50 870,24 920,24C950,24 960,60 1000,60V100Z"/></svg><div class="wrap">
- <h2 class="big">Prima <em>da vicino.</em> Poi un passo indietro.</h2>
+ <h2 class="big">Prima da vicino.<br>Poi un passo indietro.</h2>
  <p>Ogni tela si apre su un dettaglio fotografato a pochi centimetri: la grana, lo spray, le colature. Scorri e la vedi intera.</p>
  <div class="door-acts"><button class="playbtn" type="button" id="play"><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span> Avvia la mostra</button><span class="m">Oppure lasciati portare: le tele scorrono da sole, tocca per fermarle.</span></div>
 </div></section>
 <div id="scenes"></div>
 <div class="bar" id="bar2" aria-hidden="true"></div>
 <button class="wallbtn" id="wallbtn" type="button"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Tutte le opere</button>
-<div id="wall" role="dialog" aria-modal="true" aria-label="Tutte le opere" data-lenis-prevent><div class="wtop"><div><h2>La parete <span>✺</span></h2><p><span id="wcount"></span> Trascina in ogni direzione. Tocca per aprire.</p></div><button class="pill" type="button" id="wallx">Chiudi <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div id="wallin"></div><div class="wctl"><span class="wf" style="display:flex;gap:4px"><button type="button" data-f="all" aria-pressed="true">Tutto</button><button type="button" data-f="tela" aria-pressed="false">Tele</button><button type="button" data-f="det" aria-pressed="false">Dettagli</button><button type="button" data-f="foto" aria-pressed="false">Foto</button><button type="button" data-f="video" aria-pressed="false">Video</button></span><i></i><button class="z" type="button" id="zo" aria-label="Rimpicciolisci">−</button><button class="z" type="button" id="zi" aria-label="Ingrandisci">+</button></div></div>
+<div id="wall" role="dialog" aria-modal="true" aria-label="Tutte le opere" data-lenis-prevent><div class="wtop"><div><h2>La parete</h2><p><span id="wcount"></span> Trascina in ogni direzione. Tocca per aprire.</p></div><button class="pill" type="button" id="wallx">Chiudi <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div id="wallin"></div><div class="wctl"><span class="wf" style="display:flex;gap:4px"><button type="button" data-f="all" aria-pressed="true">Tutto</button><button type="button" data-f="tela" aria-pressed="false">Tele</button><button type="button" data-f="det" aria-pressed="false">Dettagli</button><button type="button" data-f="foto" aria-pressed="false">Foto</button><button type="button" data-f="video" aria-pressed="false">Video</button></span><i></i><button class="z" type="button" id="zo" aria-label="Rimpicciolisci">−</button><button class="z" type="button" id="zi" aria-label="Ingrandisci">+</button></div></div>
 <div class="playing" id="playing" role="status"><i aria-hidden="true"></i><span id="playt">Mostra in corso</span><span class="pbar" aria-hidden="true"><b id="pbar"></b></span><button type="button" id="stop">Ferma <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-square"/></svg></button></div>
 <nav class="rail" id="rail" aria-label="Vai a una tela"></nav>
-<button class="gyro" id="gyro" type="button">✦ Muovi il telefono: tocca per attivare</button>
+<button class="gyro" id="gyro" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg> Muovi il telefono: tocca per attivare</button>
 
 <section id="indice"><div class="wrap">
  <div class="top"><h2 class="big">Tutte e sette</h2><p>Tocca una tela per tornarci. Oppure apri la parete: altre sei opere, la sera della mostra, tutte le foto e i video.<br><button class="pill openwall" type="button" id="openwall2" style="color:#fff">Apri la parete <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></button></p></div>
@@ -534,34 +527,32 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </div></section>
 
 <section id="marco"><div class="wrap marco">
- <figure class="portrait"><img src="img/mostra4.jpg" alt="Marco Bomben accanto alle sue tele" loading="lazy"><figcaption class="m">Marco Bomben alla sera dell'apertura</figcaption></figure>
+ <figure class="portrait"><img src="img/mostra4.jpg" alt="Marco Bomben accanto alle sue tele" loading="lazy"><figcaption class="m">Marco Bomben alla sera dell’apertura</figcaption></figure>
  <div class="story">
-  <p class="kicker">Marco Bomben · Pordenone, 1990</p>
-  <blockquote><span class="w">Un</span> <span class="w">quadro</span> <span class="w">è</span> <span class="w">finito</span> <span class="w">quando</span> <span class="w">diventa</span> <span class="w"><em>autosufficiente</em></span><span class="w">.</span> <span class="w">Il</span> <span class="w">momento</span> <span class="w">giusto</span> <span class="w">per</span> <span class="w">fermarsi</span> <span class="w">non</span> <span class="w">si</span> <span class="w">decide:</span> <span class="w">si</span> <span class="w">riconosce.</span></blockquote>
-  <p>Kairos, in greco, è il momento giusto. Marco coltiva la pittura per anni accanto agli studi di filosofia: laurea all'Università Ca' Foscari di Venezia, poi la magistrale in Scienze Filosofiche.</p>
+  <blockquote><span class="w">Un</span> <span class="w">quadro</span> <span class="w">è</span> <span class="w">finito</span> <span class="w">quando</span> <span class="w">diventa</span> <span class="w">autosufficiente</span><span class="w">.</span> <span class="w">Il</span> <span class="w">momento</span> <span class="w">giusto</span> <span class="w">per</span> <span class="w">fermarsi</span> <span class="w">non</span> <span class="w">si</span> <span class="w">decide:</span> <span class="w">si</span> <span class="w">riconosce.</span></blockquote>
+  <p>Kairos, in greco, è il momento giusto. Marco coltiva la pittura per anni accanto agli studi di filosofia: laurea all’Università Ca’ Foscari di Venezia, poi la magistrale in Scienze Filosofiche.</p>
   <p>Lavora con acrilici su tela e su carta e con tecniche miste. Negli ultimi anni ha aggiunto la vernice spray, che dà alle sue forme una superficie lucida, quasi di vetro.</p>
   <dl class="cv">
    <div><dt>1990</dt><dd>Nasce a Pordenone</dd></div>
    <div><dt>400+</dt><dd>Opere realizzate</dd></div>
    <div><dt>2026</dt><dd>Sensazioni senza contorni, Banca Mediolanum, Azzano Decimo</dd></div>
   </dl>
-  <figure class="studio"><video muted loop playsinline preload="none" poster="img/g/th/v0011-04.jpg" data-src="vid/0011-04.mp4" aria-label="Marco dipinge una bottiglia con l'aerografo"></video><figcaption><b>In studio</b> L'aerografo passa sulla bottiglia, strato dopo strato.</figcaption></figure>
-  <h3 class="kicker" style="margin:0">La sera dell'apertura</h3>
-  <div class="reel" tabindex="0" aria-label="Foto dell'inaugurazione">
-   <figure><img src="img/live1.jpg" alt="Visitatori all'inaugurazione davanti alle tele" loading="lazy"><figcaption>Il pubblico</figcaption></figure>
+  <figure class="studio"><video muted loop playsinline preload="none" poster="img/g/th/v0011-04.jpg" data-src="vid/0011-04.mp4" aria-label="Marco dipinge una bottiglia con l’aerografo"></video><figcaption><b>In studio</b> L’aerografo passa sulla bottiglia, strato dopo strato.</figcaption></figure>
+  <h3 class="sub">La sera dell’apertura</h3>
+  <div class="reel" tabindex="0" aria-label="Foto dell’inaugurazione">
+   <figure><img src="img/live1.jpg" alt="Visitatori all’inaugurazione davanti alle tele" loading="lazy"><figcaption>Il pubblico</figcaption></figure>
    <figure><img src="img/mostra1.jpg" alt="Le tele lungo il corridoio della sede Banca Mediolanum" loading="lazy"><figcaption>Il corridoio</figcaption></figure>
-   <figure><img src="img/live2.jpg" alt="Marco Bomben racconta un'opera ai visitatori" loading="lazy"><figcaption>Davanti alle tele</figcaption></figure>
+   <figure><img src="img/live2.jpg" alt="Marco Bomben racconta un’opera ai visitatori" loading="lazy"><figcaption>Davanti alle tele</figcaption></figure>
    <figure><img src="img/live4.jpg" alt="Sala con quattro tele e poltrone rosse" loading="lazy"><figcaption>La sala</figcaption></figure>
   </div>
   <button class="link" type="button" id="allphotos" style="all:unset;cursor:pointer;font-weight:700;border-bottom:2px solid currentColor;padding-bottom:2px;justify-self:start">Tutte le foto <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></button>
-  <a class="link" href="https://www.nordestnews.com/arte/dirompenti-cromatismi-improvvisi-marco-bomben/" target="_blank" rel="noopener">Leggi l'articolo su Nordest News</a>
+  <a class="link" href="https://www.nordestnews.com/arte/dirompenti-cromatismi-improvvisi-marco-bomben/" target="_blank" rel="noopener">Leggi l’articolo su Nordest News</a>
  </div>
 </div></section>
 
 <section class="pers" id="personaggio" aria-labelledby="pers-t"><div class="wrap pers-in">
  <div class="pers-txt">
-  <p class="kicker">Il personaggio</p>
-  <h2 class="big" id="pers-t">Esce dalla <mark>tela</mark>.</h2>
+  <h2 class="big" id="pers-t">Esce dalla tela.</h2>
   <p>Torna nei quadri di Marco: la testa squadrata chiusa in una cornice nera, gli occhi che guardano altrove, la bocca a mezzaluna. Qui ha preso corpo.</p>
   <p class="pers-how">Trascinalo per girarlo, toccalo e salta.</p>
   <div class="pers-src" aria-label="Le tre tele in cui compare">
@@ -576,7 +567,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <div class="band" aria-hidden="true"><div class="tr"><span>Sensazioni senza contorni<i>✺</i></span><span><em>Azzano Decimo</em><i>✺</i></span><span>Dal 1 ottobre 2026<i>✺</i></span><span><em>Banca Mediolanum</em><i>✺</i></span></div></div>
 <section id="contatti"><div class="wrap">
- <h2 class="big">Porta a casa un'opera</h2>
+ <h2 class="big">Porta a casa un’opera</h2>
  <a class="ig" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener"><span class="m">Le tele in mostra sono disponibili. Scrivi a Marco su Instagram o via email</span><b>@mbomben</b></a>
  <div class="contact">
   <a href="https://www.gigarte.com/marco-bomben" target="_blank" rel="noopener"><span class="m">Catalogo</span><b>Gigarte</b></a>
@@ -586,12 +577,12 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  </div>
 </div></section>
 </main>
-<footer><div class="bigname" aria-hidden="true">Bomben</div><div class="wrap m"><span>© 2026 Marco Bomben</span><span>Tutte le opere sono di proprietà dell'artista</span><button class="privbtn" type="button" aria-expanded="false" aria-controls="privacy">Privacy</button><button class="up" type="button" id="up">Torna su <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg></button></div>
+<footer><div class="bigname" aria-hidden="true">Bomben</div><div class="wrap m"><span>© 2026 Marco Bomben</span><span>Tutte le opere sono di proprietà dell’artista</span><button class="privbtn" type="button" aria-expanded="false" aria-controls="privacy">Privacy</button><button class="up" type="button" id="up">Torna su <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg></button></div>
 <div class="wrap priv" id="privacy" hidden><h2>Privacy</h2>
 <p><b>Chi gestisce il sito.</b> Marco Bomben, <a href="mailto:bombenmarco@gmail.com">bombenmarco@gmail.com</a>.</p>
 <p><b>Cosa raccoglie.</b> Niente. È una vetrina delle opere: niente cookie, niente statistiche, niente moduli, nessun servizio esterno caricato nella pagina, nemmeno i caratteri.</p>
-<p><b>Hosting.</b> Il sito è ospitato su GitHub Pages (GitHub, Inc.). Come ogni hosting, GitHub registra l'indirizzo IP di chi visita per motivi tecnici e di sicurezza: trovi i dettagli nell'<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">informativa di GitHub</a>.</p>
-<p><b>Memoria del browser.</b> Il sito ricorda solo, finché la scheda resta aperta, che hai già visto l'animazione d'ingresso. Si cancella da sola quando chiudi la scheda.</p>
+<p><b>Hosting.</b> Il sito è ospitato su GitHub Pages (GitHub, Inc.). Come ogni hosting, GitHub registra l’indirizzo IP di chi visita per motivi tecnici e di sicurezza: trovi i dettagli nell'<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">informativa di GitHub</a>.</p>
+<p><b>Memoria del browser.</b> Il sito ricorda solo, finché la scheda resta aperta, che hai già visto l’animazione d’ingresso. Si cancella da sola quando chiudi la scheda.</p>
 <p><b>Se scrivi a Marco.</b> Via email o Instagram i tuoi dati servono solo a risponderti e non vengono passati a nessuno. Instagram, Gigarte e Nordest News sono siti esterni con le loro regole.</p>
 <p><b>I tuoi diritti.</b> Per chiedere di vedere, correggere o cancellare i tuoi dati scrivi a <a href="mailto:bombenmarco@gmail.com">bombenmarco@gmail.com</a>. Puoi anche rivolgerti al Garante per la protezione dei dati personali.</p>
 <p class="upd">Aggiornata a novembre 2026.</p></div></footer>
@@ -604,7 +595,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <script>
 const works=[
  {t:"Opera I",cm:[100,76],room:"0001-07",m:"Tecnica mista su tela",d:3,x:"jpg",p:"Forme nere che si annodano su un fondo azzurro, attraversate da colature rosa e graffi.",alt:"Tela astratta con forme nere su fondo azzurro, rosa, lilla e giallo"},
- {t:"Opera II",cm:[100,96],room:"0002-02",m:"Tecnica mista su tela",d:2,x:"jpg",p:"Due fasce di schizzi corrono da un bordo all'altro e lasciano al centro una linea di bianco.",alt:"Fasce orizzontali di schizzi di colore su fondo bianco"},
+ {t:"Opera II",cm:[100,96],room:"0002-02",m:"Tecnica mista su tela",d:2,x:"jpg",p:"Due fasce di schizzi corrono da un bordo all’altro e lasciano al centro una linea di bianco.",alt:"Fasce orizzontali di schizzi di colore su fondo bianco"},
  {t:"Opera III",cm:[140,71],room:"0003-07",m:"Acrilico e spray su tela",d:3,x:"jpg",p:"Sfere lucide che sembrano gonfiarsi verso chi guarda, chiuse da un contorno nero deciso.",alt:"Tela orizzontale con forme sferiche lucide magenta, blu e arancio"},
  {t:"Opera IV",cm:[80,80],round:1,room:"0004-04",m:"Tecnica mista su tela tonda",d:2,x:"webp",p:"Linee nere sottili legano quadrati, cerchi e triangoli. Un omaggio alla geometria del Novecento.",alt:"Tela tonda con linee nere e forme geometriche colorate"},
  {t:"Opera V",cm:[100,100],room:"0006-10",m:"Acrilico e spray su tela",d:3,x:"jpg",p:"Il verde acido al centro spinge tutte le altre forme verso i bordi.",alt:"Forme lucide verdi, azzurre e gialle su fondo nero"},
@@ -618,7 +609,7 @@ const extra=[
  {t:"Opera XI",m:"Acrilico e spray su tela",d:2,x:"jpg",p:"Una sola bolla arancio, enorme, che sembra spingere fuori dalla tela.",alt:"Grande forma lucida arancio con riflesso bianco e contorno blu"},
  {t:"Opera XII",m:"Tecnica mista su tela",d:2,x:"jpg",p:"Il colore cade in verticale: pesca, magenta e viola che colano su un fondo bianco.",alt:"Forme pesca, magenta e viola con lunghe colature verticali"},
  {t:"Opera XIII",m:"Acrilico e spray su bottiglia",d:2,x:"jpg",p:"La pittura esce dalla tela: una bottiglia magnum dipinta a mano, giro dopo giro.",alt:"Bottiglia magnum dipinta a mano con forme geometriche colorate",vids:["0011-04","0011-05","0011-06","0011-07","0011-08"]},
- {t:"La mostra",mostra:1,m:"Banca Mediolanum, Azzano Decimo",p:"La sera dell'apertura e le sale con le tele appese.",alt:"Foto dalla mostra",ph:["0005-01", "0005-02", "0005-04", "0005-05", "0005-06", "0005-08", "0005-09", "0005-10", "0005-11", "0005-13", "0005-14", "0005-15", "0005-16", "0005-17", "0005-18", "0005-19"],vids:["0005-03","0005-07","0005-12","0005-20","0005-21","0005-22"]},
+ {t:"La mostra",mostra:1,m:"Banca Mediolanum, Azzano Decimo",p:"La sera dell’apertura e le sale con le tele appese.",alt:"Foto dalla mostra",ph:["0005-01", "0005-02", "0005-04", "0005-05", "0005-06", "0005-08", "0005-09", "0005-10", "0005-11", "0005-13", "0005-14", "0005-15", "0005-16", "0005-17", "0005-18", "0005-19"],vids:["0005-03","0005-07","0005-12","0005-20","0005-21","0005-22"]},
  {t:"Tele nuove",grp:1,m:"Dallo studio, 2026",p:"Le ultime tele appena finite: prima il dettaglio, poi un passo indietro.",alt:"Video delle tele nuove",vids:["0015-01","0015-02","0015-03","0015-04"]},
  {t:"Oggetti dipinti",grp:1,m:"Caschi, chitarre, skate, carrozzerie",p:"La stessa mano delle tele, su tutto quello che gira, si indossa o si suona.",alt:"Video degli oggetti dipinti",vids:["0013-01","0013-04","0013-06","0013-08","0013-02","0013-05","0013-07","0013-09","0013-03","0013-10","0013-11","0013-12"]},
  {t:"Muri e chioschi",grp:1,m:"Pittura murale e spray",p:"Quando la tela diventa una parete, o un chiosco intero.",alt:"Video dei muri dipinti",vids:["0014-01","0014-02","0014-03","0014-04","0014-05","0014-06"]},
@@ -652,7 +643,7 @@ const fitAll=()=>[...sceneEls].forEach(fitFull);
 works.forEach((w,i)=>{const n=i+1,s=document.createElement('section');s.className='scene';s.id='opera-'+n;s.setAttribute('aria-label',w.t);
  s.innerHTML=`<div class="stage"><div class="aura" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
   <div class="full${w.x==="webp"?" round":""}"><button type="button" aria-label="Guarda i dettagli di ${w.t}"><img ${i>1?'data-src':'src'}="img/opera${n}-grande.${w.x}" alt="${w.alt}" decoding="async"><span class="sheen" aria-hidden="true"></span></button></div>
-  <div class="info"><span class="num" aria-hidden="true">${pad(n)}</span><h3>${w.t}</h3><p class="m">${w.m} <span class="chip">Disponibile</span> <button class="share" type="button">Condividi ${ic('arrow-up-right')}</button></p><p>${w.p}</p><span class="acts"><button class="pill" type="button">Guarda i dettagli ${ic('arrow-up-right')}</button>${w.room?'<button class="pill room" type="button">Vedila in casa ⌂</button>':''}<a class="ask" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener">Chiedi di quest'opera</a></span><span class="tiltnote">Inclina il telefono: la luce scorre sulla vernice</span></div>
+  <div class="info"><span class="num" aria-hidden="true">${pad(n)}</span><h3>${w.t}</h3><p class="m">${w.m} <span class="chip">Disponibile</span> <button class="share" type="button">Condividi ${ic('arrow-up-right')}</button></p><p>${w.p}</p><span class="acts"><button class="pill" type="button">Guarda i dettagli ${ic('arrow-up-right')}</button>${w.room?'<button class="pill room" type="button">Vedila in casa ⌂</button>':''}<a class="ask" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener">Chiedi di quest’opera</a></span><span class="tiltnote">Inclina il telefono: la luce scorre sulla vernice</span></div>
   <div class="det" aria-hidden="true" title="Apri il dettaglio"><img ${i>1?'data-src':'src'}="img/opera${n}-dettaglio1.jpg" alt="" decoding="async"${i===0?' fetchpriority="high"':''}></div>
   <div class="hint" aria-hidden="true"><b>${w.t}, da vicino</b><span>Scorri per fare un passo indietro</span></div>
   <span class="cnt">${pad(n)} / ${pad(works.length)}</span></div>`;
@@ -671,7 +662,7 @@ works.forEach((w,i)=>{const n=i+1,s=document.createElement('section');s.classNam
 (function(){const AFTER=4,sec=document.createElement('section');sec.className='pausa';sec.id='pausa';sec.setAttribute('aria-labelledby','pz-t');
  const drip=`<svg viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff2e88" d="M0 0H100V30C92 30 90 40 89 62C88 74 80 74 79 62C78 44 70 34 60 34C52 34 50 40 49 86C48 102 38 102 37 86C36 50 30 36 20 36C12 36 10 42 9 54C8 64 2 64 1 54L0 30Z"/><path fill="#2f7cff" d="M0 0H55V14C50 14 48 20 47 34C46 42 40 42 39 34C38 22 34 16 26 16C18 16 16 20 15 26C14 32 8 32 7 26C6 18 3 14 0 14Z"/></svg>`;
  sec.innerHTML=`<div class="aura" aria-hidden="true"></div><div class="wrap pz-in">
-  <div class="pz-head"><span class="pz-tag">Pausa ✺</span><h3 id="pz-t">Gioca con le <span>tele</span></h3><p class="pz-how">Rimetti insieme un'opera, indovina da quale tela viene un dettaglio, oppure dipingi e lascia colare il colore.</p>
+  <div class="pz-head"><h3 id="pz-t">Gioca con le tele</h3><p class="pz-how">Rimetti insieme un’opera, indovina da quale tela viene un dettaglio, oppure dipingi e lascia colare il colore.</p>
    <a class="pz-go" href="giochi.html">Vai ai giochi ${ic('arrow-right')}</a></div>
   <div class="pz-cards">
    <a class="pz-card" href="giochi.html#puzzle"><span class="im" style="--bg:url(img/opera5.jpg)"><span class="grid"></span><span class="lift"></span></span><span><b>Il puzzle</b><i>Una tela in pezzi, contro il tempo</i></span></a>
@@ -742,7 +733,7 @@ function buildHero(){const keep=mark.style.transform;mark.style.transform='none'
    for(let k=0;k<nd;k++){let q=Math.floor(rnd()*legs.length);if(used.has(q))q=(q+1)%legs.length;if(used.has(q))break;used.add(q);
     const round=ch==='C'||ch==='O',x=L.left-hr.left+L.width*legs[q]+(rnd()-.5)*L.width*.04,y=baseY-fs*(round?.05:.012),room=Math.max(0,foot-y);if(room<20)continue;const long=rnd()<.45;
     const HW={M:.1,A:.1,N:.1,R:.1,B:.16,E:.2,C:.12,O:.12}[ch]||.1,ink0=L.left-hr.left+L.width*.09,ink1=L.right-hr.left-L.width*.09;
-    // l'attacco non può essere più largo della gamba né uscire dal bordo della lettera
+    // l’attacco non può essere più largo della gamba né uscire dal bordo della lettera
     const maxB=Math.max(2,Math.min(HW*L.width,x-ink0,ink1-x));let w=Math.max(fs*.06,fs*(.03+rnd()*.04)*wk);w=Math.min(w,maxB*1.25);
     // dove il fondo della lettera è bianco tela la goccia non avrebbe colore: niente goccia lì
     const ac=sampleArea?sampleArea(x,y-fs*.006,Math.max(1.5,w*.2),fs*.025):'';if(ac===null)continue;
@@ -799,7 +790,7 @@ function stage(){if(!window.gsap||!window.ScrollTrigger)return;gsap.registerPlug
   let idle;lenis.on('scroll',()=>{clearTimeout(idle);idle=setTimeout(()=>{if(lenis.isStopped||lb.open)return;const y=lenis.scroll;
    for(const s of sceneEls){const len=s.offsetHeight-innerHeight,p=(y-s.offsetTop)/len;if(p<=0||p>=1)continue;
     const t=p<REST/2?0:p<(1+REST)/2?REST:1,ty=s.offsetTop+len*t;if(Math.abs(ty-y)>3)lenis.scrollTo(ty,{duration:.9,onComplete:()=>navigator.vibrate&&navigator.vibrate(8)});break}},200)})}
- // tastiera: frecce sinistra e destra per passare da una tela all'altra
+ // tastiera: frecce sinistra e destra per passare da una tela all’altra
  addEventListener('keydown',e=>{if(lb.open||e.altKey||e.metaKey||e.ctrlKey||/input|textarea/i.test(e.target.tagName))return;if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
   const y=lenis?lenis.scroll:scrollY,list=[...sceneEls];let i=list.findIndex(s=>y>=s.offsetTop-innerHeight*.5&&y<s.offsetTop+s.offsetHeight-innerHeight*.5);if(i<0)return;
   e.preventDefault();const r=restY(list[i]),j=e.key==='ArrowRight'?(y<r-20?i:i+1):(y>r+20?i:i-1);
@@ -825,7 +816,7 @@ function stage(){if(!window.gsap||!window.ScrollTrigger)return;gsap.registerPlug
   ScrollTrigger.create({trigger:mark,start:'top top+='+mark.getBoundingClientRect().top,end:()=>'+='+Math.max(200,mark.offsetHeight-90),pin:true,pinSpacing:false,scrub:true,animation:tw,invalidateOnRefresh:true,
    onUpdate:self=>{const done=self.progress>.995;logo.classList.toggle('on',done);mark.style.visibility=done?'hidden':'visible'}});
   gsap.from('.intro>*',{y:40,opacity:0,duration:.9,ease:'power3.out',stagger:.1,delay:1.1});
-  gsap.from('.sticker',{scale:0,rotate:-180,duration:.8,ease:'back.out(2)',delay:1.5});
+  gsap.from('.sticker',{scale:0,rotate:-180,duration:.8,ease:'expo.out',delay:1.5});
   gsap.fromTo('.melt',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'.door',start:'top bottom',end:'top 35%',scrub:true}});
   gsap.fromTo('.story blockquote .w',{opacity:.14},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.story blockquote',start:'top 75%',end:'bottom 40%',scrub:true}});
   // soglia: le parole si accendono
@@ -843,11 +834,11 @@ function stage(){if(!window.gsap||!window.ScrollTrigger)return;gsap.registerPlug
     .fromTo(det,{'--f':0},{'--f':1,duration:.2},.38)
     .fromTo(full,{scale:1.3,opacity:0},{scale:1,opacity:1,duration:.4,ease:'power2.out'},.24)
     .fromTo(s.querySelector('.aura'),{opacity:0,scale:.6},{opacity:.32,scale:1,duration:.4},.24)
-    .fromTo(info,{y:50,opacity:0,rotate:-2},{y:0,opacity:1,rotate:0,stagger:.025,duration:.14,ease:'back.out(1.6)'},.56)
+    .fromTo(info,{y:50,opacity:0,rotate:-2},{y:0,opacity:1,rotate:0,stagger:.025,duration:.14,ease:'power3.out'},.56)
     .to({},{duration:.2},.8);
    tl.eventCallback('onUpdate',()=>det.classList.toggle('rest',tl.progress()>.6))});
-  gsap.from('.index button',{y:60,opacity:0,rotate:()=>gsap.utils.random(-6,6),duration:.8,ease:'back.out(1.4)',stagger:.06,scrollTrigger:{trigger:'.index',start:'top 85%',once:true}});
-  gsap.from('.portrait',{y:120,rotate:-12,opacity:0,duration:1,ease:'back.out(1.3)',scrollTrigger:{trigger:'#marco',start:'top 75%',once:true}});
+  gsap.from('.index button',{y:60,opacity:0,rotate:()=>gsap.utils.random(-6,6),duration:.8,ease:'expo.out',stagger:.06,scrollTrigger:{trigger:'.index',start:'top 85%',once:true}});
+  gsap.from('.portrait',{y:120,rotate:-12,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#marco',start:'top 75%',once:true}});
   gsap.from('.story>*',{y:40,opacity:0,duration:.8,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:'.story',start:'top 80%',once:true}});
   // titoli che salgono riga per riga da dietro una maschera (SplitText, già nel pacchetto GSAP)
   if(window.SplitText){gsap.registerPlugin(SplitText);document.querySelectorAll('#indice .big,.big2,.pers .big,#contatti .big').forEach(h=>{SplitText.create(h,{type:'lines',mask:'lines',autoSplit:true,linesClass:'ln',
@@ -856,11 +847,11 @@ function stage(){if(!window.gsap||!window.ScrollTrigger)return;gsap.registerPlug
   gsap.fromTo('.bigname',{yPercent:60,letterSpacing:'.1em'},{yPercent:0,letterSpacing:'-.03em',ease:'none',scrollTrigger:{trigger:'.bigname',start:'top bottom',end:()=>Math.min(ScrollTrigger.maxScroll(window),document.querySelector('.bigname').getBoundingClientRect().bottom+scrollY-innerHeight*.75),scrub:true,invalidateOnRefresh:true}});
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
    // pulsanti magnetici
-   document.querySelectorAll('.cue,.ig,.contact>a,header nav a').forEach(el=>{const mx=gsap.quickTo(el,'x',{duration:.5,ease:'elastic.out(1,.5)'}),my=gsap.quickTo(el,'y',{duration:.5,ease:'elastic.out(1,.5)'}),k=el.classList.contains('ig')?.08:.3;
+   document.querySelectorAll('.cue,.ig,.contact>a,header nav a').forEach(el=>{const mx=gsap.quickTo(el,'x',{duration:.5,ease:'power3.out'}),my=gsap.quickTo(el,'y',{duration:.5,ease:'power3.out'}),k=el.classList.contains('ig')?.08:.3;
     el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();mx((e.clientX-r.left-r.width/2)*k);my((e.clientY-r.top-r.height/2)*k)});el.addEventListener('pointerleave',()=>{mx(0);my(0)})});
    // indice: la tela segue il mouse
    const peek=document.getElementById('peek'),pi=peek.querySelector('img'),px2=gsap.quickTo(peek,'x',{duration:.5,ease:'power3'}),py2=gsap.quickTo(peek,'y',{duration:.5,ease:'power3'}),pr=gsap.quickTo(peek,'rotation',{duration:.6,ease:'power3'});let lx=0;
-   index.querySelectorAll('button').forEach((b,i)=>{b.addEventListener('pointerenter',()=>{pi.src=`img/opera${i+1}-grande.${works[i].x}`;peek.classList.add('on');gsap.to(peek,{scale:1,duration:.4,ease:'back.out(2)'})});
+   index.querySelectorAll('button').forEach((b,i)=>{b.addEventListener('pointerenter',()=>{pi.src=`img/opera${i+1}-grande.${works[i].x}`;peek.classList.add('on');gsap.to(peek,{scale:1,duration:.4,ease:'expo.out'})});
     b.addEventListener('pointerleave',()=>{peek.classList.remove('on');gsap.to(peek,{scale:.6,duration:.3})})});
    index.addEventListener('pointermove',e=>{px2(e.clientX);py2(e.clientY-180);pr(gsap.utils.clamp(-12,12,(e.clientX-lx)*.8));lx=e.clientX},{passive:true});
    // foto della serata: si trascinano col mouse
@@ -922,7 +913,7 @@ async function openAt(j,from){if(pswp||j<0)return pswp;const PS=await loadPS();i
  pswp.on('uiRegister',()=>{
   pswp.ui.registerElement({name:'mb-title',order:5,isButton:false,appendTo:'bar',onInit:el=>{ttl=el}});
   pswp.ui.registerElement({name:'mb-foot',order:6,isButton:false,appendTo:'wrapper',onInit:el=>{foot=el;
-   el.innerHTML=`<p class="mb-d"></p><div class="mb-th" role="group" aria-label="Immagini di quest'opera"></div><div class="mb-act"><button class="arb" type="button" hidden>${ic('wall')}Vedi sul tuo muro</button><a class="ask" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener">Chiedi di quest'opera ${ic('arrow-up-right')}</a></div>`;
+   el.innerHTML=`<p class="mb-d"></p><div class="mb-th" role="group" aria-label="Immagini di quest’opera"></div><div class="mb-act"><button class="arb" type="button" hidden>${ic('wall')}Vedi sul tuo muro</button><a class="ask" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener">Chiedi di quest’opera ${ic('arrow-up-right')}</a></div>`;
    desc=el.querySelector('.mb-d');thumbs=el.querySelector('.mb-th');arb=el.querySelector('.arb');arb.onclick=()=>arOpen(curWork,arb)}});
  });
  const sync=()=>{const i=pswp.currIndex,it=seq[i];if(!it||!ttl)return;
@@ -947,10 +938,10 @@ const IG='https://www.instagram.com/mbomben/';
 let arLink=null,qrLib=null;
 function arOpen(n,btn){const w=works[n-1];if(!w||!w.cm)return;const name=`${w.t} · Marco Bomben`,glb=new URL(`ar/opera${n}.glb`,location.href).href;
  if(arMode==='ios'){
-  // Quick Look parte da un <a rel="ar"> con un'immagine dentro; il bottone nel banner porta a Instagram
+  // Quick Look parte da un <a rel="ar"> con un’immagine dentro; il bottone nel banner porta a Instagram
   if(!arLink){arLink=document.createElement('a');arLink.rel='ar';arLink.hidden=true;arLink.appendChild(document.createElement('img'));document.body.appendChild(arLink);
    arLink.addEventListener('message',e=>{if(e.data==='_apple_ar_quicklook_button_tapped')location.href=IG})}
-  const q=new URLSearchParams({checkoutTitle:name,checkoutSubtitle:`${w.m}, ${sizeOf(w)}`,callToAction:"Chiedi di quest'opera"});
+  const q=new URLSearchParams({checkoutTitle:name,checkoutSubtitle:`${w.m}, ${sizeOf(w)}`,callToAction:"Chiedi di quest’opera"});
   arLink.href=`ar/opera${n}.usdz#${q.toString().replace(/\+/g,'%20')}`;arLink.click();return}
  if(arMode==='android'){
   // se il telefono non ha Scene Viewer torna qui con #muro-N!: lo diciamo invece di riprovare
@@ -970,7 +961,7 @@ pic.style.backgroundImage=`url("img/opera${n}-grande.${w.x}")`;pic.classList.tog
   try{const qr=(await qrLib)(0,'M');qr.addData(url);qr.make();box.innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){box.textContent=url}}
  const host=pswp?pswp.element:document.body;if(d.parentNode!==host)host.appendChild(d);
  d.showModal();d._from=btn||null;
- if(window.gsap&&!reduce){gsap.fromTo(d,{y:30,scale:.96,opacity:0},{y:0,scale:1,opacity:1,duration:.45,ease:'power3.out',clearProps:'all'});gsap.from(pic,{y:-40,rotate:-4,opacity:0,duration:.7,delay:.15,ease:'elastic.out(1,.6)',clearProps:'transform,opacity'})}}
+ if(window.gsap&&!reduce){gsap.fromTo(d,{y:30,scale:.96,opacity:0},{y:0,scale:1,opacity:1,duration:.45,ease:'power3.out',clearProps:'all'});gsap.from(pic,{y:-40,rotate:-4,opacity:0,duration:.7,delay:.15,ease:'expo.out',clearProps:'transform,opacity'})}}
 function arClose(){const d=document.getElementById('ardlg');if(d.open)d.close()}
 (function(){const d=document.getElementById('ardlg');document.getElementById('arx').onclick=arClose;
  d.addEventListener('click',e=>{if(e.target===d)arClose()});
@@ -994,7 +985,7 @@ function arClose(){const d=document.getElementById('ardlg');if(d.open)d.close()}
   const t=document.querySelector(h);if(!t)return;lenis?lenis.scrollTo(t,{duration:1.4}):t.scrollIntoView({behavior:reduce?'auto':'smooth'})});
 })();
 
-// la parete: tutte le tele e i dettagli su un muro che si trascina all'infinito
+// la parete: tutte le tele e i dettagli su un muro che si trascina all’infinito
 (function(){const wall=document.getElementById('wall'),inn=document.getElementById('wallin'),btn=document.getElementById('wallbtn');
  // ordine misto: ogni tela seguita dai suoi dettagli, poi rimescolato a blocchi
  const all=seq.map((o,j)=>({...o,j}));seed=3;for(let i=all.length-1;i>0;i--){const k=Math.floor(rnd()*(i+1));[all[i],all[k]]=[all[k],all[i]]}
@@ -1024,7 +1015,7 @@ function arClose(){const d=document.getElementById('ardlg');if(d.open)d.close()}
   document.getElementById('wallx').focus()}
  function close(){wall.classList.remove('open');cancelAnimationFrame(raf);document.documentElement.style.overflow='';lenis&&lenis.start()}
  window.openWall=open;document.getElementById('allphotos').onclick=()=>open('foto');document.getElementById('wcount').textContent=`${all.filter(o=>o.c==='tela').length} opere, ${all.filter(o=>o.c!=='video').length} immagini, ${all.filter(o=>o.c==='video').length} video.`;
- btn.onclick=()=>{if(!window.gsap||reduce)return open();gsap.timeline().to(btn,{scale:.86,rotate:-4,duration:.09,ease:'power2.in'}).add(open).to(btn,{scale:1,rotate:0,duration:.45,ease:'elastic.out(1,.45)',clearProps:'scale,rotate'})};document.getElementById('openwall2').onclick=open;document.getElementById('navwall').onclick=e=>{e.preventDefault();open()};
+ btn.onclick=()=>{if(!window.gsap||reduce)return open();gsap.timeline().to(btn,{scale:.86,rotate:-4,duration:.09,ease:'power2.in'}).add(open).to(btn,{scale:1,rotate:0,duration:.45,ease:'expo.out',clearProps:'scale,rotate'})};document.getElementById('openwall2').onclick=open;document.getElementById('navwall').onclick=e=>{e.preventDefault();open()};
  document.getElementById('wallx').onclick=close;
  addEventListener('keydown',e=>{if(!wall.classList.contains('open')||lb.open)return;if(e.key==='Escape')close();const k={ArrowLeft:[8,0],ArrowRight:[-8,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(k){vx+=k[0];vy+=k[1]}});
  document.querySelectorAll('.wf button').forEach(b=>b.onclick=()=>setFilter(b.dataset.f));document.getElementById('zi').onclick=()=>setZoom(zoom*1.25);document.getElementById('zo').onclick=()=>setZoom(zoom/1.25);
@@ -1033,7 +1024,7 @@ function arClose(){const d=document.getElementById('ardlg');if(d.open)d.close()}
  addEventListener('pointerup',()=>{if(!drag)return;drag=null;wall.classList.remove('drag')});
  wall.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey){setZoom(zoom*(e.deltaY<0?1.08:1/1.08));return}vx-=e.deltaX*.12+(e.shiftKey?e.deltaY*.12:0);vy-=e.shiftKey?0:e.deltaY*.12},{passive:false});
  addEventListener('resize',()=>{if(wall.classList.contains('open')){tiles=[];layout()}});
- // il bottone compare dopo l'apertura e resta sempre a portata
+ // il bottone compare dopo l’apertura e resta sempre a portata
  const mk=document.getElementById('marco');const ix=document.getElementById('indice'),tog=()=>{const r=ix.getBoundingClientRect();const q=document.getElementById('pausa')?.getBoundingClientRect();btn.classList.toggle('show',scrollY>innerHeight*.6&&scrollY+innerHeight<mk.offsetTop+innerHeight*.4&&!(r.top<innerHeight*.85&&r.bottom>innerHeight*.15)&&!(q&&q.top<innerHeight*.7&&q.bottom>innerHeight*.3))};addEventListener('scroll',tog,{passive:true});tog();
  if(location.hash==='#parete')setTimeout(open,300);
 })();

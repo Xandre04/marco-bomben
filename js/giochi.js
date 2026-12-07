@@ -66,7 +66,7 @@ function splash(el,cols){if(!window.gsap||reduce)return;const r=el.getBoundingCl
   if(okCount()===N*N)setTimeout(win,380)}
  function win(){won=true;const ms=performance.now()-t0;stopClock();tmEl.textContent=fmt(ms);board.classList.add('won');sel=null;vib([10,60,20,60,30]);
   const old=store.get(recKey()),rec=!old||ms<old.ms;if(rec)store.set(recKey(),{ms:Math.round(ms),mv:moves});
-  how.textContent=`Fatta in ${fmt(ms)} e ${moves} ${moves===1?'mossa':'mosse'}.${rec&&old?' Nuovo record!':''} Mescola per riprovare, o scegli un'altra tela.`;showRec();
+  how.textContent=`Fatta in ${fmt(ms)} e ${moves} ${moves===1?'mossa':'mosse'}.${rec&&old?' Nuovo record!':''} Mescola per riprovare, o scegli un’altra tela.`;showRec();
   splash(board,[getComputedStyle(sec).getPropertyValue('--glow').trim()||'#ff2e88','#fff','#ff2e88'])}
  function bind(t,k){let st=null,drag=false,over=null;
   const cellAt=(x,y)=>{const r=board.getBoundingClientRect();if(x<r.left||x>r.right||y<r.top||y>r.bottom)return -1;return Math.min(N-1,Math.floor((y-r.top)/r.height*N))*N+Math.min(N-1,Math.floor((x-r.left)/r.width*N))};
