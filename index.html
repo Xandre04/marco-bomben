@@ -252,6 +252,44 @@ dl.cv dt{font-weight:800;font-variant-numeric:tabular-nums}dl.cv dd{margin:0}
 :is(a,button,[tabindex]):focus-visible{outline:3px solid var(--pink)!important;outline-offset:3px!important}
 #contatti :focus-visible,.band :focus-visible{outline-color:var(--ink)!important}
 @media (prefers-reduced-motion:reduce){.chip::before{animation:none}.band .tr{transform:none!important}}
+/* com’è fatta una tela: Opera I si smonta a strati seguendo lo scroll, poi si ricompone */
+.eso{position:relative;background:var(--dark);color:#fff;height:360vh}
+.eso-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.eso-in{height:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:1fr auto;column-gap:var(--gap);row-gap:var(--s4);padding-top:96px;padding-bottom:var(--s4)}
+.eso-txt{grid-column:1/5;grid-row:1;align-self:end;display:grid;gap:var(--s2)}
+.eso-txt .big{font-size:clamp(2.6rem,4.6vw,4.6rem)}
+.eso-txt p{margin:0;color:#a3a29d;max-width:34ch}
+.eso-txt .eso-src{font-size:13px;color:#6d6c67;max-width:48ch}
+.eso-leg{grid-column:1/5;grid-row:2;list-style:none;margin:0;padding:0;display:grid}
+.eso-leg li{display:grid;grid-template-columns:26px 1fr;column-gap:12px;padding-block:7px;border-top:1px solid #262626;color:#5f5e5a;transition:color .3s}
+.eso-leg li i{grid-row:1/3;align-self:start;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font:800 12px/1 var(--display);font-style:normal;font-variant-numeric:tabular-nums;transition:background .3s,border-color .3s,color .3s}
+.eso-leg b{font:800 1.0625rem/1.2 var(--display);font-variation-settings:"wdth" 85}
+.eso-leg span{font-size:14px;line-height:1.4}
+.eso-leg li.on{color:#fff}.eso-leg li.on span{color:#a3a29d}
+.eso-leg li.on i{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.eso-leg .eso-hint{display:none}
+.eso-stage{grid-column:5/13;grid-row:1/3;position:relative;min-height:0;perspective:2200px;display:grid;place-items:center}
+.eso-obj{position:relative;width:var(--w,60vw);aspect-ratio:998/1009;transform-style:preserve-3d;will-change:transform}
+.eso-l{position:absolute;inset:0;transform-style:preserve-3d}
+.eso-l>img,.eso-l>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.eso-glass{outline:1px solid rgba(255,255,255,calc(.4*var(--x,0)));background:rgba(255,255,255,calc(.012*var(--x,0)))}
+.eso-n{position:absolute;left:calc(var(--w)*.02);top:calc(var(--w)*.02);width:calc(var(--w)*.075);height:calc(var(--w)*.075);border-radius:50%;background:var(--pink);color:var(--ink);display:grid;place-items:center;font:800 calc(var(--w)*.036)/1 var(--display);font-style:normal;opacity:var(--x,0)}
+.eso-line{position:absolute;width:0;height:var(--z,0px);border-left:1px dashed rgba(255,255,255,.4);transform-origin:0 0;transform:rotateX(90deg);opacity:var(--lo,0)}
+.eso-line:nth-of-type(1){left:0;top:0}.eso-line:nth-of-type(2){left:100%;top:0}.eso-line:nth-of-type(3){left:0;top:100%}.eso-line:nth-of-type(4){left:100%;top:100%}
+/* senza movimento: la tela resta aperta, tutti gli strati in vista */
+.eso.still{height:auto}.eso.still .eso-pin{position:relative;height:auto}.eso.still .eso-in{height:auto;min-height:100vh;padding-block:var(--s6)}
+@media (max-width:900px){
+ .eso-in{grid-template-rows:auto 1fr auto;row-gap:var(--s2);padding-top:84px;padding-bottom:max(var(--s3),env(safe-area-inset-bottom))}
+ .eso-txt,.eso-leg,.eso-stage{grid-column:1/-1}
+ .eso-txt{grid-row:1;gap:var(--s1)}.eso-txt .big{font-size:clamp(2.2rem,10vw,3.4rem)}.eso-txt p{font-size:var(--t-s)}
+ .eso-stage{grid-row:2}
+ .eso-leg{grid-row:3;min-height:76px}
+ .eso-leg li,.eso-hint{grid-area:1/1;border-top:1px solid #262626;opacity:0;transition:opacity .25s}
+ .eso-leg li.cur,.eso-leg.none .eso-hint{opacity:1}
+ .eso-leg .eso-hint{display:block;padding-top:9px;color:#a3a29d;font-weight:700;font-size:var(--t-s)}
+ .eso.still .eso-leg{min-height:0}.eso.still .eso-leg li{grid-area:auto;opacity:1}.eso.still .eso-leg .eso-hint{display:none}
+ .eso.still .eso-stage{min-height:62vw;margin-block:var(--s4)}
+}
 /* il personaggio: sezione pastello come le tele da cui nasce */
 .pers{background:#f5cce2;color:var(--ink);padding-block:var(--s6);overflow:hidden}
 .pers-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center}
@@ -549,6 +587,33 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <a class="link" href="https://www.nordestnews.com/arte/dirompenti-cromatismi-improvvisi-marco-bomben/" target="_blank" rel="noopener">Leggi l’articolo su Nordest News</a>
  </div>
 </div></section>
+
+<section class="eso" id="strati" aria-labelledby="eso-t"><div class="eso-pin"><div class="wrap eso-in">
+ <div class="eso-txt">
+  <h2 class="big" id="eso-t">Com’è fatta una tela</h2>
+  <p>Opera V, smontata nell’ordine in cui Marco la dipinge: prima le bolle di colore pieno, poi la sfumatura, il nero e infine i dettagli. Scorri e gli strati si staccano uno alla volta.</p>
+  <p class="eso-src">Gli strati di colore sono ricavati dalla foto della tela.</p>
+ </div>
+ <ol class="eso-leg none" reversed>
+  <li class="eso-hint" aria-hidden="true">Scorri: la tela si smonta.</li>
+  <li data-l="6"><i aria-hidden="true">7</i><b>I riflessi</b><span>L’ultimo tocco: il bianco che fa sembrare le bolle di vetro.</span></li>
+  <li data-l="5"><i aria-hidden="true">6</i><b>Le linee di luce</b><span>Dettagli in giallo, magenta e azzurro, tirati lungo i bordi.</span></li>
+  <li data-l="4"><i aria-hidden="true">5</i><b>Il nero</b><span>Arriva dopo: riempie lo spazio fra le bolle e ne taglia il contorno.</span></li>
+  <li data-l="3"><i aria-hidden="true">4</i><b>La sfumatura</b><span>Sopra, lo spray porta ogni bolla dal chiaro allo scuro.</span></li>
+  <li data-l="2"><i aria-hidden="true">3</i><b>Il colore pieno</b><span>Il punto di partenza: ogni bolla è un colore steso piatto.</span></li>
+  <li data-l="1"><i aria-hidden="true">2</i><b>La tela</b><span>Tirata sul telaio e fissata sul retro.</span></li>
+  <li data-l="0"><i aria-hidden="true">1</i><b>Il telaio</b><span>Listelli di legno. Opera V misura 100 × 100 cm.</span></li>
+ </ol>
+ <div class="eso-stage" role="img" aria-label="Opera V scomposta in sette strati sovrapposti: telaio, tela, colore pieno, sfumatura, nero, linee di luce, riflessi"><div class="eso-obj">
+  <div class="eso-l"><svg viewBox="0 0 998 1009" aria-hidden="true"><defs><linearGradient id="eso-w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b27a"/><stop offset=".5" stop-color="#c79a5e"/><stop offset="1" stop-color="#b3864d"/></linearGradient><pattern id="eso-v" width="90" height="12" patternUnits="userSpaceOnUse"><path d="M0 6c20-3 40 3 60 0s25-2 30 0" fill="none" stroke="#8f6a3a" stroke-opacity=".35" stroke-width="1.4"/></pattern></defs><g fill-rule="evenodd"><path id="eso-fr" d="M0 0h998v1009H0zM54 54v424h418V54zM526 54v424h418V54zM54 532v423h418V532zM526 532v423h418V532z" fill="url(#eso-w)"/><use href="#eso-fr" fill="url(#eso-v)"/></g><path d="M0 0l54 54M998 0l-54 54M0 1009l54-54M998 1009l-54-54" stroke="#7a5a30" stroke-opacity=".6" stroke-width="2"/></svg><i class="eso-line"></i><i class="eso-line"></i><i class="eso-line"></i><i class="eso-line"></i><i class="eso-n">1</i></div>
+  <div class="eso-l"><svg viewBox="0 0 998 1009" aria-hidden="true"><filter id="eso-t-f"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .55 0"/></filter><rect width="998" height="1009" fill="#ebe4d3"/><rect width="998" height="1009" filter="url(#eso-t-f)" opacity=".5"/><rect x="2" y="2" width="994" height="1005" fill="none" stroke="#c9bea6" stroke-width="4"/></svg><i class="eso-n">2</i></div>
+  <div class="eso-l eso-glass"><img src="img/esploso/pieno.webp" alt="" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">3</i></div>
+  <div class="eso-l eso-glass"><img src="img/esploso/sfumatura.webp" alt="" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">4</i></div>
+  <div class="eso-l eso-glass"><img src="img/esploso/nero.webp" alt="" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">5</i></div>
+  <div class="eso-l eso-glass"><img src="img/esploso/linee.webp" alt="" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">6</i></div>
+  <div class="eso-l eso-glass"><img class="eso-orig" src="img/opera5-grande.jpg" alt="" width="998" height="1009" loading="lazy" decoding="async"><img src="img/esploso/riflessi.webp" alt="" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">7</i></div>
+ </div></div>
+</div></div></section>
 
 <section class="pers" id="personaggio" aria-labelledby="pers-t"><div class="wrap pers-in">
  <div class="pers-txt">
@@ -1088,6 +1153,30 @@ function arClose(){const d=document.getElementById('ardlg');if(d.open)d.close()}
  if(!ok){st.querySelector('canvas').remove();return}
  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
   import('./js/mascotte.js').then(m=>m.mount(st,{reduce})).then(()=>requestAnimationFrame(()=>st.classList.add('live'))).catch(()=>{})},{rootMargin:'600px 0px'});io.observe(st)})();
+// com’è fatta una tela: gli strati si staccano dall’alto, uno alla volta, e poi si richiudono
+(function(){const sec=document.getElementById('strati');if(!sec)return;
+ const stage=sec.querySelector('.eso-stage'),obj=sec.querySelector('.eso-obj'),L=[...sec.querySelectorAll('.eso-l')],orig=sec.querySelector('.eso-orig'),leg=sec.querySelector('.eso-leg'),items=[...leg.querySelectorAll('li[data-l]')];
+ const seg=(p,a,b)=>clamp((p-a)/(b-a)),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const AR=998/1009,N=L.length;let W=0,gap=0,last=0;
+ function size(){const r=stage.getBoundingClientRect(),mob=innerWidth<=900;W=Math.max(160,Math.min(r.width*(mob?.9:.72),r.height*(mob?.78:.72)*AR,760));gap=W*(mob?.15:.17);obj.style.setProperty('--w',W+'px')}
+ function draw(p){last=p;
+  // giro: da frontale a vista dall’alto di sbieco
+  const turn=io(seg(p,.04,.24))*(1-io(seg(p,.84,.98)));
+  // fessure tra gli strati: si apre prima quella in cima, si chiude prima quella in fondo
+  const gapOpen=L.map((_,j)=>j?io(seg(p,.12+(N-1-j)*.05,.28+(N-1-j)*.05))*(1-io(seg(p,.62+(j-1)*.035,.76+(j-1)*.035))):0);
+  let z=0;const zs=gapOpen.map(x=>z+=x*gap);
+  const s=1-.38*turn,top=zs[N-1];
+  obj.style.transform=`rotateX(${54*turn}deg) rotateZ(${-32*turn}deg) scale3d(${s},${s},${s}) translateZ(${-top/2}px)`;
+  L.forEach((l,i)=>{const x=i?gapOpen[i]:gapOpen[1];l.style.transform=`translateZ(${zs[i]}px)`;l.style.setProperty('--x',x.toFixed(3))});
+  L[0].style.setProperty('--z',top+'px');L[0].style.setProperty('--lo',clamp(top/gap).toFixed(3));
+  orig.style.opacity=clamp(1-gapOpen[N-1]*5);
+  let cur=-1;items.forEach(li=>{const i=+li.dataset.l,x=i?gapOpen[i]:gapOpen[1],on=x>.5;li.classList.toggle('on',on);if(on&&(cur<0||i<cur))cur=i});
+  items.forEach(li=>li.classList.toggle('cur',+li.dataset.l===cur));leg.classList.toggle('none',cur<0)}
+ const still=reduce||!window.ScrollTrigger;
+ if(!still)gsap.registerPlugin(ScrollTrigger);
+ if(still){sec.classList.add('still');size();draw(.55);addEventListener('resize',()=>{size();draw(.55)});return}
+ size();draw(0);
+ ScrollTrigger.create({trigger:sec,start:'top top',end:'bottom bottom',onUpdate:t=>draw(t.progress),onRefresh:t=>{size();draw(t.progress)}})})();
 </script>
 </body>
 </html>
