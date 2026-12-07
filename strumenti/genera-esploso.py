@@ -1,6 +1,7 @@
 """Vista esplosa: scompone Opera V nei suoi strati, nell'ordine in cui Marco li dipinge.
 
-  bolle.webp    le bolle di colore, prima di tutto, senza riflessi e senza linee
+  pieno.webp    le bolle di colore pieno, prima di tutto
+  sfumatura.webp lo spray che sopra sfuma ogni bolla dal chiaro allo scuro
   nero.webp     il nero che riempie lo spazio fra le bolle e le ritaglia
   linee.webp    i dettagli: linee gialle, magenta e azzurre lungo i bordi
   riflessi.webp i dettagli: riflessi bianchi che rendono le bolle lucide
@@ -56,8 +57,8 @@ def fill(img, hole, s=4, r=9):
     return (img * (1 - m) + up * m).astype(np.uint8)
 
 rgb = lambda a: cv2.cvtColor(a, cv2.COLOR_BGR2RGB)
-def save(img, alpha, name):
-    Image.fromarray(np.dstack([rgb(img), (np.clip(alpha, 0, 1) * 255).astype(np.uint8)]), 'RGBA').save(out / f'{name}.webp', quality=80, method=6)
+def save(img, alpha, name, q=80):
+    Image.fromarray(np.dstack([rgb(img), (np.clip(alpha, 0, 1) * 255).astype(np.uint8)]), 'RGBA').save(out / f'{name}.webp', quality=q, method=6)
 
 # bolle: dipinte per prime sulla tela, un po' più larghe di come restano; il nero poi le ritaglia
 forme = fill(im, ((gl > .15) | (ln > 0)).astype(np.uint8), s=3, r=7)
@@ -68,7 +69,26 @@ os_ = (cv2.resize(outside.astype(np.float32), (w // s3, h // s3), interpolation=
 grown = cv2.resize(cv2.inpaint(small, os_ * 255, 12, cv2.INPAINT_TELEA), (w, h), interpolation=cv2.INTER_CUBIC)
 bolle = np.where(outside[..., None] == 0, forme, grown)
 reach = cv2.GaussianBlur(cv2.dilate(blob, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (45, 45))).astype(np.float32), (0, 0), 6)
-save(bolle, np.clip((reach - .3) * 2.2, 0, 1), 'bolle')
+ra = np.clip((reach - .3) * 2.2, 0, 1)
+# ogni bolla parte da un colore pieno: il tono medio della bolla, steso uniforme
+n, lab = cv2.connectedComponents(cv2.erode(blob, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (91, 91))), connectivity=4)  # eroso: le bolle che si toccano restano separate
+_, near = cv2.distanceTransformWithLabels((lab == 0).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+ys, xs = np.nonzero(lab > 0)
+idx = np.zeros(near.max() + 1, np.int32); idx[near[ys, xs]] = lab[ys, xs]
+own = np.where(lab > 0, lab, idx[near])
+flat = np.zeros_like(bolle)
+bh = cv2.cvtColor(bolle, cv2.COLOR_BGR2HSV)
+for i in range(1, n):
+    m = lab == i
+    sv, vv = bh[..., 1][m], bh[..., 2][m]
+    sat = (sv > np.percentile(sv, 40)) & (vv > np.percentile(vv, 55))  # il tono pieno, non le ombre
+    flat[own == i] = np.median(bolle[m][sat], axis=0)
+save(flat, ra, 'pieno')
+# sopra, la sfumatura: quanto la bolla si allontana dal suo colore pieno
+d = np.abs(bolle.astype(np.float32) - flat).max(2)
+sa = np.clip(d / 70, 0, 1)
+sf = np.clip(flat + (bolle.astype(np.float32) - flat) / np.maximum(sa, .05)[..., None], 0, 255).astype(np.uint8)
+save(sf, sa * ra, 'sfumatura', 60)
 # il nero: tutto quello che sta fra le bolle; dove resta bianco si vede la tela sotto
 canvas = cv2.morphologyEx(((V > 165) & (S < 60) & (blob == 0)).astype(np.uint8), cv2.MORPH_OPEN, K(3))
 save(im, np.clip(1 - cv2.GaussianBlur((blob | canvas).astype(np.float32), (0, 0), .9) * 1.3, 0, 1), 'nero')
