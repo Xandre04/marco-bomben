@@ -404,6 +404,46 @@ footer .wrap:not(.priv){display:flex;justify-content:space-between;gap:var(--s2)
 .ar-s{font-size:.8125rem;color:var(--grey);margin-top:auto!important}
 @media (max-width:700px){#ardlg[open]{grid-template-columns:1fr}.ar-room{min-height:0;aspect-ratio:320/300}.ar-tx{padding:var(--s3)}}
 @media (max-width:900px){.mb-pswp .mb-act{justify-self:center;gap:14px}.mb-pswp .mb-act .ask{white-space:nowrap;font-size:.8125rem}.arb{height:40px;padding:0 14px 0 12px;font-size:.875rem}}
+/* cartolina: dalla tela si fa una cartolina, uno sfondo per il telefono o un post, sempre con la firma di Marco */
+.cdb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 13px;border-radius:999px;border:2px solid #fff;color:#fff;font:800 var(--t-s)/1 var(--display);white-space:nowrap;transition:background .15s,color .15s,border-color .15s,transform .32s var(--ease)}
+.cdb .ic{width:19px;height:19px}.cdb[hidden]{display:none}
+@media (hover:hover){.cdb:hover{background:#fff;color:var(--ink)}}
+.cdb:active{transform:scale(.94)}.cdb:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#cardlg{border:0;padding:0;margin:auto;width:min(1040px,calc(100% - 32px));max-height:calc(100dvh - 32px);background:var(--wall);color:var(--ink);box-shadow:8px 8px 0 var(--glow,var(--pink));font-family:var(--display);overflow:auto;overscroll-behavior:contain}
+#cardlg[open]{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr)}
+#cardlg::backdrop{background:rgba(11,11,11,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#cardlg .ar-x{all:unset;cursor:pointer;position:absolute;z-index:2;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;background:var(--wall);transition:background .15s,transform .32s var(--ease)}
+#cardlg .ar-x:hover{background:var(--glow,var(--pink))}#cardlg .ar-x:active{transform:scale(.92)}#cardlg .ar-x .ic{width:20px;height:20px}
+.cd-pv{position:relative;background:#e9e6df;display:grid;place-items:center;padding:var(--s4);min-height:420px}
+.cd-pv canvas{display:block;max-width:100%;max-height:min(70dvh,640px);width:auto;height:auto;box-shadow:0 2px 0 rgba(0,0,0,.18),8px 18px 30px rgba(0,0,0,.22);transition:opacity .2s}
+.cd-pv canvas.busy{opacity:.35}
+.cd-tx{padding:var(--s5) var(--s4) var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.cd-tx h2{margin:0;font:800 var(--t-xl)/.95 var(--display);font-variation-settings:"wdth" 80}
+.cd-tx>p{margin:0}
+.cd-f{border:0;margin:0;padding:0;display:grid;gap:10px}
+.cd-f legend{padding:0;margin-bottom:10px;font-weight:700;font-size:var(--t-s);color:var(--grey)}
+.cd-seg{display:flex;flex-wrap:wrap;gap:8px}
+.cd-seg button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;font:700 var(--t-s)/1 var(--display);transition:background .15s,transform .32s var(--ease)}
+.cd-seg button:active{transform:scale(.95)}.cd-seg button[aria-pressed="true"]{background:var(--glow,var(--pink))}
+@media (hover:hover){.cd-seg button:not([aria-pressed="true"]):hover{background:#fff}}
+.cd-seg .sw{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}
+.cd-im{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:-4px;scrollbar-width:none}
+.cd-im button{all:unset;cursor:pointer;flex:none;opacity:.5;transition:opacity .2s,transform .32s var(--ease)}
+.cd-im button img{width:52px;height:52px;object-fit:cover;display:block;border:2px solid var(--ink)}
+.cd-im button[aria-pressed="true"]{opacity:1;outline:3px solid var(--glow,var(--pink));outline-offset:2px}.cd-im button:hover{opacity:1}.cd-im button:active{transform:scale(.94)}
+.cd-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--s1)}
+.cd-go button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border-radius:999px;border:3px solid var(--ink);font:800 1rem/1 var(--display);transition:transform .32s var(--ease),box-shadow .15s}
+.cd-go .ic{width:20px;height:20px}
+.cd-go .pri{background:var(--ink);color:#fff;box-shadow:4px 4px 0 var(--glow,var(--pink))}
+@media (hover:hover){.cd-go button:hover{transform:translate(-1px,-1px)}.cd-go .pri:hover{box-shadow:5px 5px 0 var(--glow,var(--pink))}}
+.cd-go button:active{transform:scale(.95)}.cd-go button[hidden]{display:none}.cd-go button:disabled{opacity:.5;cursor:progress}
+.cd-s{font-size:.8125rem;color:var(--grey);margin-top:auto!important}
+#cardlg :focus-visible{outline:2px solid var(--ink)!important;outline-offset:3px!important}
+@media (max-width:760px){#cardlg[open]{grid-template-columns:1fr}.cd-pv{min-height:0;padding:var(--s3)}.cd-pv canvas{max-height:46dvh}.cd-tx{padding:var(--s3);gap:var(--s2)}}
+@media (max-width:900px){.mb-pswp .cdb{display:none}}
+@media (max-width:440px){.mb-pswp .pswp__mb-title span{display:none}}
+.mb-pswp .pswp__button--mb-card{display:none}@media (max-width:900px){.mb-pswp .pswp__button--mb-card{display:grid}.mb-pswp.no-card .pswp__button--mb-card{display:none}}
+@media (max-width:760px){#cardlg .cd-pv{padding-top:68px}.cd-go{position:sticky;bottom:0;margin:0 calc(-1*var(--s3)) calc(-1*var(--s3));padding:var(--s2) var(--s3) max(var(--s2),env(safe-area-inset-bottom));background:var(--wall);border-top:2px solid var(--ink)}}
 #wall .tile .play{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:var(--pink);color:var(--ink);display:grid;place-items:center;font-size:13px;border:2px solid var(--ink)}
 #wall .tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
@@ -523,13 +563,19 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- icone: Lucide (lucide.dev), licenza ISC --><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="i-square" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 12h18"/><rect x="3" y="3" width="18" height="18" rx="2"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="i-wall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol><symbol id="i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- icone: Lucide (lucide.dev), licenza ISC --><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="i-square" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 12h18"/><rect x="3" y="3" width="18" height="18" rx="2"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></symbol><symbol id="i-wall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol><symbol id="i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol></svg>
 
 <div id="pre" aria-hidden="true"><div class="pc"><span id="pcn">00</span></div><div class="pl"><span>Marco Bomben</span><span>Sensazioni senza contorni</span></div>
 <svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path fill="#ff2e88" d="M0,0H1000V18C990,18 985,30 984,48C983,62 975,62 974,48C973,30 960,20 930,20C900,20 890,26 889,70C888,92 876,92 875,70C874,40 860,22 800,22C760,22 752,28 751,40C750,52 740,52 739,40C738,28 700,20 640,20C600,20 590,30 589,84C588,100 574,100 573,84C572,40 560,22 520,22C470,22 462,30 461,52C460,66 448,66 447,52C446,30 420,18 360,18C320,18 312,24 311,36C310,46 300,46 299,36C298,24 270,20 230,20C190,20 182,30 181,76C180,96 166,96 165,76C164,40 150,20 100,20C60,20 52,28 51,44C50,58 38,58 37,44C36,26 20,18 0,18Z"/></svg></div>
 <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 <header id="bar"><div class="wrap"><a class="logo" href="#top" aria-label="Marco Bomben, torna su"><span>Marco</span><span>Bomben</span></a><nav aria-label="Sezioni"><a href="#opere">Opere</a><a href="#parete" id="navwall">Parete</a><a href="#indice">Indice</a><a href="#marco">Marco</a><a href="giochi.html">Giochi</a><a href="#contatti">Contatti</a><button class="mbtn" type="button" id="mbtn" aria-haspopup="dialog" aria-controls="mnav"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span>Menu</span></button></nav></div></header>
 <dialog id="ardlg" aria-labelledby="ar-t" data-lenis-prevent><button class="ar-x" type="button" id="arx" aria-label="Chiudi"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button><div class="ar-room" aria-hidden="true"><span class="ar-floor"></span><span class="ar-dim" id="ar-dim"></span><span class="ar-pic" id="ar-pic"></span><svg class="ar-sofa" viewBox="0 0 210 88" fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linejoin="round"><path d="M14 30V10a8 8 0 0 1 8-8h166a8 8 0 0 1 8 8v20" fill="#0a0a0a" fill-opacity=".08"/><path d="M4 38a10 10 0 0 1 20 0v34h162V38a10 10 0 0 1 20 0v40H4z" fill="#ff2e88" fill-opacity=".85"/><path d="M24 50h162M105 50v22"/><path d="M14 78v8M196 78v8"/></svg></div><div class="ar-tx"><h2 id="ar-t"></h2><p>Guarda questa tela appesa a casa tua, con la fotocamera del telefono. Niente app da scaricare.</p><div class="ar-qr"><span id="ar-qr" role="img" aria-label="Codice QR per aprire questa tela sul telefono"></span><p>Inquadra il codice con il telefono, tocca <b>Vedi sul tuo muro</b> e punta un muro libero.</p></div><p class="ar-s">Funziona con Safari su iPhone e iPad, e con Chrome sui telefoni Android con realtà aumentata. Misura <span id="ar-m"></span>.</p></div></dialog>
+<dialog id="cardlg" aria-labelledby="cd-t" data-lenis-prevent><button class="ar-x" type="button" id="cdx" aria-label="Chiudi"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button><div class="cd-pv"><canvas id="cd-c" role="img" aria-label="Anteprima della cartolina"></canvas></div><div class="cd-tx"><h2 id="cd-t">Una cartolina da <span id="cd-n"></span></h2><p>Scegli il formato e scaricala, oppure mandala a qualcuno. La firma di Marco c’è sempre.</p>
+<fieldset class="cd-f"><legend>Formato</legend><div class="cd-seg" id="cd-fmt"><button type="button" data-v="card" aria-pressed="true">Cartolina</button><button type="button" data-v="phone" aria-pressed="false">Sfondo telefono</button><button type="button" data-v="post" aria-pressed="false">Post</button></div></fieldset>
+<fieldset class="cd-f"><legend>Fondo</legend><div class="cd-seg" id="cd-bg"><button type="button" data-v="light" aria-pressed="true"><i class="sw" style="background:#faf9f6"></i>Chiaro</button><button type="button" data-v="dark" aria-pressed="false"><i class="sw" style="background:#0b0b0b"></i>Scuro</button><button type="button" data-v="tint" aria-pressed="false"><i class="sw" id="cd-sw"></i>Colore della tela</button></div></fieldset>
+<fieldset class="cd-f" id="cd-imf"><legend>Immagine</legend><div class="cd-im" id="cd-im"></div></fieldset>
+<div class="cd-go"><button class="pri" type="button" id="cd-dl"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Scarica</button><button type="button" id="cd-sh" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-share"/></svg>Condividi</button></div>
+<p class="cd-s">Per uso personale. Le opere restano di proprietà di Marco Bomben: la firma non si toglie.</p></div></dialog>
 <dialog id="mnav" aria-label="Menu" data-lenis-prevent><div class="mn-top"><span class="mn-k">Marco Bomben</span><button class="mn-x" type="button" id="mnx" aria-label="Chiudi il menu"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><nav class="mn-l" aria-label="Sezioni"><a href="#opere"><i>01</i>Opere</a><a href="#parete"><i>02</i>La parete</a><a href="#indice"><i>03</i>Indice</a><a href="#marco"><i>04</i>Marco</a><a href="#personaggio"><i>05</i>Il personaggio</a><a href="giochi.html"><i>06</i>Giochi</a><a href="#contatti"><i>07</i>Contatti</a></nav><a class="mn-ig" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener">@mbomben <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></dialog>
 
 <main>
@@ -963,7 +1009,7 @@ const slideOf=it=>{const d=DIM[it.src.slice(4)];
  const [w,h]=d||[1600,1200];return{src:it.src,msrc:it.th,width:w,height:h,alt:altOf(it)}};
 const countOf=it=>{const cnt=c=>seq.filter(o=>o.n===it.n&&o.c===c).length;return it.c==='tela'?'tela intera':it.c==='det'?`dettaglio ${it.k} di ${it.w.d}`:it.c==='foto'?`foto ${it.q} di ${cnt('foto')}`:`video ${it.q} di ${cnt('video')}`};
 async function openAt(j,from){if(pswp||j<0)return pswp;const PS=await loadPS();if(pswp)return;
- const mob=()=>innerWidth<900;let curWork=-1,ttl,foot,thumbs,desc,arb;
+ const mob=()=>innerWidth<900;let curWork=-1,ttl,foot,thumbs,desc,arb,cdb;
  pswp=new PS({dataSource:seq.map(slideOf),index:j,mainClass:'mb-pswp',bgOpacity:1,spacing:.08,loop:true,
   showHideAnimationType:from&&!reduce?'zoom':reduce?'none':'fade',showAnimationDuration:420,hideAnimationDuration:320,
   paddingFn:vp=>mob()?{top:64,bottom:150,left:0,right:0}:{top:84,bottom:118,left:104,right:104},
@@ -974,23 +1020,24 @@ async function openAt(j,from){if(pswp||j<0)return pswp;const PS=await loadPS();i
  if(from)pswp.addFilter('thumbEl',(el,data,i)=>i===j?from:el);
  if(from)pswp.addFilter('placeholderSrc',(src,content)=>content.index===j&&from.currentSrc?from.currentSrc:src);
  // i comandi del video e la striscia in basso restano cliccabili col mouse
- pswp.on('pointerDown',e=>{const t=e.originalEvent.target;if(t.closest('#ardlg'))return e.preventDefault();if(t.closest('.mb-foot')||t.closest('video')&&e.originalEvent.pointerType==='mouse')e.preventDefault()});
+ pswp.on('pointerDown',e=>{const t=e.originalEvent.target;if(t.closest('#ardlg,#cardlg'))return e.preventDefault();if(t.closest('.mb-foot')||t.closest('video')&&e.originalEvent.pointerType==='mouse')e.preventDefault()});
  pswp.on('uiRegister',()=>{
   pswp.ui.registerElement({name:'mb-title',order:5,isButton:false,appendTo:'bar',onInit:el=>{ttl=el}});
+  pswp.ui.registerElement({name:'mb-card',order:9,isButton:true,title:'Fai una cartolina',html:ic('card','pswp__icn'),onClick:(e,el)=>cardOpen(pswp.currIndex,el)});
   pswp.ui.registerElement({name:'mb-foot',order:6,isButton:false,appendTo:'wrapper',onInit:el=>{foot=el;
-   el.innerHTML=`<p class="mb-d"></p><div class="mb-th" role="group" aria-label="Immagini di quest’opera"></div><div class="mb-act"><button class="arb" type="button" hidden>${ic('wall')}Vedi sul tuo muro</button><a class="ask" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener">Chiedi di quest’opera ${ic('arrow-up-right')}</a></div>`;
-   desc=el.querySelector('.mb-d');thumbs=el.querySelector('.mb-th');arb=el.querySelector('.arb');arb.onclick=()=>arOpen(curWork,arb)}});
+   el.innerHTML=`<p class="mb-d"></p><div class="mb-th" role="group" aria-label="Immagini di quest’opera"></div><div class="mb-act"><button class="arb" type="button" hidden>${ic('wall')}Vedi sul tuo muro</button><button class="cdb" type="button" hidden aria-label="Fai una cartolina di quest’opera">${ic('card')}<span>Cartolina</span></button><a class="ask" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener">Chiedi di quest’opera ${ic('arrow-up-right')}</a></div>`;
+   desc=el.querySelector('.mb-d');thumbs=el.querySelector('.mb-th');arb=el.querySelector('.arb');arb.onclick=()=>arOpen(curWork,arb);cdb=el.querySelector('.cdb');cdb.onclick=()=>cardOpen(pswp.currIndex,cdb)}});
  });
  const sync=()=>{const i=pswp.currIndex,it=seq[i];if(!it||!ttl)return;
-  if(it.n!==curWork){curWork=it.n;const g=glowOfN(it.n)||'#ff2e88';pswp.element.style.setProperty('--lbg',g);foot.style.setProperty('--glow',g);desc.textContent=`${it.w.m}. ${it.w.p}`;thumbs.innerHTML='';arb.hidden=!it.w.cm;
+  if(it.n!==curWork){curWork=it.n;const g=glowOfN(it.n)||'#ff2e88';pswp.element.style.setProperty('--lbg',g);foot.style.setProperty('--glow',g);desc.textContent=`${it.w.m}. ${it.w.p}`;thumbs.innerHTML='';arb.hidden=!it.w.cm;cdb.hidden=!seq.some(o=>o.n===it.n&&o.c==='tela');pswp.element.classList.toggle('no-card',cdb.hidden);
    seq.forEach((o,jj)=>{if(o.n!==it.n)return;const b=document.createElement('button');b.type='button';b.dataset.j=jj;b.setAttribute('aria-label',o.c==='tela'?'Opera intera':o.c==='det'?`Dettaglio ${o.k}`:o.c==='video'?`Video ${o.q}`:`Foto ${o.q}`);b.innerHTML=`<img src="${o.th}" alt="" loading="lazy">`+(o.v?ic('play','pl'):'');b.onclick=()=>pswp.goTo(jj);thumbs.appendChild(b)})}
   ttl.innerHTML='';const b=document.createElement('b');b.textContent=nameOf(it);const s=document.createElement('span');s.textContent=countOf(it);ttl.append(b,s);
   [...thumbs.children].forEach(c=>c.setAttribute('aria-current',+c.dataset.j===i));thumbs.querySelector('[aria-current="true"]')?.scrollIntoView({block:'nearest',inline:'center'});
   // video: parte solo quello che hai davanti
   pswp.element.querySelectorAll('video').forEach(v=>v.pause());const v=pswp.currSlide?.container.querySelector('video');if(v){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}};
  pswp.on('change',sync);pswp.on('afterInit',sync);pswp.on('contentAppend',()=>requestAnimationFrame(sync));
- pswp.on('close',()=>{pswp.element.querySelectorAll('video').forEach(v=>v.pause());arClose()});
- pswp.on('keydown',e=>{if(document.getElementById('ardlg').open)e.preventDefault()});
+ pswp.on('close',()=>{pswp.element.querySelectorAll('video').forEach(v=>v.pause());arClose();cardClose()});
+ pswp.on('keydown',e=>{if(document.getElementById('ardlg').open||document.getElementById('cardlg').open)e.preventDefault()});
  pswp.on('destroy',()=>{pswp=null;if(!document.getElementById('wall').classList.contains('open'))lenis&&lenis.start()});
  lenis&&lenis.stop();pswp.init();return pswp}
 function openLb(w,n,from){openAt(seq.findIndex(o=>o.n===n&&o.c==='tela'),from)}
@@ -1038,6 +1085,78 @@ function arClose(){const d=document.getElementById('ardlg');if(d.open)d.close()}
   if(m[2]){setTimeout(()=>arDialog(n,null,true),500);return}
   setTimeout(()=>{const b=p.element.querySelector('.arb');if(b){b.classList.remove('hint');void b.offsetWidth;b.classList.add('hint')}},700)};
  if(document.readyState==='complete')setTimeout(go,900);else addEventListener('load',()=>setTimeout(go,900))})();
+
+// cartolina: la tela (o un suo dettaglio) diventa una cartolina, uno sfondo per il telefono o un post.
+// Tutto disegnato qui nel browser, niente server. La firma di Marco e il segno © sopra l’immagine ci sono sempre.
+const CD={card:{s:[1800,1200],f:'cartolina'},phone:{s:[1179,2556],f:'sfondo'},post:{s:[1080,1350],f:'post'}};
+const cd={fmt:'card',bg:'light',j:-1,n:0,tok:0,glow:'#ff2e88',blob:null};
+const cdImgs={},cdLoad=src=>cdImgs[src]||(cdImgs[src]=new Promise((res,rej)=>{const im=new Image();im.decoding='async';im.onload=()=>res(im);im.onerror=e=>{delete cdImgs[src];rej(e)};im.src=src}));
+const FONT='"Bricolage Grotesque","Arial Narrow",sans-serif';
+const cdRGB=(x,c)=>{x.fillStyle='#000';x.fillStyle=c;const h=x.fillStyle;if(h[0]==='#')return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return(h.match(/\d+/g)||[0,0,0]).slice(0,3).map(Number)};
+const cdLum=([r,g,b])=>(.2126*r+.7152*g+.0722*b)/255;
+// riduce il corpo finché il testo sta nella larghezza
+function cdFit(x,t,wt,max,min,wd){x.fontStretch='condensed';let f=max;for(;f>min;f-=2){x.font=`${wt} ${f}px ${FONT}`;if(x.measureText(t).width<=wd)break}x.font=`${wt} ${f}px ${FONT}`;return f}
+function cdWrap(x,t,wd,maxL){const out=[];let line='';for(const w of t.split(' ')){const k=line?line+' '+w:w;if(x.measureText(k).width>wd&&line){out.push(line);line=w}else line=k}if(line)out.push(line);
+ if(out.length>maxL){out.length=maxL;out[maxL-1]=out[maxL-1].replace(/[\s,.;:]*\S*$/,'')+'…'}return out}
+// la tela con l’ombra dura del sito e il © di Marco sopra
+function cdArt(x,img,b,round,c){const s=Math.min(b.w/img.naturalWidth,b.h/img.naturalHeight),dw=Math.round(img.naturalWidth*s),dh=Math.round(img.naturalHeight*s),dx=Math.round(b.x+(b.w-dw)/2),dy=Math.round(b.y+(b.ay??.5)*(b.h-dh)),o=Math.round(Math.max(dw,dh)*.016)+4;
+ const shape=(ox,oy)=>{x.beginPath();if(round)x.ellipse(dx+ox+dw/2,dy+oy+dh/2,dw/2,dh/2,0,0,Math.PI*2);else x.rect(dx+ox,dy+oy,dw,dh)};
+ x.save();shape(o,o);x.fillStyle=c.shadow;x.fill();shape(0,0);x.clip();x.drawImage(img,dx,dy,dw,dh);x.restore();
+ if(c.edge){x.save();shape(0,0);x.lineWidth=Math.max(2,Math.round(dw/360));x.strokeStyle=c.edge;x.stroke();x.restore()}
+ const fs=Math.max(15,Math.round(Math.min(dw,dh)*.032)),t='© Marco Bomben';x.save();x.font=`700 ${fs}px ${FONT}`;x.fillStyle='rgba(255,255,255,.9)';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=fs*.5;x.textBaseline='alphabetic';
+ if(round){x.textAlign='center';x.fillText(t,dx+dw/2,dy+dh*.93)}else{x.textAlign='right';x.fillText(t,dx+dw-fs*.8,dy+dh-fs*.8)}x.restore();return{x:dx,y:dy,w:dw,h:dh}}
+// la firma: il cartellino rosa storto, come i titoli del sito
+function cdSig(x,cx,by,fs,align){x.save();x.fontStretch='condensed';x.font=`800 ${fs}px ${FONT}`;const t='Marco Bomben',tw=x.measureText(t).width,px=fs*.36,pt=fs*.2,pb=fs*.3,bw=tw+px*2,bh=fs*.78+pt+pb,lw=Math.max(3,fs/18),o=fs*.11;
+ const bx=align==='right'?cx-bw:align==='center'?cx-bw/2:cx;x.translate(bx+bw/2,by-bh/2);x.rotate(-2*Math.PI/180);
+ x.fillStyle='#0a0a0a';x.fillRect(-bw/2+o,-bh/2+o,bw,bh);x.fillStyle='#ff2e88';x.fillRect(-bw/2,-bh/2,bw,bh);x.lineWidth=lw;x.strokeStyle='#0a0a0a';x.strokeRect(-bw/2,-bh/2,bw,bh);
+ x.fillStyle='#0a0a0a';x.textAlign='center';x.textBaseline='alphabetic';x.fillText(t,0,bh/2-pb);x.restore();return bh}
+function cdDraw(cv,img,it){const {s:[W,H]}=CD[cd.fmt],x=cv.getContext('2d');cv.width=W;cv.height=H;const w=it.w,round=!!w.round&&it.c==='tela';
+ const tint=cdRGB(x,cd.glow),tl=cdLum(tint);
+ const c=cd.bg==='dark'?{bg:'#0b0b0b',fg:'#fff',sub:'#a3a29d',shadow:cd.glow,edge:null}:cd.bg==='tint'?{bg:cd.glow,fg:tl>.55?'#0a0a0a':'#fff',sub:tl>.55?'rgba(10,10,10,.72)':'rgba(255,255,255,.8)',shadow:'#0a0a0a',edge:'#0a0a0a'}:{bg:'#faf9f6',fg:'#0a0a0a',sub:'#55544f',shadow:'#0a0a0a',edge:'#0a0a0a'};
+ x.fillStyle=c.bg;x.fillRect(0,0,W,H);
+ if(cd.bg==='dark'){const g=x.createRadialGradient(W/2,H*.46,0,W/2,H*.46,Math.max(W,H)*.6);g.addColorStop(0,`rgba(${tint},.24)`);g.addColorStop(1,`rgba(${tint},0)`);x.fillStyle=g;x.fillRect(0,0,W,H)}
+ const meta=[it.c==='det'?`Dettaglio ${it.k}`:'',w.m,w.cm?sizeOf(w).replace(/ /g,'\u00a0'):''].filter(Boolean).join(' · ');x.textBaseline='alphabetic';
+ if(cd.fmt==='card'){const p=90,col=1210,cw=W-p-col;cdArt(x,img,{x:p,y:p,w:1050,h:H-2*p},round,c);
+  x.fillStyle=c.fg;x.textAlign='left';cdFit(x,w.t,800,118,60,cw);x.fillText(w.t,col,p+92);
+  x.fontStretch='normal';x.fillStyle=c.sub;x.font=`600 30px ${FONT}`;cdWrap(x,meta,cw,2).forEach((l,i)=>x.fillText(l,col,p+152+i*40));
+  x.fillStyle=c.fg;x.font=`400 34px ${FONT}`;cdWrap(x,w.p,cw,6).forEach((l,i)=>x.fillText(l,col,p+290+i*48));
+  cdSig(x,col,H-p-62,64,'left');x.fillStyle=c.sub;x.font=`700 30px ${FONT}`;x.fillText('@mbomben',col,H-p)}
+ else if(cd.fmt==='phone'){const p=100;cdArt(x,img,{x:p,y:830,w:W-2*p,h:1160},round,c);
+  cdSig(x,W/2,2260,70,'center');x.fillStyle=c.sub;x.textAlign='center';x.font=`700 36px ${FONT}`;x.fillText(`${w.t} · @mbomben`,W/2,2340)}
+ else{const p=72;cdArt(x,img,{x:p,y:p,w:W-2*p,h:H-p-260,ay:1},round,c);
+  x.fillStyle=c.fg;x.textAlign='left';cdFit(x,w.t,800,72,40,560);x.fillText(w.t,p,H-150);
+  x.fontStretch='normal';x.fillStyle=c.sub;x.font=`600 26px ${FONT}`;x.fillText(cdWrap(x,meta,560,1)[0]||'',p,H-108);x.font=`700 26px ${FONT}`;x.fillText('@mbomben',p,H-p);
+  cdSig(x,W-p,H-p-8,52,'right')}}
+async function cdRender(){const tok=++cd.tok,cv=document.getElementById('cd-c'),it=seq[cd.j];cv.classList.add('busy');cd.blob=null;
+ let img;try{[img]=await Promise.all([cdLoad(it.src),document.fonts.load(`800 60px ${FONT}`),document.fonts.load(`400 30px ${FONT}`)])}catch(e){return}
+ if(tok!==cd.tok)return;
+ if(!glowOfN(it.n)&&cd.glowN!==it.n){cd.glowN=it.n;const g=glowOf(img);if(g){cd.glow=css(g);cdTheme()}}
+ cdDraw(cv,img,it);cv.setAttribute('aria-label',`Anteprima: ${it.w.t} di Marco Bomben, ${document.querySelector('#cd-fmt [aria-pressed="true"]').textContent.toLowerCase()}`);cv.classList.remove('busy');
+ cv.toBlob(b=>{if(tok===cd.tok)cd.blob=b},'image/jpeg',.92)}
+const cdTheme=()=>{const d=document.getElementById('cardlg');d.style.setProperty('--glow',cd.glow);document.getElementById('cd-sw').style.background=cd.glow};
+const cdFile=()=>{const it=seq[cd.j],slug=it.w.t.toLowerCase().normalize('NFD').replace(/[^\w]+/g,'-');return `marco-bomben-${slug}${it.c==='det'?'-dettaglio-'+it.k:''}-${CD[cd.fmt].f}.jpg`};
+const cdBlob=()=>cd.blob?Promise.resolve(cd.blob):new Promise(r=>document.getElementById('cd-c').toBlob(r,'image/jpeg',.92));
+function cardOpen(j,btn){const d=document.getElementById('cardlg');let it=seq[j];if(!it)return;
+ if(it.c!=='tela'&&it.c!=='det')j=seq.findIndex(o=>o.n===it.n&&o.c==='tela');if(j<0)return;it=seq[j];
+ cd.j=j;cd.n=it.n;cd.glow=glowOfN(it.n)||'#ff2e88';cd.glowN=0;cdTheme();document.getElementById('cd-n').textContent=it.w.t;
+ const box=document.getElementById('cd-im'),opts=seq.map((o,jj)=>({o,jj})).filter(({o})=>o.n===it.n&&(o.c==='tela'||o.c==='det'));box.innerHTML='';
+ opts.forEach(({o,jj})=>{const b=document.createElement('button');b.type='button';b.dataset.j=jj;b.setAttribute('aria-pressed',jj===j);b.setAttribute('aria-label',o.c==='tela'?'Tela intera':`Dettaglio ${o.k}`);b.innerHTML=`<img src="${o.th}" alt="" loading="lazy">`;
+  b.onclick=()=>{cd.j=jj;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cdRender()};box.appendChild(b)});
+ document.getElementById('cd-imf').hidden=opts.length<2;
+ const host=pswp?pswp.element:document.body;if(d.parentNode!==host)host.appendChild(d);
+ d.showModal();d._from=btn||null;cdRender();
+ if(window.gsap&&!reduce)gsap.fromTo(d,{y:30,scale:.96,opacity:0},{y:0,scale:1,opacity:1,duration:.45,ease:'power3.out',clearProps:'all'})}
+function cardClose(){const d=document.getElementById('cardlg');if(d.open)d.close()}
+(function(){const d=document.getElementById('cardlg');if(!d)return;document.getElementById('cdx').onclick=cardClose;
+ d.addEventListener('click',e=>{if(e.target===d)cardClose()});
+ d.addEventListener('close',()=>{if(d.parentNode!==document.body)document.body.appendChild(d);d._from?.focus?.()});
+ [['cd-fmt','fmt'],['cd-bg','bg']].forEach(([id,k])=>{const g=document.getElementById(id);g.querySelectorAll('button').forEach(b=>b.onclick=()=>{cd[k]=b.dataset.v;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cdRender()})});
+ const dl=document.getElementById('cd-dl'),sh=document.getElementById('cd-sh');
+ dl.onclick=async()=>{dl.disabled=true;const b=await cdBlob();dl.disabled=false;if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=cdFile();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+ // condividi: solo dove il browser sa mandare un’immagine (telefoni, Safari, Edge)
+ try{sh.hidden=!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.jpg',{type:'image/jpeg'})]}))}catch(e){}
+ sh.onclick=async()=>{sh.disabled=true;const b=await cdBlob();sh.disabled=false;if(!b)return;const it=seq[cd.j];
+  try{await navigator.share({files:[new File([b],cdFile(),{type:'image/jpeg'})],title:`${it.w.t} · Marco Bomben`,text:`${it.w.t} di Marco Bomben`})}catch(e){}}})();
 
 // menu sul telefono: dialog nativo, quindi Esc, focus intrappolato e ritorno del focus gratis
 (function(){const d=document.getElementById('mnav'),b=document.getElementById('mbtn');if(!d||!b)return;
