@@ -8,13 +8,15 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 const CSS = `
 .guida{position:fixed;z-index:26;translate:var(--gx,0px) 0;transition:translate .6s var(--ease);right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;--g:124px}
-.guida-m{all:unset;box-sizing:border-box;pointer-events:auto;cursor:pointer;position:relative;width:var(--g);height:calc(var(--g)*1.08);transform:translateY(140%);opacity:0;transition:transform .6s var(--ease),opacity .3s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.guida-m{all:unset;box-sizing:border-box;pointer-events:auto;cursor:pointer;position:relative;width:var(--g);height:calc(var(--g)*1.08);transform:translateY(140%);opacity:0;transition:transform .6s var(--ease),opacity .3s;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none}
+.guida-m.g-drag{transition:none;cursor:grabbing}
+.guida-m.g-via{transition:transform .35s cubic-bezier(.32,0,.67,0),opacity .35s;opacity:0}
 .guida.g-on:not(.g-duck) .guida-m{transform:none;opacity:1}
 .guida.g-su{z-index:100001}
 .guida-m img,.guida-m canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transition:opacity .4s}
 .guida-m canvas{opacity:0;inset:auto -15% 0;width:130%;height:150%;pointer-events:none}
 .guida.g-live .guida-m canvas{opacity:1}.guida.g-live .guida-m img{opacity:0}
-.guida-m img{filter:drop-shadow(0 4px 6px rgba(60,30,70,.25))}
+.guida-m img{pointer-events:none;-webkit-touch-callout:none;filter:drop-shadow(0 4px 6px rgba(60,30,70,.25))}
 .guida.g-hop .guida-m img{animation:guida-hop .5s cubic-bezier(.33,1,.68,1)}
 @keyframes guida-hop{40%{translate:0 -16px}100%{translate:0 0}}
 .guida-m:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:14px}
@@ -28,7 +30,7 @@ const CSS = `
 .guida-x{all:unset;cursor:pointer;font:600 12px/1 var(--display);color:var(--grey,#55544f);border-bottom:1px solid currentColor;padding:6px 0 2px}
 .guida-go:focus-visible,.guida-x:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 @media (max-width:640px){.guida{--g:78px;gap:2px}.guida-b{font-size:14px;padding:9px 12px 10px;margin-right:calc(var(--g)*.2)}}
-@media (prefers-reduced-motion:reduce){.guida-m,.guida-b,.guida-b.on{transition:opacity .2s,visibility 0s}.guida-m{transform:none!important}.guida:not(.g-on) .guida-m,.guida.g-duck .guida-m{opacity:0;pointer-events:none}.guida.g-hop .guida-m img{animation:none}}
+@media (prefers-reduced-motion:reduce){.guida-m,.guida-b,.guida-b.on{transition:opacity .2s,visibility 0s}.guida-m:not(.g-drag):not(.g-via){transform:none!important}.guida:not(.g-on) .guida-m,.guida.g-duck .guida-m{opacity:0;pointer-events:none}.guida.g-hop .guida-m img{animation:none}}
 `;
 
 export function start({ works, reduce, lenis, goTo, sceneEls }) {
@@ -37,7 +39,7 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
   const root = document.createElement('aside');
   root.className = 'guida'; root.setAttribute('aria-label', 'Guida');
   root.innerHTML = `<div class="guida-b"><p aria-live="polite"></p><span class="guida-a"></span></div>
-<button class="guida-m" type="button" aria-label="Il personaggio delle tele: toccalo per un consiglio"><img src="img/mascotte.webp" alt="" width="900" height="972" decoding="async"><canvas aria-hidden="true"></canvas></button>`;
+<button class="guida-m" type="button" aria-label="Il personaggio delle tele: toccalo per un consiglio"><img src="img/mascotte.webp" alt="" width="900" height="972" decoding="async" draggable="false"><canvas aria-hidden="true"></canvas></button>`;
   document.body.appendChild(root);
   const bub = root.querySelector('.guida-b'), txt = bub.querySelector('p'), acts = bub.querySelector('.guida-a'), btn = root.querySelector('.guida-m');
 
@@ -51,7 +53,7 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
   let zone = 'top';
   // due parole all'arrivo, una volta per sezione
   const hi = {
-    opere: 'Ciao, ti accompagno io. Ogni tela parte da vicino: scorri e fai un passo indietro.',
+    opere: 'Ciao, ti accompagno io. Ogni tela parte da vicino: scorri e fai un passo indietro. Se ti do fastidio, trascinami via.',
     tela0: 'Quando la vedi intera, toccala: si apre con tutti i dettagli.',
     tela3: 'Questa è tonda: 80 centimetri di diametro.',
     tela6: 'L’ultima delle sette. Dopo trovi la parete con tutte le altre.',
@@ -106,7 +108,29 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
   function hop() {
     if (api) api.jump(2.6); else if (!reduce) { root.classList.remove('g-hop'); void root.offsetWidth; root.classList.add('g-hop'); clearTimeout(hopT); hopT = setTimeout(() => root.classList.remove('g-hop'), 600); }
   }
-  btn.addEventListener('click', () => {
+  // trascinata verso il bordo sparisce (come "Nascondi la guida"); lasciata prima, torna al suo posto
+  let drag = null, dragged = false;
+  btn.addEventListener('pointerdown', e => { if (e.button) return; drag = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, on: false }; dragged = false; });
+  btn.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) { if (Math.hypot(dx, dy) < 8) return; drag.on = true; btn.setPointerCapture(e.pointerId); btn.classList.add('g-drag'); shut(); }
+    btn.style.transform = `translate(${dx}px,${dy}px) rotate(${clamp(dx / 8, -25, 25)}deg)`;
+  });
+  const drop = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null; if (!d.on) return;
+    dragged = true; btn.classList.remove('g-drag');
+    const dx = e.clientX - d.x, dy = e.clientY - d.y, dt = Math.max(1, performance.now() - d.t), fast = Math.hypot(dx, dy) / dt > 0.5;
+    if (e.type !== 'pointercancel' && (Math.hypot(dx, dy) > 70 || fast && Math.hypot(dx, dy) > 30)) {
+      const k = 900 / Math.max(1, Math.hypot(dx, dy));
+      btn.classList.add('g-via'); btn.style.transform = `translate(${dx * k}px,${dy * k}px) rotate(${dx > 0 ? 40 : -40}deg)`;
+      setTimeout(off, 350);
+    } else btn.style.transform = '';
+  };
+  btn.addEventListener('pointerup', drop); btn.addEventListener('pointercancel', drop);
+  btn.addEventListener('click', e => {
+    if (dragged) { dragged = false; e.preventDefault(); return; }
     if (bub.classList.contains('on') && acts.childElementCount) { shut(); return; }
     hop(); const [s, a] = tip(); say(s, a);
   });
