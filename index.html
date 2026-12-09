@@ -41,7 +41,7 @@
    Dopo: indice delle sette, Marco con ritratto fisso, contatti su rosa. */
 :root{
   /* palette a rapporto aureo dal rosa di Marco: strumenti/palette-aurea.py */
-  --pink:#ff2e88;--accent:#1c7a9e;--pinkdark:#3c0b20;--wall:#faf5f7;--rule:#dad0d4;--soft:#c3babe;--mute:#9e8b93;--grey:#61565b;--ash:#3c3538;--line:#252123;--deep:#171415;--dark:#0e0d0d;--ink:#0e0d0d;
+  --pink:#ff2e88;--accent:#1c7a9e;--pinkdark:#3c0b20;--wall:#faf5f7;--rule:#dad0d4;--soft:#c3babe;--mute:#9e8b93;--grey:#61565b;--ash:#3c3538;--line:#252123;--deep:#171415;--dark:#0e0d0d;--ink:#0e0d0d;--acc:var(--pink);
   --ease:cubic-bezier(.23,1,.32,1);
   --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
   --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:clamp(80px,10vw,140px);
@@ -70,8 +70,8 @@ header .logo::before{content:"";position:absolute;inset:0;background:var(--wall)
 header .logo span+span{margin-left:.12em}
 .anim header .logo{visibility:hidden}.anim header .logo.on{visibility:visible}
 header nav{pointer-events:auto;display:flex;background:var(--wall);border:2px solid var(--ink);border-radius:999px;padding:3px}
-header nav a{font-size:15px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:999px;transition:background .15s}
-header nav a:hover,header nav a.on{background:var(--pink)}
+header nav a{font-size:15px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:999px;transition:background .4s}
+header nav a:hover,header nav a.on{background:var(--acc)}
 
 /* menu sul telefono: tutte le sezioni, anche quelle che non entrano nella barra */
 .mbtn{all:unset;cursor:pointer;display:none;align-items:center;gap:6px;font-size:15px;font-weight:700;padding:6px 14px 6px 12px;border-radius:999px;background:var(--ink);color:#fff}
@@ -128,7 +128,7 @@ header nav a:hover,header nav a.on{background:var(--pink)}
 .scene{position:relative;height:200vh;background:var(--dark)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--dark);color:#fff;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--gap);align-items:center;padding:90px var(--side) 48px}
 .shade{position:absolute;inset:0;z-index:6;background:#000;opacity:0;pointer-events:none}
-.bar{position:fixed;left:0;top:0;z-index:35;height:3px;width:100%;background:var(--pink);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.bar{position:fixed;left:0;top:0;z-index:35;height:3px;width:100%;background:var(--acc);transition:background-color .6s;transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
 .share{all:unset;cursor:pointer;font-weight:700;font-size:13px;color:var(--mute);margin-left:.6em;border-bottom:1px solid currentColor}.share:hover{color:#fff}
 .aura{position:absolute;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(closest-side at 62% 50%,var(--glow,var(--pink)),transparent);opacity:.32}
 .full,.info{position:relative;z-index:1}
@@ -153,7 +153,7 @@ html.gyro-on .tiltnote{display:block}
 .rail span{font:700 13px/1 var(--display);white-space:nowrap;opacity:0;transform:translateX(8px);transition:opacity .2s,transform .2s;text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .rail button:hover span,.rail button:focus-visible span{opacity:1;transform:none}
 .rail button:hover i{background:#fff;transform:scaleX(.722)}
-.rail .on i{transform:none;background:var(--pink)}
+.rail .on i{transform:none;background:var(--acc)}
 .info{grid-column:1;grid-row:1;align-self:end;position:relative;z-index:2;display:grid;gap:var(--s2);justify-items:start;padding-bottom:var(--s3)}
 .num{font:800 clamp(5rem,11vw,10rem)/.78 var(--display);font-variant-numeric:tabular-nums;font-variation-settings:"opsz" 96,"wdth" 75;color:transparent;-webkit-text-stroke:2px var(--glow,#fff)}
 .info h3{margin:0;font:800 clamp(2.2rem,3.6vw,3.6rem)/.9 var(--display);font-variation-settings:"opsz" 96,"wdth" 75;letter-spacing:-.02em}
@@ -177,7 +177,7 @@ html.gyro-on .tiltnote{display:block}
 .hint span{font-weight:600}
 
 /* la parete: tutto in un colpo d’occhio */
-.wallbtn{all:unset;cursor:pointer;position:fixed;z-index:27;left:50%;margin-left:-82px;bottom:22px;display:flex;align-items:center;gap:10px;background:var(--pink);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:10px 18px 10px 12px;font:800 16px/1 var(--display);box-shadow:4px 4px 0 var(--ink);transform:translateY(140%);transition:transform .45s var(--ease),box-shadow .15s}
+.wallbtn{all:unset;cursor:pointer;position:fixed;z-index:27;left:50%;margin-left:-82px;bottom:22px;display:flex;align-items:center;gap:10px;background:var(--acc);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:10px 18px 10px 12px;font:800 16px/1 var(--display);box-shadow:4px 4px 0 var(--ink);transform:translateY(140%);transition:transform .45s var(--ease),box-shadow .15s}
 .wallbtn:not(.show){pointer-events:none;visibility:hidden;transition:transform .45s,visibility 0s .45s}.wallbtn.show{transform:none}.wallbtn:hover{box-shadow:6px 6px 0 var(--ink);transform:translate(-2px,-2px)}
 .wallbtn i{display:grid;grid-template-columns:repeat(2,8px);gap:3px}.wallbtn i b{width:8px;height:8px;background:var(--ink);border-radius:2px}
 #wall{position:fixed;inset:0;z-index:90;background:var(--dark);overflow:hidden;display:none;touch-action:none;cursor:grab;user-select:none}
@@ -780,7 +780,7 @@ works.forEach((w,i)=>{const n=i+1,s=document.createElement('section');s.classNam
  b.onclick=()=>goTo(i);index.appendChild(b);
  const r=document.createElement('button');r.type='button';r.setAttribute('aria-label',`${pad(n)} ${w.t}`);r.innerHTML=`<span>${pad(n)} ${w.t}</span><i></i>`;r.onclick=()=>goTo(i);rail.appendChild(r);
  if(i===works.length-1){const k=document.createElement('span');k.className='keys';k.textContent='← → per cambiare';rail.appendChild(k)}
- const img=s.querySelector('.full img'),setGlow=()=>{const g=glowOf(img);if(!g)return;const c=css(g);s.style.setProperty('--glow',c);b.style.setProperty('--glow',c);
+ const img=s.querySelector('.full img'),setGlow=()=>{const g=glowOf(img);if(!g)return;const c=css(g);s.style.setProperty('--glow',c);b.style.setProperty('--glow',c);const L=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4;let a=g,k=0;while(.2126*L(a[0])+.7152*L(a[1])+.0722*L(a[2])<.2&&k++<20)a=a.map(v=>v+(255-v)*.08);s.dataset.acc=css(a.map(Math.round));if(r.classList.contains('on'))document.documentElement.style.setProperty('--acc',s.dataset.acc);
   s.dataset.tint=`rgb(${Math.round(11+g[0]*.16)},${Math.round(11+g[1]*.16)},${Math.round(11+g[2]*.16)})`};
  const ready=()=>{setGlow();fitFull(s)};img.complete&&img.naturalWidth?ready():img.addEventListener('load',ready,{once:true})});
 // pausa tra le opere: un invito alla pagina dei giochi
@@ -909,7 +909,7 @@ function stage(){if(!window.gsap||!window.ScrollTrigger)return;gsap.registerPlug
  ['#opere','#indice','#marco','#contatti'].forEach((id,k)=>{const el=k?document.querySelector(id):document.querySelector('#opere');
   ScrollTrigger.create({trigger:el,endTrigger:k?el:'#scenes',start:'top 50%',end:'bottom 50%',onToggle:s=>nav[k].classList.toggle('on',s.isActive)})});
  ScrollTrigger.create({trigger:'#scenes',start:'top 60%',end:'bottom 40%',toggleClass:{targets:rail,className:'show'}});
- [...sceneEls].forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:t=>rail.children[i].classList.toggle('on',t.isActive)}));
+ [...sceneEls].forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:t=>{rail.children[i].classList.toggle('on',t.isActive);const g=s.dataset.acc,r=document.documentElement.style;if(t.isActive&&g)r.setProperty('--acc',g);else if(!t.isActive&&r.getPropertyValue('--acc')===g)r.removeProperty('--acc')}}));
  if(lenis){lenis.on('scroll',ScrollTrigger.update);
   // ogni tela si posa da sola sul dettaglio o sulla tela intera quando smetti di scorrere
   let idle;lenis.on('scroll',()=>{clearTimeout(idle);idle=setTimeout(()=>{if(lenis.isStopped||lb.open)return;const y=lenis.scroll;
