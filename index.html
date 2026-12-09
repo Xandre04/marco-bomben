@@ -647,10 +647,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <p><b>Chi gestisce il sito.</b> Marco Bomben, <a href="mailto:bombenmarco@gmail.com">bombenmarco@gmail.com</a>.</p>
 <p><b>Cosa raccoglie.</b> Niente. È una vetrina delle opere: niente cookie, niente statistiche, niente moduli, nessun servizio esterno caricato nella pagina, nemmeno i caratteri.</p>
 <p><b>Hosting.</b> Il sito è ospitato su GitHub Pages (GitHub, Inc.). Come ogni hosting, GitHub registra l’indirizzo IP di chi visita per motivi tecnici e di sicurezza: trovi i dettagli nell'<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">informativa di GitHub</a>.</p>
-<p><b>Memoria del browser.</b> Il sito ricorda solo, finché la scheda resta aperta, che hai già visto l’animazione d’ingresso. Si cancella da sola quando chiudi la scheda.</p>
+<p><b>Memoria del browser.</b> Il sito ricorda solo, finché la scheda resta aperta, che hai già visto l’animazione d’ingresso e, se l’hai nascosto, che non vuoi il personaggio che ti accompagna. Si cancella da sola quando chiudi la scheda.</p>
 <p><b>Se scrivi a Marco.</b> Via email o Instagram i tuoi dati servono solo a risponderti e non vengono passati a nessuno. Instagram, Gigarte e Nordest News sono siti esterni con le loro regole.</p>
 <p><b>I tuoi diritti.</b> Per chiedere di vedere, correggere o cancellare i tuoi dati scrivi a <a href="mailto:bombenmarco@gmail.com">bombenmarco@gmail.com</a>. Puoi anche rivolgerti al Garante per la protezione dei dati personali.</p>
-<p class="upd">Aggiornata a novembre 2026.</p></div></footer>
+<p class="upd">Aggiornata a dicembre 2026.</p></div></footer>
 
 
 <script src="js/gsap.min.js"></script>
@@ -991,8 +991,8 @@ async function openAt(j,from){if(pswp||j<0)return pswp;const PS=await loadPS();i
  pswp.on('change',sync);pswp.on('afterInit',sync);pswp.on('contentAppend',()=>requestAnimationFrame(sync));
  pswp.on('close',()=>{pswp.element.querySelectorAll('video').forEach(v=>v.pause());arClose()});
  pswp.on('keydown',e=>{if(document.getElementById('ardlg').open)e.preventDefault()});
- pswp.on('destroy',()=>{pswp=null;if(!document.getElementById('wall').classList.contains('open'))lenis&&lenis.start()});
- lenis&&lenis.stop();pswp.init();return pswp}
+ pswp.on('destroy',()=>{pswp=null;dispatchEvent(new CustomEvent('mb:visore',{detail:{open:false}}));if(!document.getElementById('wall').classList.contains('open'))lenis&&lenis.start()});
+ lenis&&lenis.stop();pswp.init();dispatchEvent(new CustomEvent('mb:visore',{detail:{open:true}}));return pswp}
 function openLb(w,n,from){openAt(seq.findIndex(o=>o.n===n&&o.c==='tela'),from)}
 // sul tuo muro: la tela in realtà aumentata. iPhone e iPad: Quick Look (ar/operaN.usdz); Android: Scene Viewer (ar/operaN.glb);
 // computer: un riquadro con la tela in scala accanto a un divano e il QR per aprirla sul telefono. Modelli fatti da strumenti/genera-ar.py
@@ -1153,6 +1153,8 @@ function arClose(){const d=document.getElementById('ardlg');if(d.open)d.close()}
  if(!ok){st.querySelector('canvas').remove();return}
  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
   import('./js/mascotte.js').then(m=>m.mount(st,{reduce})).then(()=>requestAnimationFrame(()=>st.classList.add('live'))).catch(()=>{})},{rootMargin:'600px 0px'});io.observe(st)})();
+// la guida: il personaggio accompagna la visita da un angolo (js/guida.js). Arriva dopo l’ingresso
+entered.then(()=>setTimeout(()=>import('./js/guida.js').then(m=>m.start({works,reduce,lenis,goTo,sceneEls})).catch(()=>{}),600));
 // com’è fatta una tela: gli strati si staccano dall’alto, uno alla volta, e poi si richiudono
 (function(){const sec=document.getElementById('strati');if(!sec)return;
  const stage=sec.querySelector('.eso-stage'),obj=sec.querySelector('.eso-obj'),L=[...sec.querySelectorAll('.eso-l')],orig=sec.querySelector('.eso-orig'),leg=sec.querySelector('.eso-leg'),items=[...leg.querySelectorAll('li[data-l]')];
