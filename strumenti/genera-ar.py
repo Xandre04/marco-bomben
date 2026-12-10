@@ -15,15 +15,15 @@ DEPTH = 0.035  # spessore del telaio
 EDGE = 0.008   # quanta immagine (in UV) finisce sui lati
 BACK = (0.86, 0.82, 0.75)  # tela grezza
 
-# n, file, cm [larghezza, altezza] (indicative finché Marco non manda le vere), ritaglio [su,destra,giù,sinistra], tonda
+# n, file, cm [larghezza, altezza] (dai post Instagram di Marco dove ci sono, le altre indicative), ritaglio [su,destra,giù,sinistra], tonda
 TELE = [
-    dict(n=1, src='opera1-grande.jpg', cm=[100, 76], cr=[0, .012, 0, 0]),
-    dict(n=2, src='opera2-grande.jpg', cm=[100, 96], cr=[0, .012, 0, 0]),
-    dict(n=3, src='opera3-grande.jpg', cm=[140, 71]),
+    dict(n=1, src='opera1-grande.jpg', cm=[80, 60], cr=[0, .012, 0, 0]),
+    dict(n=2, src='opera2-grande.jpg', cm=[100, 100], cr=[0, .012, 0, 0]),
+    dict(n=3, src='opera3-grande.jpg', cm=[140, 70]),
     dict(n=4, src='opera4-grande.webp', cm=[80, 80], round=True),
-    dict(n=5, src='opera5-grande.jpg', cm=[100, 100], cr=[0, 0, .016, 0]),
-    dict(n=6, src='opera6-grande.jpg', cm=[100, 100]),
-    dict(n=7, src='opera7-grande.jpg', cm=[100, 100]),
+    dict(n=5, src='opera5-grande.jpg', cm=[90, 90], cr=[0, 0, .016, 0]),
+    dict(n=6, src='opera6-grande.jpg', cm=[90, 90]),
+    dict(n=7, src='opera7-grande.jpg', cm=[90, 90]),
 ]
 
 

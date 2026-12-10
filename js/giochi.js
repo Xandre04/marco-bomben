@@ -11,7 +11,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('mb.'+k))}catch(e
 const fmt=ms=>{const s=Math.floor(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 
 // le tele: titolo, formato, quanti dettagli ha
-const T=["Opera I","Opera II","Opera III","Opera IV","Opera V","Opera VI","Opera VII","Opera VIII","Opera IX","Opera X","Opera XI","Opera XII","Opera XIII"];
+const T=["Opera I","Homework","Opera III","Cornicette disobbedienti","Opera V","Opera VI","Opera VII","Opera VIII","Opera IX","Opera X","Opera XI","Opera XII","Magnum One of One"];
 const works=T.map((t,i)=>({n:i+1,t,x:i===3?'webp':'jpg',det:[1,3,5,6].includes(i+1)?3:2}));
 const thumb=n=>`img/opera${n}.${works[n-1].x}`,big=n=>`img/opera${n}-grande.${works[n-1].x}`;
 
