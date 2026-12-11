@@ -74,6 +74,7 @@ header .logo span+span{margin-left:.12em}
 header nav{pointer-events:auto;display:flex;background:var(--wall);border:2px solid var(--ink);border-radius:999px;padding:3px}
 header nav a{font-size:15px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:999px;transition:background .4s}
 header nav a:hover,header nav a.on{background:var(--acc)}
+@media (max-width:360px){header .wrap{gap:8px}header .logo{padding:7px 9px}header nav a,header .mbtn{padding:6px 10px;font-size:14px}}
 
 /* menu sul telefono: tutte le sezioni, anche quelle che non entrano nella barra */
 .mbtn{all:unset;cursor:pointer;display:none;align-items:center;gap:6px;font-size:15px;font-weight:700;padding:6px 14px 6px 12px;border-radius:999px;background:var(--ink);color:#fff}
@@ -307,6 +308,14 @@ dl.cv dt{font-weight:800;font-variant-numeric:tabular-nums}dl.cv dd{margin:0}
  .eso-leg .eso-hint{display:block;padding-top:9px;color:var(--mute);font-weight:700;font-size:var(--t-s)}
  .eso.still .eso-leg{min-height:0}.eso.still .eso-leg li{grid-area:auto;opacity:1}.eso.still .eso-leg .eso-hint{display:none}
  .eso.still .eso-stage{min-height:62vw;margin-block:var(--s4)}
+ .eso-leg{padding-right:64px}
+}
+/* telefoni bassi: il testo si stringe perché la tela abbia spazio */
+@media (max-width:900px) and (max-height:760px){
+ .eso-in{padding-top:76px}
+ .eso-txt .big{font-size:clamp(2rem,9vw,3rem)}
+ .eso-txt p{font-size:14px;line-height:1.45}
+ .eso:not(.still) .eso-src{display:none}
 }
 /* il personaggio: sezione pastello come le tele da cui nasce */
 .pers{background:#f5cce2;color:var(--ink);padding-block:var(--s6);overflow:hidden}
@@ -1429,7 +1438,7 @@ if(!simple)entered.then(()=>setTimeout(()=>import('./js/guida.js').then(m=>m.sta
  const stage=sec.querySelector('.eso-stage'),obj=sec.querySelector('.eso-obj'),L=[...sec.querySelectorAll('.eso-l')],orig=sec.querySelector('.eso-orig'),leg=sec.querySelector('.eso-leg'),items=[...leg.querySelectorAll('li[data-l]')];
  const seg=(p,a,b)=>clamp((p-a)/(b-a)),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
  const AR=998/1009,N=L.length;let W=0,gap=0,last=0;
- function size(){const r=stage.getBoundingClientRect(),mob=innerWidth<=900;W=Math.max(160,Math.min(r.width*(mob?.9:.72),r.height*(mob?.78:.72)*AR,760));gap=W*(mob?.15:.17);obj.style.setProperty('--w',W+'px')}
+ function size(){const r=stage.getBoundingClientRect(),mob=innerWidth<=900;W=Math.max(Math.min(160,r.height*.9*AR),Math.min(r.width*(mob?.9:.72),r.height*(mob?.78:.72)*AR,760));gap=W*(mob?.15:.17);obj.style.setProperty('--w',W+'px')}
  function draw(p){last=p;
   // giro: da frontale a vista dall’alto di sbieco
   const turn=io(seg(p,.04,.24))*(1-io(seg(p,.84,.98)));
@@ -1447,6 +1456,8 @@ if(!simple)entered.then(()=>setTimeout(()=>import('./js/guida.js').then(m=>m.sta
  if(!still)gsap.registerPlugin(ScrollTrigger);
  if(still){sec.classList.add('still');size();draw(.55);addEventListener('resize',()=>{size();draw(.55)});return}
  size();draw(0);
+ // il palco cambia misura anche senza resize della finestra (font caricati, barra del browser, testo che va a capo): la tela si rimisura
+ if(window.ResizeObserver){let rw=0,rh=0;new ResizeObserver(([e])=>{const {width:w,height:h}=e.contentRect;if(Math.abs(w-rw)<1&&Math.abs(h-rh)<1)return;rw=w;rh=h;size();draw(last)}).observe(stage)}
  ScrollTrigger.create({trigger:sec,start:'top top',end:'bottom bottom',onUpdate:t=>draw(t.progress),onRefresh:t=>{size();draw(t.progress)}})})();
 </script>
 </body>
