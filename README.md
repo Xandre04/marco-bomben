@@ -1,6 +1,6 @@
 # Marco Bomben
 
-Sito di Marco Bomben, pittore (Pordenone, 1990). Mostra "Sensazioni senza contorni", Banca Mediolanum, Azzano Decimo.
+Sito di Marco Bomben, pittore (Pordenone, 1990). In mostra a Pordenone, Via Mazzini 64 (ex Feltrinelli): inaugurazione domenica 20 dicembre 2026, 15:30–17:00, con Nordest Entertainment e Nuova Colori Danilo. Mostra precedente: "Sensazioni senza contorni", Banca Mediolanum, Azzano Decimo, da ottobre 2026.
 
 Sito statico: apri `index.html`. Immagini delle opere usate con il permesso dell'artista.
 

@@ -8,12 +8,14 @@
 <meta name="theme-color" content="#ff2e88">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Marco Bomben · Sensazioni senza contorni">
-<meta property="og:description" content="Sette tele in mostra alla Banca Mediolanum di Azzano Decimo. Guardale prima da vicino, poi per intero.">
+<meta property="og:description" content="Le tele di Marco Bomben in mostra a Pordenone: inaugurazione domenica 20 dicembre 2026, ore 15:30, Via Mazzini 64 (ex Feltrinelli).">
 <meta property="og:image" content="https://xandre04.github.io/marco-bomben/img/og.jpg">
 <meta property="og:url" content="https://xandre04.github.io/marco-bomben/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2e88'/%3E%3Cpath d='M14 46V18h8l10 14 10-14h8v28h-8V31l-10 13-10-13v15z' fill='%230a0a0a'/%3E%3Ccircle cx='46' cy='54' r='3' fill='%230a0a0a'/%3E%3Crect x='44.5' y='44' width='3' height='10' fill='%230a0a0a'/%3E%3C/svg%3E">
-<meta name="description" content="Marco Bomben, pittore. Sensazioni senza contorni: sette tele da guardare prima da vicino, poi per intero.">
+<meta name="description" content="Marco Bomben, pittore di Pordenone. Mostra in Via Mazzini 64 a Pordenone, inaugurazione domenica 20 dicembre 2026 alle 15:30. Tele da guardare prima da vicino, poi per intero.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ExhibitionEvent","name":"Marco Bomben, esposizione dell’artista","startDate":"2026-12-20T15:30:00+01:00","endDate":"2026-12-20T17:00:00+01:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Via Mazzini 64 (ex Feltrinelli)","address":{"@type":"PostalAddress","streetAddress":"Via Giuseppe Mazzini 64","postalCode":"33170","addressLocality":"Pordenone","addressCountry":"IT"}},"organizer":{"@type":"Organization","name":"Nordest Entertainment"},"performer":{"@type":"Person","name":"Marco Bomben"},"url":"https://xandre04.github.io/marco-bomben/"}</script>
+<script>try{if(localStorage.getItem('mb-semplice')==='1')document.documentElement.classList.add('simple')}catch(e){}</script>
 <link rel="stylesheet" href="js/photoswipe/photoswipe.css">
 <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -105,6 +107,12 @@ header nav a:hover,header nav a.on{background:var(--acc)}
 .intro{position:relative;z-index:21;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--s3);align-items:end;padding-bottom:var(--s5)}
 .intro h2{grid-column:1/6;justify-self:start;margin:0;font:800 var(--t-xl)/1 var(--display);font-variation-settings:"opsz" 48,"wdth" 85;letter-spacing:-.02em;background:var(--pink);padding:.12em .35em .18em;transform:rotate(-2deg);border:3px solid var(--ink);box-shadow:var(--hard)}
 .intro p{grid-column:7/11;margin:0;font-size:1.25rem;line-height:1.45}
+.evento{grid-column:7/11;display:grid;gap:2px;justify-self:start;text-decoration:none;color:var(--ink);background:#fff;border:3px solid var(--ink);box-shadow:var(--hard);padding:12px 16px 14px;transform:rotate(1deg);transition:transform .2s var(--ease)}
+.evento:hover{transform:rotate(0) translate(-2px,-2px)}
+.evento-k{font:800 .8125rem/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:#b3005a;margin-bottom:4px}
+.evento b{font:800 1.5rem/1.05 var(--display);font-variation-settings:"opsz" 48,"wdth" 85}
+.evento i{font-style:normal;color:var(--grey)}
+.evento-map{margin-top:6px;font-weight:700;border-bottom:2px solid currentColor;justify-self:start;display:inline-flex;align-items:center;gap:4px}.evento-map .ic{width:16px;height:16px}
 .cue{grid-column:11/13;justify-self:end;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2px solid var(--ink);text-decoration:none;font-size:26px;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
 
@@ -115,6 +123,13 @@ header nav a:hover,header nav a.on{background:var(--acc)}
 
 .door-acts{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4)}
 .door-acts .m{color:var(--mute);max-width:32ch}
+.door-skip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:var(--s3);font-weight:700}
+.door-skip span{color:var(--mute);font-weight:600}
+.door-skip a,.simplebtn{all:unset;cursor:pointer;color:#fff;border-bottom:2px solid currentColor;padding-bottom:2px}
+.door-skip a:hover,.simplebtn:hover{color:var(--pink)}
+.door-skip a:focus-visible,.simplebtn:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.simplenote{margin:var(--s2) 0 0;color:var(--soft);max-width:60ch}
+.simple .door-skip .simplebtn,.simple #play,.simple .door-acts .m{display:none}
 .playbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:var(--ink);border:3px solid #fff;border-radius:999px;padding:12px 22px 12px 16px;font:800 18px/1 var(--display);box-shadow:5px 5px 0 #fff;transition:transform .15s,box-shadow .15s}
 .playbtn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #fff}
 .playbtn span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--pink);font-size:13px}
@@ -125,7 +140,7 @@ header nav a:hover,header nav a.on{background:var(--acc)}
 .playing button{all:unset;cursor:pointer;background:var(--ink);color:#fff;border-radius:999px;padding:7px 12px}
 .playing .pbar{width:70px;height:4px;background:#eee;border-radius:2px;overflow:hidden}.playing .pbar b{display:block;height:100%;background:var(--pink);transform-origin:0 50%;transform:scaleX(0)}
 /* le opere: una per schermo */
-.scene{position:relative;height:200vh;background:var(--dark)}
+.scene{position:relative;height:170vh;background:var(--dark)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--dark);color:#fff;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--gap);align-items:center;padding:90px var(--side) 48px}
 .shade{position:absolute;inset:0;z-index:6;background:#000;opacity:0;pointer-events:none}
 .bar{position:fixed;left:0;top:0;z-index:35;height:3px;width:100%;background:var(--acc);transition:background-color .6s;transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
@@ -171,8 +186,8 @@ html.gyro-on .tiltnote{display:block}
 .det img{width:100%;height:100%;object-fit:cover;display:block}
 .det::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 40px #fff;opacity:var(--f,1)}
 .cnt{position:absolute;z-index:4;pointer-events:none;right:var(--side);top:90px;font:800 1.1rem/1 var(--display);font-variant-numeric:tabular-nums;color:#fff;mix-blend-mode:difference}
-.hint{position:absolute;z-index:4;pointer-events:none;left:var(--side);bottom:48px;display:grid;gap:4px;color:#fff;opacity:0;text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 22px rgba(0,0,0,.75)}
-.hint::before{content:"";position:absolute;z-index:-1;inset:-50% -30% -60% -40%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);pointer-events:none}
+.hint{position:absolute;z-index:4;pointer-events:none;left:var(--side);bottom:48px;display:grid;gap:4px;color:#fff;opacity:0;text-shadow:0 1px 2px rgba(0,0,0,.5);background:rgba(14,13,13,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:14px 20px 16px;max-width:calc(100% - 2 * var(--side))}
+
 .hint b{font:800 clamp(2.4rem,5vw,4.5rem)/.9 var(--display);font-variation-settings:"opsz" 96,"wdth" 75;letter-spacing:-.02em}
 .hint span{font-weight:600}
 
@@ -254,6 +269,7 @@ dl.cv dt{font-weight:800;font-variant-numeric:tabular-nums}dl.cv dd{margin:0}
 :is(a,button,[tabindex]):focus-visible{outline:3px solid var(--accent)!important;outline-offset:3px!important}
 #contatti :focus-visible,.band :focus-visible{outline-color:var(--ink)!important}
 @media (prefers-reduced-motion:reduce){.chip::before{animation:none}.band .tr{transform:none!important}}
+.simple .chip::before{animation:none}.simple .band .tr{transform:none!important}
 /* com’è fatta una tela: Opera I si smonta a strati seguendo lo scroll, poi si ricompone */
 .eso{position:relative;background:var(--dark);color:#fff;height:360vh}
 .eso-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -312,12 +328,12 @@ dl.cv dt{font-weight:800;font-variant-numeric:tabular-nums}dl.cv dd{margin:0}
 @media (max-width:900px){.pers-txt,.pers-stage{grid-column:1/-1}.pers-stage{order:-1;aspect-ratio:1/1.05;max-height:none;margin-bottom:var(--s3)}.pers-txt{gap:var(--s2)}}
 #contatti{background:var(--pink);padding-block:var(--s6) var(--s5)}
 .ig{display:grid;gap:var(--s1);text-decoration:none;margin:var(--s4) 0 var(--s5)}
-.ig .m{color:var(--pinkdark)}
+.ig .m{color:var(--ink);font-weight:600}
 .ig b{font:800 clamp(4rem,15vw,14rem)/.85 var(--display);font-variation-settings:"opsz" 96,"wdth" 75;letter-spacing:-.03em;transition:color .2s}
 .ig:hover b{color:#fff}
 .contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
 .contact>*{display:grid;gap:var(--s1);padding-top:var(--s2);border-top:3px solid var(--ink);text-decoration:none}
-.contact .m{color:var(--pinkdark)}
+.contact .m{color:var(--ink);font-weight:600}
 .contact b{font:800 var(--t-xl)/1.05 var(--display);font-variation-settings:"opsz" 48,"wdth" 85;letter-spacing:-.02em}
 .contact a:hover b{color:#fff}
 .contact .mail b{font-size:clamp(1.25rem,1.9vw,1.9rem);overflow-wrap:anywhere}
@@ -468,7 +484,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .reel{cursor:grab}.reel.drag{cursor:grabbing;scroll-snap-type:none}
 
 @media (max-width:900px){
- .intro h2,.intro p{grid-column:1/-1}.cue{grid-column:1/-1;justify-self:start}
+ .intro h2,.intro p,.evento{grid-column:1/-1}.cue{grid-column:1/-1;justify-self:start}
  .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:84px var(--side) 96px;row-gap:var(--s3)}
  .wallbtn{bottom:34px}.cnt{bottom:96px!important}
  .full{grid-column:1;grid-row:1}.info{grid-column:1;grid-row:2;padding-bottom:0;gap:var(--s1)}
@@ -501,6 +517,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  .reel figure{flex-basis:88%}
 }
 @media (prefers-reduced-motion:reduce){.sticker svg,.cue{animation:none}.scene{height:auto}.stage{position:relative;height:auto;min-height:100vh}}
+.simple .sticker svg,.simple .cue{animation:none}.simple .scene{height:auto}.simple .stage{position:relative;height:auto;min-height:100vh}
 
 /* tocco: si schiaccia quando premi e rimbalza quando lasci */
 :is(.pill,.playbtn,.wctl button,.up,.share,.ask,#wallx){transition-property:background,color,border-color,box-shadow,transform,opacity;transition-duration:.15s,.15s,.15s,.15s,.32s,.2s;transition-timing-function:ease,ease,ease,ease,var(--ease),ease}
@@ -594,12 +611,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <main>
 <section class="hero" id="top">
- <div class="sticker" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="ring" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-size="11" font-weight="800" font-family="Bricolage Grotesque, sans-serif"><textPath href="#ring" textLength="236" lengthAdjust="spacing">MOSTRA PERSONALE ✺ AZZANO DECIMO ✺ 2026 ✺</textPath></text></svg><b>Dal<br>1.10</b></div>
+ <div class="sticker" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="ring" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-size="11" font-weight="800" font-family="Bricolage Grotesque, sans-serif"><textPath href="#ring" textLength="236" lengthAdjust="spacing">MOSTRA PERSONALE ✺ PORDENONE ✺ 2026 ✺</textPath></text></svg><b>Dom<br>20.12</b></div>
  <div class="wrap">
   <div class="mark" id="mark"><canvas id="heroDrip" aria-hidden="true"></canvas><h1 id="name"><span>Marco</span><span>Bomben</span></h1></div>
   <div class="intro">
    <h2>Sensazioni senza contorni</h2>
-   <p>Sette tele in mostra alla Banca Mediolanum di Azzano Decimo, dal 1 ottobre 2026. Le guardi come dal vero: prima da vicino, poi fai un passo indietro.</p>
+   <p>Le tele di Marco in mostra a Pordenone, con Nordest Entertainment e Nuova Colori Danilo. Qui le guardi come dal vero: prima da vicino, poi fai un passo indietro.</p>
+   <a class="evento" href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Giuseppe%20Mazzini%2064%2C%2033170%20Pordenone" target="_blank" rel="noopener"><span class="evento-k" id="evento-k">Inaugurazione</span><b><time datetime="2026-12-20T15:30">Domenica 20 dicembre 2026</time></b><span>Dalle 15:30 alle 17:00</span><span>Via Giuseppe Mazzini 64, Pordenone <i>(ex Feltrinelli)</i></span><span class="evento-map">Apri in Google Maps <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span></a>
    <a class="cue" href="#opere" aria-label="Vai alle opere"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-down"/></svg></a>
   </div>
  </div>
@@ -609,6 +627,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  <h2 class="big">Prima da vicino.<br>Poi un passo indietro.</h2>
  <p>Ogni tela si apre su un dettaglio fotografato a pochi centimetri: la grana, lo spray, le colature. Scorri e la vedi intera.</p>
  <div class="door-acts"><button class="playbtn" type="button" id="play"><span aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span> Avvia la mostra</button><span class="m">Oppure lasciati portare: le tele scorrono da sole, tocca per fermarle.</span></div>
+ <div class="door-skip"><span>Di fretta?</span><a href="#indice">Tutte e sette in una schermata</a><a href="#contatti">Chiedi di un’opera</a><button type="button" class="simplebtn" aria-pressed="false">Versione semplice</button></div>
+ <p class="simplenote" hidden>Versione semplice attiva: niente animazioni, niente mostra automatica né movimenti del telefono, ogni tela in una schermata. <button type="button" class="simplebtn" aria-pressed="true">Torna alla versione animata</button></p>
 </div></section>
 <div id="scenes"></div>
 <div class="bar" id="bar2" aria-hidden="true"></div>
@@ -625,7 +645,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </div></section>
 
 <section id="marco"><div class="wrap marco">
- <figure class="portrait"><img src="img/mostra4.jpg" alt="Marco Bomben accanto alle sue tele" loading="lazy"><figcaption class="m">Marco Bomben alla sera dell’apertura</figcaption></figure>
+ <figure class="portrait"><img src="img/mostra4.jpg" alt="Marco Bomben accanto alle sue tele" loading="lazy"><figcaption class="m">Marco Bomben all’inaugurazione di Azzano Decimo</figcaption></figure>
  <div class="story">
   <blockquote><span class="w">Un</span> <span class="w">quadro</span> <span class="w">è</span> <span class="w">finito</span> <span class="w">quando</span> <span class="w">diventa</span> <span class="w">autosufficiente</span><span class="w">.</span> <span class="w">Il</span> <span class="w">momento</span> <span class="w">giusto</span> <span class="w">per</span> <span class="w">fermarsi</span> <span class="w">non</span> <span class="w">si</span> <span class="w">decide:</span> <span class="w">si</span> <span class="w">riconosce.</span></blockquote>
   <p>Kairos, in greco, è il momento giusto. Marco coltiva la pittura per anni accanto agli studi di filosofia: laurea all’Università Ca’ Foscari di Venezia, poi la magistrale in Scienze Filosofiche.</p>
@@ -633,10 +653,11 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <dl class="cv">
    <div><dt>1990</dt><dd>Nasce a Pordenone</dd></div>
    <div><dt>400+</dt><dd>Opere realizzate</dd></div>
-   <div><dt>2026</dt><dd>Sensazioni senza contorni, Banca Mediolanum, Azzano Decimo</dd></div>
+   <div><dt>2026</dt><dd>Esposizione dell’artista, Nordest Entertainment, Pordenone (inaugurazione 20 dicembre)</dd></div>
+   <div><dt>2026</dt><dd>Sensazioni senza contorni, Banca Mediolanum, Azzano Decimo (da ottobre)</dd></div>
   </dl>
   <figure class="studio"><video muted loop playsinline preload="none" poster="img/g/th/v0011-04.jpg" data-src="vid/0011-04.mp4" aria-label="Marco dipinge una bottiglia con l’aerografo"></video><figcaption><b>In studio</b> L’aerografo passa sulla bottiglia, strato dopo strato.</figcaption></figure>
-  <h3 class="sub">La sera dell’apertura</h3>
+  <h3 class="sub">La mostra di Azzano Decimo</h3>
   <div class="reel" tabindex="0" aria-label="Foto dell’inaugurazione">
    <figure><img src="img/live1.jpg" alt="Visitatori all’inaugurazione davanti alle tele" loading="lazy"><figcaption>Il pubblico</figcaption></figure>
    <figure><img src="img/mostra1.jpg" alt="Le tele lungo il corridoio della sede Banca Mediolanum" loading="lazy"><figcaption>Il corridoio</figcaption></figure>
@@ -664,14 +685,14 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <li data-l="1"><i aria-hidden="true">2</i><b>La tela</b><span>Tirata sul telaio e fissata sul retro.</span></li>
   <li data-l="0"><i aria-hidden="true">1</i><b>Il telaio</b><span>Listelli di legno. Opera V misura 90 × 90 cm.</span></li>
  </ol>
- <div class="eso-stage" role="img" aria-label="Opera V scomposta in sette strati sovrapposti: telaio, tela, colore pieno, sfumatura, nero, linee di luce, riflessi"><div class="eso-obj">
-  <div class="eso-l"><svg viewBox="0 0 998 1009" aria-hidden="true"><defs><linearGradient id="eso-w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b27a"/><stop offset=".5" stop-color="#c79a5e"/><stop offset="1" stop-color="#b3864d"/></linearGradient><pattern id="eso-v" width="90" height="12" patternUnits="userSpaceOnUse"><path d="M0 6c20-3 40 3 60 0s25-2 30 0" fill="none" stroke="#8f6a3a" stroke-opacity=".35" stroke-width="1.4"/></pattern></defs><g fill-rule="evenodd"><path id="eso-fr" d="M0 0h998v1009H0zM54 54v424h418V54zM526 54v424h418V54zM54 532v423h418V532zM526 532v423h418V532z" fill="url(#eso-w)"/><use href="#eso-fr" fill="url(#eso-v)"/></g><path d="M0 0l54 54M998 0l-54 54M0 1009l54-54M998 1009l-54-54" stroke="#7a5a30" stroke-opacity=".6" stroke-width="2"/></svg><i class="eso-line"></i><i class="eso-line"></i><i class="eso-line"></i><i class="eso-line"></i><i class="eso-n">1</i></div>
-  <div class="eso-l"><svg viewBox="0 0 998 1009" aria-hidden="true"><filter id="eso-t-f"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .55 0"/></filter><rect width="998" height="1009" fill="#ebe4d3"/><rect width="998" height="1009" filter="url(#eso-t-f)" opacity=".5"/><rect x="2" y="2" width="994" height="1005" fill="none" stroke="#c9bea6" stroke-width="4"/></svg><i class="eso-n">2</i></div>
-  <div class="eso-l eso-glass"><img src="img/esploso/pieno.webp" alt="" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">3</i></div>
-  <div class="eso-l eso-glass"><img src="img/esploso/sfumatura.webp" alt="" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">4</i></div>
-  <div class="eso-l eso-glass"><img src="img/esploso/nero.webp" alt="" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">5</i></div>
-  <div class="eso-l eso-glass"><img src="img/esploso/linee.webp" alt="" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">6</i></div>
-  <div class="eso-l eso-glass"><img class="eso-orig" src="img/opera5-grande.jpg" alt="" width="998" height="1009" loading="lazy" decoding="async"><img src="img/esploso/riflessi.webp" alt="" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">7</i></div>
+ <div class="eso-stage" role="group" aria-label="Opera V scomposta in sette strati sovrapposti: telaio, tela, colore pieno, sfumatura, nero, linee di luce, riflessi"><div class="eso-obj">
+  <div class="eso-l"><svg viewBox="0 0 998 1009" role="img" aria-label="Strato 1, il telaio: listelli di legno"><defs><linearGradient id="eso-w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b27a"/><stop offset=".5" stop-color="#c79a5e"/><stop offset="1" stop-color="#b3864d"/></linearGradient><pattern id="eso-v" width="90" height="12" patternUnits="userSpaceOnUse"><path d="M0 6c20-3 40 3 60 0s25-2 30 0" fill="none" stroke="#8f6a3a" stroke-opacity=".35" stroke-width="1.4"/></pattern></defs><g fill-rule="evenodd"><path id="eso-fr" d="M0 0h998v1009H0zM54 54v424h418V54zM526 54v424h418V54zM54 532v423h418V532zM526 532v423h418V532z" fill="url(#eso-w)"/><use href="#eso-fr" fill="url(#eso-v)"/></g><path d="M0 0l54 54M998 0l-54 54M0 1009l54-54M998 1009l-54-54" stroke="#7a5a30" stroke-opacity=".6" stroke-width="2"/></svg><i class="eso-line"></i><i class="eso-line"></i><i class="eso-line"></i><i class="eso-line"></i><i class="eso-n">1</i></div>
+  <div class="eso-l"><svg viewBox="0 0 998 1009" role="img" aria-label="Strato 2, la tela grezza tirata sul telaio"><filter id="eso-t-f"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .55 0"/></filter><rect width="998" height="1009" fill="#ebe4d3"/><rect width="998" height="1009" filter="url(#eso-t-f)" opacity=".5"/><rect x="2" y="2" width="994" height="1005" fill="none" stroke="#c9bea6" stroke-width="4"/></svg><i class="eso-n">2</i></div>
+  <div class="eso-l eso-glass"><img src="img/esploso/pieno.webp" alt="Strato 3, il colore pieno: bolle di colore piatto, senza sfumature" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">3</i></div>
+  <div class="eso-l eso-glass"><img src="img/esploso/sfumatura.webp" alt="Strato 4, la sfumatura: ogni bolla passa dal chiaro allo scuro" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">4</i></div>
+  <div class="eso-l eso-glass"><img src="img/esploso/nero.webp" alt="Strato 5, il nero che riempie lo spazio fra le bolle" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">5</i></div>
+  <div class="eso-l eso-glass"><img src="img/esploso/linee.webp" alt="Strato 6, le linee di luce gialle, magenta e azzurre lungo i bordi" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">6</i></div>
+  <div class="eso-l eso-glass"><img class="eso-orig" src="img/opera5-grande.jpg" alt="Opera V intera: forme lucide verdi, azzurre e gialle su fondo nero" width="998" height="1009" loading="lazy" decoding="async"><img src="img/esploso/riflessi.webp" alt="Strato 7, i riflessi bianchi che fanno sembrare le bolle di vetro" width="998" height="1009" loading="lazy" decoding="async"><i class="eso-n">7</i></div>
  </div></div>
 </div></div></section>
 
@@ -690,7 +711,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  <div class="pers-stage" id="pers-stage"><img class="pers-poster" src="img/mascotte.webp" width="900" height="972" alt="Il personaggio in 3D: una tela squadrata con occhi e bocca, braccia turchese e rosa, che saluta" loading="lazy"><canvas tabindex="0" aria-label="Personaggio in 3D. Frecce per girarlo, Invio per farlo saltare"></canvas></div>
 </div></section>
 
-<div class="band" aria-hidden="true"><div class="tr"><span>Sensazioni senza contorni<i>✺</i></span><span><em>Azzano Decimo</em><i>✺</i></span><span>Dal 1 ottobre 2026<i>✺</i></span><span><em>Banca Mediolanum</em><i>✺</i></span></div></div>
+<div class="band" aria-hidden="true"><div class="tr"><span>In mostra a Pordenone<i>✺</i></span><span><em>Domenica 20 dicembre</em><i>✺</i></span><span>Dalle 15:30 alle 17:00<i>✺</i></span><span><em>Via Mazzini 64</em><i>✺</i></span></div></div>
 <section id="contatti"><div class="wrap">
  <h2 class="big">Porta a casa un’opera</h2>
  <a class="ig" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener"><span class="m">Le tele in mostra sono disponibili. Scrivi a Marco su Instagram o via email</span><b>@mbomben</b></a>
@@ -698,11 +719,11 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <a href="https://www.gigarte.com/marco-bomben" target="_blank" rel="noopener"><span class="m">Catalogo</span><b>Gigarte</b></a>
   <a href="https://ig.me/m/mbomben" target="_blank" rel="noopener"><span class="m">Messaggio diretto</span><b>Scrivi a Marco</b></a>
   <a class="mail" href="mailto:bombenmarco@gmail.com?subject=Informazioni%20sulle%20opere"><span class="m">Email</span><b>bombenmarco<wbr>@gmail.com</b></a>
-  <div><span class="m">Mostra</span><b>Azzano Decimo</b></div>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Giuseppe%20Mazzini%2064%2C%2033170%20Pordenone" target="_blank" rel="noopener"><span class="m">Mostra · dom 20 dicembre, 15:30</span><b>Via Mazzini 64, Pordenone</b></a>
  </div>
 </div></section>
 </main>
-<footer><div class="bigname" aria-hidden="true">Bomben</div><div class="wrap m"><span>© 2026 Marco Bomben</span><span>Tutte le opere sono di proprietà dell’artista</span><button class="privbtn" type="button" aria-expanded="false" aria-controls="privacy">Privacy</button><button class="up" type="button" id="up">Torna su <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg></button></div>
+<footer><div class="bigname" aria-hidden="true">Bomben</div><div class="wrap m"><span>© 2026 Marco Bomben</span><span>Tutte le opere sono di proprietà dell’artista</span><button class="privbtn" type="button" aria-expanded="false" aria-controls="privacy">Privacy</button><button class="privbtn simplebtn" type="button" aria-pressed="false">Versione semplice</button><button class="up" type="button" id="up">Torna su <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg></button></div>
 <div class="wrap priv" id="privacy" hidden><h2>Privacy</h2>
 <p><b>Chi gestisce il sito.</b> Marco Bomben, <a href="mailto:bombenmarco@gmail.com">bombenmarco@gmail.com</a>.</p>
 <p><b>Cosa raccoglie.</b> Niente. È una vetrina delle opere: niente cookie, niente statistiche, niente moduli, nessun servizio esterno caricato nella pagina, nemmeno i caratteri.</p>
@@ -825,7 +846,12 @@ const extra=[
  {t:"Persona",g:["0098-01", "0098-02", "0098-03"],m:"Acrilico su carta, 2023",y:"2023",p:"100x70 cm. Venduta. Dal profilo Instagram, 10 marzo 2023.",alt:"Persona, opera di Marco Bomben"},
  {t:"Glow in the dark",g:["0099-01"],m:"Acrilico su tela, 2023",y:"2023",p:"50x60x4 cm. Dal profilo Instagram, 9 marzo 2023.",alt:"Glow in the dark, opera di Marco Bomben"},
  {t:"IINTERSTELLAR",g:["0100-01"],m:"2023",y:"2023",p:"Dal profilo Instagram, 6 marzo 2023.",alt:"IINTERSTELLAR, opera di Marco Bomben"}];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const simple=document.documentElement.classList.contains('simple'),reduce=simple||matchMedia('(prefers-reduced-motion: reduce)').matches;
+// versione semplice: niente animazioni né mostra automatica, ogni tela in una schermata. Resta finché non la spegni
+document.querySelectorAll('.simplebtn').forEach(b=>{b.setAttribute('aria-pressed',simple);if(simple&&!b.closest('.simplenote'))b.textContent='Versione animata';b.onclick=()=>{try{simple?localStorage.removeItem('mb-semplice'):localStorage.setItem('mb-semplice','1')}catch(e){}location.reload()}});
+if(simple){const n=document.querySelector('.simplenote');if(n)n.hidden=false}
+// dopo il 20 dicembre la scheda della mostra non dice più «Inaugurazione» al futuro
+{const k=document.getElementById('evento-k');if(k&&Date.now()>Date.parse('2026-12-20T17:00:00+01:00'))k.textContent='Inaugurata il'}
 // scorrimento morbido: la rotella scorre con inerzia, il dito resta nativo
 let lenis=null;if(!reduce&&window.Lenis&&window.gsap){lenis=new Lenis({duration:1.3,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),wheelMultiplier:.9,anchors:{duration:1.6}});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop()}
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3),pad=n=>String(n).padStart(2,'0');
@@ -845,6 +871,7 @@ const FALL=["#ff2f8a","#2f7cff","#ffcc1f","#18c08a","#111"];
 // scene: dettaglio a tutto schermo, poi la tela intera
 const scenes=document.getElementById('scenes'),sceneEls=scenes.getElementsByClassName('scene'),index=document.getElementById('index'),rail=document.getElementById('rail');
 // ogni tela si ferma sul suo stato "intero" (86% della scena)
+const cmOf=w=>w.cm?(w.round?`⌀ ${w.cm[0]} cm`:`${w.cm[0]} × ${w.cm[1]} cm`):'';
 const REST=.86,restY=s=>s.offsetTop+(s.offsetHeight-innerHeight)*REST;
 function goTo(i){const s=sceneEls[i];if(!s)return;const y=reduce?s.offsetTop:restY(s);lenis?lenis.scrollTo(y,{duration:1.8}):scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
 // la tela intera prende la misura giusta per il suo spazio, così luce e inclinazione combaciano col quadro
@@ -854,15 +881,15 @@ const fitAll=()=>[...sceneEls].forEach(fitFull);
 works.forEach((w,i)=>{const n=i+1,s=document.createElement('section');s.className='scene';s.id='opera-'+n;s.setAttribute('aria-label',w.t);
  s.innerHTML=`<div class="stage"><div class="aura" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
   <div class="full${w.x==="webp"?" round":""}"><button type="button" aria-label="Guarda i dettagli di ${w.t}"><img ${i>1?'data-src':'src'}="img/opera${n}-grande.${w.x}" alt="${w.alt}" decoding="async"><span class="sheen" aria-hidden="true"></span></button></div>
-  <div class="info"><span class="num" aria-hidden="true">${pad(n)}</span><h3>${w.t}</h3><p class="m">${w.m} <span class="chip">Disponibile</span> <button class="share" type="button">Condividi ${ic('arrow-up-right')}</button></p><p>${w.p}</p><span class="acts"><button class="pill" type="button">Guarda i dettagli ${ic('arrow-up-right')}</button>${w.room?'<button class="pill room" type="button">Vedila in casa ⌂</button>':''}<a class="ask" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener">Chiedi di quest’opera</a></span><span class="tiltnote">Inclina il telefono: la luce scorre sulla vernice</span></div>
+  <div class="info"><span class="num" aria-hidden="true">${pad(n)}</span><h3>${w.t}</h3><p class="m">${w.m}${w.cm?', '+cmOf(w):''} <span class="chip">Disponibile</span> <button class="share" type="button">Condividi ${ic('arrow-up-right')}</button></p><p>${w.p}</p><span class="acts"><button class="pill" type="button">Guarda i dettagli ${ic('arrow-up-right')}</button>${w.room||w.cm?'<button class="pill room" type="button">Vedila in casa ⌂</button>':''}<a class="ask" href="https://www.instagram.com/mbomben/" target="_blank" rel="noopener">Chiedi di quest’opera</a></span><span class="tiltnote">Inclina il telefono: la luce scorre sulla vernice</span></div>
   <div class="det" aria-hidden="true" title="Apri il dettaglio"><img ${i>1?'data-src':'src'}="img/opera${n}-dettaglio1.jpg" alt="" decoding="async"${i===0?' fetchpriority="high"':''}></div>
   <div class="hint" aria-hidden="true"><b>${w.t}, da vicino</b><span>Scorri per fare un passo indietro</span></div>
   <span class="cnt">${pad(n)} / ${pad(works.length)}</span></div>`;
- s.querySelectorAll('.full button,.info .pill:not(.room)').forEach(b=>b.onclick=()=>openLb(w,n,s.querySelector('.full img')));const rm=s.querySelector('.room');if(rm)rm.onclick=()=>openAt(seq.findIndex(o=>o.src===`img/g/${w.room}.jpg`));
+ s.querySelectorAll('.full button,.info .pill:not(.room)').forEach(b=>b.onclick=()=>openLb(w,n,s.querySelector('.full img')));const rm=s.querySelector('.room');if(rm)rm.onclick=()=>w.room?openAt(seq.findIndex(o=>o.src===`img/g/${w.room}.jpg`)):arOpen(n,rm);
  s.querySelector('.det').onclick=()=>{if(s.querySelector('.det').classList.contains('rest'))openAt(seq.findIndex(o=>o.n===n&&o.k===1))};
  const sh=s.querySelector('.share');sh.onclick=async()=>{const url=location.href.split('#')[0]+'#opera-'+n,data={title:`${w.t} · Marco Bomben`,text:`${w.t} di Marco Bomben, Sensazioni senza contorni`,url};
   try{if(navigator.share){await navigator.share(data);return}await navigator.clipboard.writeText(url);const was=sh.innerHTML;sh.textContent='Link copiato ✓';setTimeout(()=>sh.innerHTML=was,1800)}catch(e){}};scenes.appendChild(s);
- const b=document.createElement('button');b.type='button';b.innerHTML=`<span class="th"><img src="img/opera${n}.${w.x}" alt="" loading="lazy"></span><b>${pad(n)} ${w.t}</b><span>${w.m}</span>`;
+ const b=document.createElement('button');b.type='button';b.innerHTML=`<span class="th"><img src="img/opera${n}.${w.x}" alt="" loading="lazy"></span><b>${pad(n)} ${w.t}</b><span>${w.m}${w.cm?', '+cmOf(w):''}</span>`;
  b.onclick=()=>goTo(i);index.appendChild(b);
  const r=document.createElement('button');r.type='button';r.setAttribute('aria-label',`${pad(n)} ${w.t}`);r.innerHTML=`<span>${pad(n)} ${w.t}</span><i></i>`;r.onclick=()=>goTo(i);rail.appendChild(r);
  if(i===works.length-1){const k=document.createElement('span');k.className='keys';k.textContent='← → per cambiare';rail.appendChild(k)}
@@ -992,8 +1019,12 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{fitNam
 // regia dello scroll
 function stage(){if(!window.gsap||!window.ScrollTrigger)return;gsap.registerPlugin(ScrollTrigger);
  const nav=[...document.querySelectorAll('header nav a')].filter(a=>a.id!=='navwall'&&a.getAttribute('href').startsWith('#'));
- ['#opere','#indice','#marco','#contatti'].forEach((id,k)=>{const el=k?document.querySelector(id):document.querySelector('#opere');
-  ScrollTrigger.create({trigger:el,endTrigger:k?el:'#scenes',start:'top 50%',end:'bottom 50%',onToggle:s=>nav[k].classList.toggle('on',s.isActive)})});
+ // voce attiva: la sezione che occupa il centro dello schermo, misurata a ogni scorrimento (anche dopo i salti con le ancore)
+ const secs=[['#opere',0],['#indice',1],['#marco',2],['#strati',-1],['#personaggio',-1],['#contatti',3]].map(([q,k])=>[document.querySelector(q),k]).filter(x=>x[0]);
+ let navK=-2;const setNav=()=>{const mid=innerHeight*.5;let k=-1;for(const [el,j] of secs)if(el.getBoundingClientRect().top<=mid)k=j;
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-8)k=3;if(k===navK)return;navK=k;
+  nav.forEach((a,i)=>{a.classList.toggle('on',i===k);i===k?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')})};
+ addEventListener('scroll',setNav,{passive:true});addEventListener('resize',setNav);setNav();
  ScrollTrigger.create({trigger:'#scenes',start:'top 60%',end:'bottom 40%',toggleClass:{targets:rail,className:'show'}});
  [...sceneEls].forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:t=>{rail.children[i].classList.toggle('on',t.isActive);const g=s.dataset.acc,r=document.documentElement.style;if(t.isActive&&g)r.setProperty('--acc',g);else if(!t.isActive&&r.getPropertyValue('--acc')===g)r.removeProperty('--acc')}}));
  if(lenis){lenis.on('scroll',ScrollTrigger.update);
@@ -1017,7 +1048,7 @@ function stage(){if(!window.gsap||!window.ScrollTrigger)return;gsap.registerPlug
   document.getElementById('marco').addEventListener('pointermove',e=>{const r=pt.getBoundingClientRect();pry(gsap.utils.clamp(-14,14,(e.clientX-r.left-r.width/2)/r.width*20));prx(gsap.utils.clamp(-12,12,-(e.clientY-r.top-r.height/2)/r.height*16))});
   document.getElementById('marco').addEventListener('pointerleave',()=>{prx(0);pry(0)})}
  const mm=gsap.matchMedia();
- mm.add('(prefers-reduced-motion: no-preference)',()=>{
+ mm.add(simple?'(max-width:1px) and (min-width:2px)':'(prefers-reduced-motion: no-preference)',()=>{
   document.documentElement.classList.add('anim');
   // il nome si ritira nel logo
   const logo=document.querySelector('header .logo');
@@ -1133,7 +1164,7 @@ async function openAt(j,from){if(pswp||j<0)return pswp;const PS=await loadPS();i
  });
  const sync=()=>{const i=pswp.currIndex,it=seq[i];if(!it||!ttl)return;
   if(it.n!==curWork){curWork=it.n;const g=glowOfN(it.n)||'#ff2e88';pswp.element.style.setProperty('--lbg',g);foot.style.setProperty('--glow',g);desc.textContent=`${it.w.m}. ${it.w.p}`;thumbs.innerHTML='';arb.hidden=!it.w.cm;cdb.hidden=!seq.some(o=>o.n===it.n&&o.c==='tela');pswp.element.classList.toggle('no-card',cdb.hidden);
-   seq.forEach((o,jj)=>{if(o.n!==it.n)return;const b=document.createElement('button');b.type='button';b.dataset.j=jj;b.setAttribute('aria-label',o.c==='tela'?'Opera intera':o.c==='det'?`Dettaglio ${o.k}`:o.c==='video'?`Video ${o.q}`:`Foto ${o.q}`);b.innerHTML=`<img src="${o.th}" alt="" loading="lazy">`+(o.v?ic('play','pl'):'');b.onclick=()=>pswp.goTo(jj);thumbs.appendChild(b)})}
+   seq.forEach((o,jj)=>{if(o.n!==it.n)return;const b=document.createElement('button');b.type='button';b.dataset.j=jj;b.setAttribute('aria-label',o.c==='tela'?`${o.w.t}, opera intera`:o.c==='det'?`${o.w.t}, dettaglio ${o.k}`:o.c==='video'?`${o.w.t}, video ${o.q}`:`${o.w.t}, foto ${o.q}`);b.innerHTML=`<img src="${o.th}" alt="" loading="lazy">`+(o.v?ic('play','pl'):'');b.onclick=()=>pswp.goTo(jj);thumbs.appendChild(b)})}
   ttl.innerHTML='';const b=document.createElement('b');b.textContent=nameOf(it);const s=document.createElement('span');s.textContent=countOf(it);ttl.append(b,s);
   [...thumbs.children].forEach(c=>c.setAttribute('aria-current',+c.dataset.j===i));
   // la miniatura attiva al centro della striscia: scrollIntoView sposterebbe anche il visore (che ha overflow:hidden) e l'immagine finirebbe fuori centro
@@ -1300,7 +1331,7 @@ function cardClose(){const d=document.getElementById('cardlg');if(d.open)d.close
   while(R*S<innerHeight+2*S){R++}W=C*S;H=R*S;
   if(!tiles.length){inn.innerHTML='';const n=C*R;for(let k=0;k<n;k++){const it=items[k%items.length],t=document.createElement('div');t.className='tile'+(it.c==='tela'?' whole':'');
    const g=glowOfN(it.n);if(g)t.style.setProperty('--glow',g);
-   const lab=it.c==='tela'?nameOf(it):it.c==='det'?'Dettaglio '+it.k:(it.c==='video'?'Video · ':'')+it.w.t;t.innerHTML=`<button type="button" aria-label="${lab}"><img src="${it.th}" alt="" decoding="async" loading="lazy" draggable="false">${it.v?'<span class="play" aria-hidden="true">'+ic('play')+'</span>':''}<b>${lab}</b></button>`;
+   const lab=it.c==='tela'?`${nameOf(it)}: ${it.w.alt}`:it.c==='det'?`${it.w.t}, dettaglio ${it.k}`:it.c==='video'?`${it.w.t}, video`:`${it.w.t}, foto`;t.innerHTML=`<button type="button" aria-label="${lab}"><img src="${it.th}" alt="" decoding="async" loading="lazy" draggable="false">${it.v?'<span class="play" aria-hidden="true">'+ic('play')+'</span>':''}<b>${lab}</b></button>`;
    if(it.v&&matchMedia('(hover:hover)').matches){const bt=t.querySelector('button');bt.onpointerenter=()=>{if(drag)return;const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src=it.v;bt.insertBefore(v,bt.querySelector('.play'));v.play().catch(()=>{})};bt.onpointerleave=()=>bt.querySelector('video')?.remove()}
    t.querySelector('button').onclick=e=>{if(moved>6){e.preventDefault();return}openAt(it.j)};inn.appendChild(t);tiles.push({el:t,c:k%C,r:Math.floor(k/C)})}}
   tiles.forEach(t=>{t.el.style.width=t.el.style.height=S+'px';t.sh=(t.c%2)*S*.5});lx=NaN}
@@ -1362,8 +1393,9 @@ function cardClose(){const d=document.getElementById('cardlg');if(d.open)d.close
  }
  // 400+ conta quando entra in vista
  const dt=[...document.querySelectorAll('#marco dt')].find(d=>d.textContent.trim()==='400+');
- if(dt&&window.gsap&&!reduce){const o={n:0};dt.textContent='0+';
-  new IntersectionObserver((e,io)=>{if(!e[0].isIntersecting)return;io.disconnect();gsap.to(o,{n:400,duration:1.4,ease:'power3.out',onUpdate:()=>{dt.textContent=Math.round(o.n)+'+'}})},{threshold:.6}).observe(dt)}
+ // nell'HTML resta 400+ (lo leggono anche i motori di ricerca): parte da 0 solo nell'istante in cui si vede
+ if(dt&&window.gsap&&!reduce){const o={n:0};
+  new IntersectionObserver((e,io)=>{if(!e[0].isIntersecting)return;io.disconnect();dt.textContent='0+';gsap.to(o,{n:400,duration:1.4,ease:'power3.out',onUpdate:()=>{dt.textContent=Math.round(o.n)+'+'}})},{threshold:.6}).observe(dt)}
  // schizzi: solo sui link per contattare Marco, momento raro
  if(window.gsap&&!reduce){const base=['#19d3ff','#b6ff2e','#ff7a1a','#7a3cff','#0a0a0a'];
   document.addEventListener('pointerdown',e=>{const a=e.target.closest('.ig,.contact a,.ask');if(!a)return;const g=getComputedStyle(a).getPropertyValue('--glow').trim(),onPink=!!a.closest('#contatti'),cols=g&&!onPink?[g,...base]:base;
@@ -1391,7 +1423,7 @@ function cardClose(){const d=document.getElementById('cardlg');if(d.open)d.close
  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
   import('./js/mascotte.js').then(m=>m.mount(st,{reduce})).then(()=>requestAnimationFrame(()=>st.classList.add('live'))).catch(()=>{})},{rootMargin:'600px 0px'});io.observe(st)})();
 // la guida: il personaggio accompagna la visita da un angolo (js/guida.js). Arriva dopo l’ingresso
-entered.then(()=>setTimeout(()=>import('./js/guida.js').then(m=>m.start({works,reduce,lenis,goTo,sceneEls})).catch(()=>{}),600));
+if(!simple)entered.then(()=>setTimeout(()=>import('./js/guida.js').then(m=>m.start({works,reduce,lenis,goTo,sceneEls})).catch(()=>{}),600));
 // com’è fatta una tela: gli strati si staccano dall’alto, uno alla volta, e poi si richiudono
 (function(){const sec=document.getElementById('strati');if(!sec)return;
  const stage=sec.querySelector('.eso-stage'),obj=sec.querySelector('.eso-obj'),L=[...sec.querySelectorAll('.eso-l')],orig=sec.querySelector('.eso-orig'),leg=sec.querySelector('.eso-leg'),items=[...leg.querySelectorAll('li[data-l]')];

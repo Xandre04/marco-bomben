@@ -7,7 +7,7 @@ const KEY = 'mb-guida-off';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 const CSS = `
-.guida{position:fixed;z-index:26;translate:var(--gx,0px) 0;transition:translate .6s var(--ease);right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;--g:124px}
+.guida{position:fixed;z-index:26;translate:var(--gx,0px) 0;transition:translate .6s var(--ease);right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;--g:92px}
 .guida-m{all:unset;box-sizing:border-box;pointer-events:auto;cursor:pointer;position:relative;width:var(--g);height:calc(var(--g)*1.08);transform:translateY(140%);opacity:0;transition:transform .6s var(--ease),opacity .3s;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none}
 .guida-m.g-drag{transition:none;cursor:grabbing}
 .guida-m.g-via{transition:transform .35s cubic-bezier(.32,0,.67,0),opacity .35s;opacity:0}
@@ -20,7 +20,7 @@ const CSS = `
 .guida.g-hop .guida-m img{animation:guida-hop .5s cubic-bezier(.33,1,.68,1)}
 @keyframes guida-hop{40%{translate:0 -16px}100%{translate:0 0}}
 .guida-m:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:14px}
-.guida-b{box-sizing:border-box;pointer-events:none;visibility:hidden;max-width:min(290px,calc(100vw - 20px));margin-right:calc(var(--g)*.3);background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px 16px 4px 16px;padding:11px 14px 12px;font:600 15px/1.38 var(--display);box-shadow:4px 4px 0 var(--pink);transform-origin:100% 100%;opacity:0;transform:translateY(6px) scale(.97);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s;text-wrap:pretty}
+.guida-b{box-sizing:border-box;pointer-events:none;visibility:hidden;max-width:min(250px,calc(100vw - 20px));margin-right:calc(var(--g)*.3);background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px 16px 4px 16px;padding:10px 13px 11px;font:600 14px/1.38 var(--display);box-shadow:4px 4px 0 var(--pink);transform-origin:100% 100%;opacity:0;transform:translateY(6px) scale(.97);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s;text-wrap:pretty}
 .guida-b.on{pointer-events:auto;visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .3s var(--ease)}
 .guida-b p{margin:0}
 .guida-a{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:9px}
@@ -29,7 +29,7 @@ const CSS = `
 .guida-go:hover{background:var(--pink);color:var(--ink)}
 .guida-x{all:unset;cursor:pointer;font:600 12px/1 var(--display);color:var(--grey,#55544f);border-bottom:1px solid currentColor;padding:6px 0 2px}
 .guida-go:focus-visible,.guida-x:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
-@media (max-width:640px){.guida{--g:78px;gap:2px}.guida-b{font-size:14px;padding:9px 12px 10px;margin-right:calc(var(--g)*.2)}}
+@media (max-width:640px){.guida{--g:60px;gap:2px}.guida-b{font-size:13.5px;padding:9px 12px 10px;margin-right:calc(var(--g)*.2)}}
 @media (prefers-reduced-motion:reduce){.guida-m,.guida-b,.guida-b.on{transition:opacity .2s,visibility 0s}.guida-m:not(.g-drag):not(.g-via){transform:none!important}.guida:not(.g-on) .guida-m,.guida.g-duck .guida-m{opacity:0;pointer-events:none}.guida.g-hop .guida-m img{animation:none}}
 `;
 
@@ -52,18 +52,12 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
     .map(([k, s]) => [k, typeof s === 'string' ? document.querySelector(s) : s]).filter(z => z[1]);
   let zone = 'top';
   // due parole all'arrivo, una volta per sezione
+  // parla da solo una volta sola per visita, all'inizio delle opere; poi resta zitto in un angolo finché non lo tocchi
   const hi = {
-    opere: 'Ciao, ti accompagno io. Ogni tela parte da vicino: scorri e fai un passo indietro. Se ti do fastidio, trascinami via.',
-    tela0: 'Quando la vedi intera, toccala: si apre con tutti i dettagli.',
-    tela3: 'Questa è tonda: 80 centimetri di diametro.',
-    tela6: 'L’ultima delle sette. Dopo trovi la parete con tutte le altre.',
-    indice: 'Eccole tutte in fila. Tocca una tela per tornarci.',
-    marco: 'Questo è Marco. Io vengo dai suoi quadri.',
-    strati: 'Scorri piano: la tela si smonta strato per strato.',
-    pers: 'Ehi, quello sono io!',
-    contatti: 'Ti è piaciuta una tela? Scrivi a Marco, sono in vendita.',
+    opere: 'Ciao! Se vuoi un consiglio, toccami. Se ti do fastidio, trascinami via.',
   };
   const said = new Set();
+  try { if (sessionStorage.getItem('mb-guida-ciao') === '1') said.add('opere'); } catch (e) { }
   // consiglio quando lo tocchi: cosa c'è qui e dove andare dopo
   function tip() {
     const m = zone.match(/^tela(\d+)$/);
@@ -168,7 +162,7 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
     }
     root.style.setProperty('--gx', gx + 'px');
   }
-  new MutationObserver(() => requestAnimationFrame(place)).observe(document.getElementById('scenes') || document.body, { subtree: true, attributeFilter: ['class'] });
+  new MutationObserver(() => requestAnimationFrame(() => { place(); update(); })).observe(document.getElementById('scenes') || document.body, { subtree: true, attributeFilter: ['class'] });
   addEventListener('resize', () => requestAnimationFrame(place));
 
   // ---------- quando si vede ----------
@@ -176,7 +170,9 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
   function update() {
     if (dead) return;
     const z = zone;
-    const want = inView && !viewer && (z !== 'pers' || performance.now() < grace) && !foot && z !== 'top';
+    // mentre una tela è da vicino (il dettaglio a tutto schermo) si toglie di mezzo: torna quando la vedi intera
+    const tm = z.match(/^tela(\d+)$/), close = !reduce && tm && !sceneEls[+tm[1]]?.querySelector('.det.rest');
+    const want = inView && !viewer && (z !== 'pers' || performance.now() < grace) && !foot && z !== 'top' && !close;
     if (want !== shown) {
       shown = want; root.classList.toggle('g-on', want);
       if (!want) shut();
@@ -193,7 +189,7 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
     if (zone === 'pers' && !said.has('pers') && shown) grace = performance.now() + 1900;
     update();
     if (hi[zone] && !said.has(zone) && shown) {
-      said.add(zone);
+      said.add(zone); try { sessionStorage.setItem('mb-guida-ciao', '1'); } catch (e) { }
       if (zone === 'pers') { // lo dice e se ne va: nella sezione c'è lui in grande
         say(hi.pers, null, 1700); setTimeout(update, 1950); }
       else setTimeout(() => { if (shown && !bub.classList.contains('on')) { say(hi[zone]); if (zone === 'contatti') api?.hello(); } }, 500);
@@ -220,7 +216,7 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
       vT = setTimeout(() => { viewer = true; root.classList.add('g-duck'); update(); vT = setTimeout(() => { root.classList.remove('g-su', 'g-duck'); }, 700); }, 1100);
     } else {
       root.classList.remove('g-su', 'g-duck'); viewer = false; update();
-      if (shown && firstView) { firstView = false; vT = setTimeout(() => say('Bella da vicino, vero? Dentro trovi anche le foto alla mostra.'), 700); }
+      firstView = false;
     }
   });
 
