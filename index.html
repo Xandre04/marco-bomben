@@ -1135,7 +1135,9 @@ async function openAt(j,from){if(pswp||j<0)return pswp;const PS=await loadPS();i
   if(it.n!==curWork){curWork=it.n;const g=glowOfN(it.n)||'#ff2e88';pswp.element.style.setProperty('--lbg',g);foot.style.setProperty('--glow',g);desc.textContent=`${it.w.m}. ${it.w.p}`;thumbs.innerHTML='';arb.hidden=!it.w.cm;cdb.hidden=!seq.some(o=>o.n===it.n&&o.c==='tela');pswp.element.classList.toggle('no-card',cdb.hidden);
    seq.forEach((o,jj)=>{if(o.n!==it.n)return;const b=document.createElement('button');b.type='button';b.dataset.j=jj;b.setAttribute('aria-label',o.c==='tela'?'Opera intera':o.c==='det'?`Dettaglio ${o.k}`:o.c==='video'?`Video ${o.q}`:`Foto ${o.q}`);b.innerHTML=`<img src="${o.th}" alt="" loading="lazy">`+(o.v?ic('play','pl'):'');b.onclick=()=>pswp.goTo(jj);thumbs.appendChild(b)})}
   ttl.innerHTML='';const b=document.createElement('b');b.textContent=nameOf(it);const s=document.createElement('span');s.textContent=countOf(it);ttl.append(b,s);
-  [...thumbs.children].forEach(c=>c.setAttribute('aria-current',+c.dataset.j===i));thumbs.querySelector('[aria-current="true"]')?.scrollIntoView({block:'nearest',inline:'center'});
+  [...thumbs.children].forEach(c=>c.setAttribute('aria-current',+c.dataset.j===i));
+  // la miniatura attiva al centro della striscia: scrollIntoView sposterebbe anche il visore (che ha overflow:hidden) e l'immagine finirebbe fuori centro
+  const cur=thumbs.querySelector('[aria-current="true"]');if(cur){const a=cur.getBoundingClientRect(),t=thumbs.getBoundingClientRect();thumbs.scrollLeft+=a.left+a.width/2-(t.left+t.width/2)}
   // video: parte solo quello che hai davanti
   pswp.element.querySelectorAll('video').forEach(v=>v.pause());const v=pswp.currSlide?.container.querySelector('video');if(v){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}};
  pswp.on('change',sync);pswp.on('afterInit',sync);pswp.on('contentAppend',()=>requestAnimationFrame(sync));
