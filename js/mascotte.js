@@ -1,5 +1,5 @@
-// Il personaggio delle tele di Marco in 3D: modello scolpito in Blender (mascotte.glb),
-// con il dipinto cotto nella texture. Qui solo luci, saluto e interazione.
+// Il personaggio delle tele di Marco in 3D: il modello (mascotte.glb) è costruito da
+// strumenti/mascotte/mascotte.py. Qui solo materiali, luci, saluto e interazione.
 import * as THREE from './three/three.module.min.js';
 import { RoomEnvironment } from './three/RoomEnvironment.js';
 import { GLTFLoader } from './three/GLTFLoader.js';
@@ -9,7 +9,7 @@ const base = new URL('./', import.meta.url);
 export async function mount(stage, opts = {}) {
   const reduce = !!opts.reduce, guide = !!opts.guide;
   const canvas = stage.querySelector('canvas');
-  const gltf = await new GLTFLoader().loadAsync(new URL('mascotte.glb', base).href);
+  const gltf = await new GLTFLoader().loadAsync(new URL('mascotte.glb?v=2', base).href);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power', preserveDrawingBuffer: !!opts.preserve });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, guide ? 2 : 1.75));
@@ -35,64 +35,43 @@ export async function mount(stage, opts = {}) {
   const fig = new THREE.Group(); toy.add(fig);
   const bodyPivot = new THREE.Group(); fig.add(bodyPivot);
   const model = gltf.scene; bodyPivot.add(model);
-  // vinile satinato: base opaca morbida, velo di sheen e una vernice leggera che prende i riflessi
-  const vinyl = new Map();
+  // materiali: vinile satinato (dipinto o a tinta unita), nero lucido delle linee in rilievo, bianco smaltato
+  const vinile = m => new THREE.MeshPhysicalMaterial({ map: m.map, vertexColors: m.vertexColors, roughness: 0.46, sheen: 0.35, sheenRoughness: 0.55, sheenColor: new THREE.Color(0xffe6f0), clearcoat: 0.22, clearcoatRoughness: 0.3, specularIntensity: 0.6 });
+  const MAT = {
+    dipinta: vinile, vinile,
+    nero: m => new THREE.MeshPhysicalMaterial({ color: m.color, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.2 }),
+    bianco: m => new THREE.MeshPhysicalMaterial({ color: m.color, roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.12 }),
+  };
+  const fatti = new Map();
   model.traverse(o => {
     if (!o.isMesh) return;
     const m0 = o.material;
-    if (m0.map) {
-      let m = vinyl.get(m0);
-      if (!m) {
-        m = new THREE.MeshPhysicalMaterial({ map: m0.map, roughness: 0.5, metalness: 0, sheen: 0.45, sheenRoughness: 0.55, sheenColor: new THREE.Color(0xffe6f0), clearcoat: 0.18, clearcoatRoughness: 0.32, specularIntensity: 0.6 });
-        m.name = m0.name; m0.map.anisotropy = 4; vinyl.set(m0, m);
-      }
-      o.material = m;
-    }
-    o.material.side = THREE.FrontSide;
+    if (!fatti.has(m0)) { if (m0.map) m0.map.anisotropy = 4; const m = MAT[m0.name](m0); m.name = m0.name; fatti.set(m0, m); }
+    o.material = fatti.get(m0);
   });
   // piedi a y=0, alto ~2.22: lo porto alla scala della scena precedente (alto ~1.9, centrato)
   const S = 0.86; model.scale.setScalar(S);
   const box0 = new THREE.Box3().setFromObject(model); const c0 = box0.getCenter(new THREE.Vector3());
   model.position.set(-c0.x, -box0.min.y - 1.24, -c0.z);
   const armL = model.getObjectByName('braccio_saluto'); const arm0 = armL ? armL.quaternion.clone() : null;
-  const legs = new THREE.Group();
   fig.updateMatrixWorld(true); const floorY = new THREE.Box3().setFromObject(model).min.y;
-  // occhi: perno al centro per il battito; pupille staccate dall'anello nero e mobili
-  const eyes = [];
-  for (const name of ['occhio_grande', 'occhio_lato']) {
-    const node = model.getObjectByName(name); if (!node) continue;
-    const ms = []; node.traverse(m => { if (m.isMesh) ms.push(m); });
-    const bb = new THREE.Box3(); for (const m of ms) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox); }
-    const c = bb.getCenter(new THREE.Vector3()), r = (bb.max.x - bb.min.x) / 2;
-    const g = new THREE.Group(); g.position.copy(c); node.add(g);
-    let p = null;
-    for (const m of ms) {
-      m.geometry.translate(-c.x, -c.y, -c.z); g.add(m);
-      const n = m.geometry.attributes.position.count;
-      if (m.material.name !== 'black') continue;
-      // componenti connesse: il pezzo nero più piccolo è la pupilla
-      const pos = m.geometry.attributes.position, idx = m.geometry.index.array, par = new Int32Array(n).map((_, i) => i);
-      const f = x => { while (par[x] !== x) x = par[x] = par[par[x]]; return x; };
-      for (let i = 0; i < idx.length; i += 3) { const a = f(idx[i]); par[f(idx[i + 1])] = a; par[f(idx[i + 2])] = a; }
-      const box = new Map();
-      for (let i = 0; i < n; i++) { const k = f(i); const bx = box.get(k) || new THREE.Box3(); bx.expandByPoint(new THREE.Vector3().fromBufferAttribute(pos, i)); box.set(k, bx); }
-      if (box.size < 2) continue;
-      const [pk, pb] = [...box].sort((u, v) => (u[1].max.x - u[1].min.x) - (v[1].max.x - v[1].min.x))[0];
-      const A = [], B = [];
-      for (let i = 0; i < idx.length; i += 3) (f(idx[i]) === pk ? A : B).push(idx[i], idx[i + 1], idx[i + 2]);
-      const pc = pb.getCenter(new THREE.Vector3());
-      const pg = m.geometry.clone(); pg.setIndex(A); pg.translate(-pc.x, -pc.y, 0); m.geometry.setIndex(B);
-      p = new THREE.Mesh(pg, m.material); p.position.set(pc.x, pc.y, 0.004); g.add(p);
-      p.userData.lim = Math.max(0, (r - (pb.max.x - pb.min.x) / 2) * 0.8);
-    }
-    eyes.push({ g, p, r, rest: [0, 0], p0: p ? p.position.clone() : null });
-  }
+  const hips = ['gamba_sx', 'gamba_dx'].map(n => model.getObjectByName(n)), tuft = model.getObjectByName('ciuffo');
+  // occhi: il bulbo è una sfera schiacciata; pupilla e palpebra ci girano sopra, quindi restano aderenti
+  const FWD = new THREE.Vector3(0, 0, 1), dir = new THREE.Vector3();
+  const eyes = ['grande', 'lato'].map(k => {
+    const p = model.getObjectByName('pupilla_' + k), lid = model.getObjectByName('palpebra_' + k), rest = p.userData.sguardo;
+    return { p, lid, rest, x: rest[0], y: rest[1], lim: k === 'grande' ? 0.42 : 0.5 };
+  });
+  const lookAt = e => { dir.set(e.x, e.y, Math.sqrt(Math.max(0, 1 - e.x * e.x - e.y * e.y))); e.p.quaternion.setFromUnitVectors(FWD, dir); };
+  // k: 0 aperta (dietro l'occhio), 1 chiusa
+  const setLid = (e, k) => { e.lid.rotation.x = -Math.PI * (1 - k); e.lid.visible = k > 0.01; };
+  eyes.forEach(e => { lookAt(e); setLid(e, 0); });
 
   // ombra morbida a terra
   const shc = document.createElement('canvas'); shc.width = shc.height = 256; const shx = shc.getContext('2d');
   const rg = shx.createRadialGradient(128, 128, 0, 128, 128, 128); rg.addColorStop(0, 'rgba(60,30,70,.42)'); rg.addColorStop(1, 'rgba(60,30,70,0)'); shx.fillStyle = rg; shx.fillRect(0, 0, 256, 256);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.0), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shc), transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.set(-0.3, floorY + 0.005, 0.1); toy.add(shadow);
+  shadow.rotation.x = -Math.PI / 2; shadow.position.set(0, floorY + 0.005, 0.1); toy.add(shadow);
 
   const qz = new THREE.Quaternion(), ZA = new THREE.Vector3(0, 0, 1);
   toy.rotation.y = 0;
@@ -102,7 +81,7 @@ export async function mount(stage, opts = {}) {
   const tgt = { ry: 0, rx: 0 }, cur = { ry: 0, rx: 0 }, look = { x: 0, y: 0 };
   // guida: chi la usa da fuori imposta inclinazione, corsa e sguardo (ext), qui si ammorbidisce tutto
   const ext = { lean: 0, run: 0, lx: 0, ly: 0, turn: 0 }, sm = { lean: 0, run: 0 };
-  let ph = 0, drag = null, spin = 0, jump = 0, jv = 0, wave = 1.6, nextBlink = 1.5, blinkT = -1;
+  let ph = 0, drag = null, spin = 0, jump = 0, jv = 0, wave = 1.6, nextBlink = 1.5, blinkT = -1, tw = 0, tv = 0;
   const rect = () => stage.getBoundingClientRect();
   function aim(e) { const r = rect(); const nx = ((e.clientX - r.left) / r.width) * 2 - 1, ny = ((e.clientY - r.top) / r.height) * 2 - 1; tgt.ry = THREE.MathUtils.clamp(nx, -1.2, 1.2) * 0.4; tgt.rx = THREE.MathUtils.clamp(ny, -1, 1) * 0.1; look.x = THREE.MathUtils.clamp(nx * 1.2, -1, 1); look.y = THREE.MathUtils.clamp(ny * 1.2, -1, 1); }
   const sect = stage.closest('section') || stage;
@@ -139,7 +118,10 @@ export async function mount(stage, opts = {}) {
     bodyPivot.position.y = Math.abs(Math.sin(ph)) * 0.07 * sm.run * amp + Math.sin(ph) * 0.018 * amp * (1 - sm.run) + jump;
     const sq = 1 + Math.sin(t * 2.1 + 1) * 0.01 * amp;
     bodyPivot.scale.set(2 - sq, sq, 1);
-    legs.position.y = jump * 0.9;
+    // passo: le gambe si alternano quando corre; in aria restano un po' aperte
+    hips.forEach((h, i) => { h.rotation.x = (Math.sin(ph) * (i ? -1 : 1) * 0.42 * sm.run + Math.min(jump, 0.5) * (i ? 0.35 : -0.35)) * amp; });
+    // ciuffo a molla: segue in ritardo il salto e la corsa
+    tv += (-tw * 180 - tv * 9 - (jv * 2.2 + Math.cos(ph) * sm.run * 14)) * dt * amp; tw = THREE.MathUtils.clamp(tw + tv * dt, -0.16, 0.16); tuft.rotation.z = tw;
     shadow.scale.setScalar(1 - Math.min(0.4, jump * 0.5)); shadow.material.opacity = 1 - Math.min(0.6, jump);
     // saluto: tutto il braccio oscilla dalla spalla
     let wz = 0;
@@ -148,14 +130,13 @@ export async function mount(stage, opts = {}) {
     if (armL) armL.quaternion.copy(arm0).premultiply(qz.setFromAxisAngle(ZA, wz));
     // sguardo e battito di ciglia
     if (!reduce) { nextBlink -= dt; if (nextBlink <= 0) { blinkT = 0; nextBlink = 2.5 + Math.random() * 3; } }
-    let lid = 1;
-    if (blinkT >= 0) { blinkT += dt; const k = blinkT / 0.09; lid = k < 1 ? 1 - k * 0.9 : k < 2 ? 0.1 + (k - 1) * 0.9 : 1; if (k >= 2) blinkT = -1; }
+    let lid = 0;
+    if (blinkT >= 0) { blinkT += dt; const k = blinkT / 0.09; lid = k < 1 ? k : k < 2 ? 2 - k : 0; if (k >= 2) blinkT = -1; }
     for (const e of eyes) {
-      e.g.scale.y = lid;
-      if (!e.p) continue;
-      const rx = e.rest[0] * (1 - Math.abs(look.x)) + look.x, ry = e.rest[1] * (1 - Math.abs(look.y)) - look.y;
-      let tx = e.p0.x + rx * e.r * 0.3, ty = e.p0.y + ry * e.r * 0.3; const L = Math.hypot(tx, ty), lim = e.p.userData.lim; if (L > lim) { tx *= lim / L; ty *= lim / L; }
-      e.p.position.x += (tx - e.p.position.x) * Math.min(1, dt * 10); e.p.position.y += (ty - e.p.position.y) * Math.min(1, dt * 10);
+      setLid(e, lid);
+      let tx = e.rest[0] * (1 - Math.abs(look.x)) + look.x * 0.45, ty = e.rest[1] * (1 - Math.abs(look.y)) - look.y * 0.45;
+      const L = Math.hypot(tx, ty); if (L > e.lim) { tx *= e.lim / L; ty *= e.lim / L; }
+      const f = Math.min(1, dt * 10); e.x += (tx - e.x) * f; e.y += (ty - e.y) * f; lookAt(e);
     }
   }
   function frame(now) {
@@ -172,7 +153,6 @@ export async function mount(stage, opts = {}) {
   }
   wave = opts.still ? 0 : wave;
   pose(opts.still ? 0 : 0.016);
-  if (opts.still) for (const e of eyes) if (e.p) e.p.position.copy(e.p0);
   renderer.render(scene, camera);
   return {
     hello() { wave = 1.8; },
