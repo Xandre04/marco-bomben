@@ -185,7 +185,7 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
     const w = btn.offsetWidth, h = btn.offsetHeight, cs = getComputedStyle(root), gx = parseFloat(root.style.getPropertyValue('--gx')) || 0;
     const r = innerWidth - parseFloat(cs.right) + gx, b = innerHeight - parseFloat(cs.bottom), l = r - w, t = b - h, visti = new Set();
     for (let i = 0; i <= 4; i++) for (let j = 0; j <= 5; j++)
-      for (const el of document.elementsFromPoint(Math.min(l + w * i / 4, innerWidth - 1), Math.min(t + h * j / 5, innerHeight - 1))) if (!root.contains(el)) visti.add(el);
+      for (const el of document.elementsFromPoint(Math.min(l + w * i / 4, innerWidth - 1), Math.min(t + h * j / 5, innerHeight - 1))) if (!root.contains(el) && el.id !== 'gyro') visti.add(el);
     const rg = document.createRange();
     for (const el of visti) for (const n of el.childNodes) {
       if (n.nodeType !== 3 || !n.data.trim()) continue;
@@ -200,11 +200,13 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
     const c = testoSotto(); if (c === sopra || (!c && !fermo)) return;
     sopra = c; if (c && shown) perTesto = true; update();
   };
+  // le scritte delle tele finiscono di muoversi dopo lo scroll: se era coperto ricontrolla qualche volta
+  const ferma = k => { guarda(true); if (sopra && k) tT = setTimeout(ferma, 600, k - 1); };
   addEventListener('scroll', () => {
     const n = performance.now(); if (n - tU > 120) { tU = n; guarda(false); }
-    clearTimeout(tT); tT = setTimeout(() => guarda(true), 350);
+    clearTimeout(tT); tT = setTimeout(ferma, 350, 4);
   }, { passive: true });
-  addEventListener('resize', () => { clearTimeout(tT); tT = setTimeout(() => guarda(true), 350); });
+  addEventListener('resize', () => { clearTimeout(tT); tT = setTimeout(ferma, 350, 4); });
   function ciao() {
     if (hi[zone] && !said.has(zone) && shown) {
       said.add(zone); try { sessionStorage.setItem('mb-guida-ciao', '1'); } catch (e) { }
