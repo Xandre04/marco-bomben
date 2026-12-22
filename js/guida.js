@@ -166,13 +166,13 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
   addEventListener('resize', () => requestAnimationFrame(place));
 
   // ---------- quando si vede ----------
-  let shown = false, inView = false, viewer = false, foot = false, grace = 0;
+  let shown = false, inView = false, viewer = false, foot = false;
   function update() {
     if (dead) return;
     const z = zone;
     // mentre una tela è da vicino (il dettaglio a tutto schermo) si toglie di mezzo: torna quando la vedi intera
     const tm = z.match(/^tela(\d+)$/), close = !reduce && tm && !sceneEls[+tm[1]]?.querySelector('.det.rest');
-    const want = inView && !viewer && (z !== 'pers' || performance.now() < grace) && !foot && z !== 'top' && !close;
+    const want = inView && !viewer && z !== 'pers' && !foot && z !== 'top' && !close;  // nella sezione «Esce dalla tela» c'è lui in grande: quello piccolo si toglie di mezzo
     if (want !== shown) {
       shown = want; root.classList.toggle('g-on', want);
       if (!want) shut();
@@ -186,13 +186,10 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
       zone = k;
     }
     place();
-    if (zone === 'pers' && !said.has('pers') && shown) grace = performance.now() + 1900;
     update();
     if (hi[zone] && !said.has(zone) && shown) {
       said.add(zone); try { sessionStorage.setItem('mb-guida-ciao', '1'); } catch (e) { }
-      if (zone === 'pers') { // lo dice e se ne va: nella sezione c'è lui in grande
-        say(hi.pers, null, 1700); setTimeout(update, 1950); }
-      else setTimeout(() => { if (shown && !bub.classList.contains('on')) { say(hi[zone]); if (zone === 'contatti') api?.hello(); } }, 500);
+      setTimeout(() => { if (shown && !bub.classList.contains('on')) { say(hi[zone]); if (zone === 'contatti') api?.hello(); } }, 500);
     }
   }, { rootMargin: '-48% 0px -48% 0px' });
   zones.forEach(z => z[0] !== 'fine' && io.observe(z[1]));
