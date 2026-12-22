@@ -7,7 +7,7 @@ const KEY = 'mb-guida-off';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 const CSS = `
-.guida{position:fixed;z-index:26;translate:var(--gx,0px) 0;transition:translate .6s var(--ease);right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;--g:92px}
+.guida{position:fixed;z-index:26;translate:var(--gx,0px) 0;transition:translate .6s var(--ease);right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;--g:80px}
 .guida-m{all:unset;box-sizing:border-box;pointer-events:auto;cursor:pointer;position:relative;width:var(--g);height:calc(var(--g)*1.08);transform:translateY(140%);opacity:0;transition:transform .6s var(--ease),opacity .3s;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none}
 .guida-m.g-drag{transition:none;cursor:grabbing}
 .guida-m.g-via{transition:transform .35s cubic-bezier(.32,0,.67,0),opacity .35s;opacity:0}
@@ -166,18 +166,50 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
   addEventListener('resize', () => requestAnimationFrame(place));
 
   // ---------- quando si vede ----------
-  let shown = false, inView = false, viewer = false, foot = false;
+  let shown = false, inView = false, viewer = false, foot = false, sopra = false, perTesto = false;
   function update() {
     if (dead) return;
     const z = zone;
     // mentre una tela è da vicino (il dettaglio a tutto schermo) si toglie di mezzo: torna quando la vedi intera
     const tm = z.match(/^tela(\d+)$/), close = !reduce && tm && !sceneEls[+tm[1]]?.querySelector('.det.rest');
-    const want = inView && !viewer && z !== 'pers' && !foot && z !== 'top' && !close;  // nella sezione «Esce dalla tela» c'è lui in grande: quello piccolo si toglie di mezzo
+    const want = inView && !sopra && !viewer && z !== 'pers' && !foot && z !== 'top' && !close;  // nella sezione «Esce dalla tela» c'è lui in grande: quello piccolo si toglie di mezzo
     if (want !== shown) {
       shown = want; root.classList.toggle('g-on', want);
       if (!want) shut();
       if (api) { if (want && !document.hidden) api.start(); else setTimeout(() => { if (!shown) api.stop(); }, 700); }
-      if (want) setTimeout(hop, 350);
+      if (want) { if (!perTesto) setTimeout(hop, 350); perTesto = false; ciao(); }
+    }
+  }
+  // non copre mai le scritte: se sotto c'è del testo si toglie, e torna quando ti fermi dove c'è posto
+  const testoSotto = () => {
+    const w = btn.offsetWidth, h = btn.offsetHeight, cs = getComputedStyle(root), gx = parseFloat(root.style.getPropertyValue('--gx')) || 0;
+    const r = innerWidth - parseFloat(cs.right) + gx, b = innerHeight - parseFloat(cs.bottom), l = r - w, t = b - h, visti = new Set();
+    for (let i = 0; i <= 4; i++) for (let j = 0; j <= 5; j++)
+      for (const el of document.elementsFromPoint(Math.min(l + w * i / 4, innerWidth - 1), Math.min(t + h * j / 5, innerHeight - 1))) if (!root.contains(el)) visti.add(el);
+    const rg = document.createRange();
+    for (const el of visti) for (const n of el.childNodes) {
+      if (n.nodeType !== 3 || !n.data.trim()) continue;
+      rg.selectNodeContents(n);
+      for (const q of rg.getClientRects()) if (q.right > l && q.left < r && q.bottom > t && q.top < b) return true;
+    }
+    return false;
+  };
+  let tT = 0, tU = 0;
+  const guarda = fermo => {
+    if (dead || drag || bub.classList.contains('on')) return;
+    const c = testoSotto(); if (c === sopra || (!c && !fermo)) return;
+    sopra = c; if (c && shown) perTesto = true; update();
+  };
+  addEventListener('scroll', () => {
+    const n = performance.now(); if (n - tU > 120) { tU = n; guarda(false); }
+    clearTimeout(tT); tT = setTimeout(() => guarda(true), 350);
+  }, { passive: true });
+  addEventListener('resize', () => { clearTimeout(tT); tT = setTimeout(() => guarda(true), 350); });
+  function ciao() {
+    if (hi[zone] && !said.has(zone) && shown) {
+      said.add(zone); try { sessionStorage.setItem('mb-guida-ciao', '1'); } catch (e) { }
+      const testo = hi[zone]; // la zona può cambiare prima che parli
+      setTimeout(() => { if (shown && !bub.classList.contains('on')) say(testo); }, 500);
     }
   }
   const io = new IntersectionObserver(es => {
@@ -187,10 +219,7 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
     }
     place();
     update();
-    if (hi[zone] && !said.has(zone) && shown) {
-      said.add(zone); try { sessionStorage.setItem('mb-guida-ciao', '1'); } catch (e) { }
-      setTimeout(() => { if (shown && !bub.classList.contains('on')) { say(hi[zone]); if (zone === 'contatti') api?.hello(); } }, 500);
-    }
+    ciao();
   }, { rootMargin: '-48% 0px -48% 0px' });
   zones.forEach(z => z[0] !== 'fine' && io.observe(z[1]));
   // a fine pagina si toglie di mezzo, per non coprire "Torna su"
