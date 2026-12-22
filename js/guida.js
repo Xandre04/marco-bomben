@@ -208,8 +208,8 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
   function ciao() {
     if (hi[zone] && !said.has(zone) && shown) {
       said.add(zone); try { sessionStorage.setItem('mb-guida-ciao', '1'); } catch (e) { }
-      const testo = hi[zone]; // la zona può cambiare prima che parli
-      setTimeout(() => { if (shown && !bub.classList.contains('on')) say(testo); }, 500);
+      const z = zone; // se intanto sei passato oltre sta zitto: sopra una tela coprirebbe i pulsanti
+      setTimeout(() => { if (shown && zone === z && !bub.classList.contains('on')) say(hi[z]); }, 500);
     }
   }
   const io = new IntersectionObserver(es => {
@@ -217,6 +217,7 @@ export function start({ works, reduce, lenis, goTo, sceneEls }) {
       const k = zones.find(z => z[1] === en.target)?.[0]; if (!k || k === 'fine') continue;
       zone = k;
     }
+    if (/^tela/.test(zone) && !acts.childElementCount) shut(); // il saluto non segue sulle tele
     place();
     update();
     ciao();
