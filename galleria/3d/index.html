@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Galleria 3D · Marco Bomben</title>
+<meta name="theme-color" content="#0e0d0d">
+<meta name="description" content="Bozza: la galleria di Marco Bomben in 3D, da visitare punta e clicca.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2e88'/%3E%3Cpath d='M14 46V18h8l10 14 10-14h8v28h-8V31l-10 13-10-13v15z' fill='%230a0a0a'/%3E%3C/svg%3E">
+<link rel="preload" href="../../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="../../js/three/three.module.min.js">
+<style>
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url('../../fonts/bricolage-latin.woff2') format('woff2');
+}
+:root {
+  --rosa: #ff2e88;
+  --inchiostro: #0e0d0d;
+  --muro: #faf5f7;
+  --g1: #9e8b93; --g2: #61565b; --g3: #3c3538;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--inchiostro); }
+body {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  color: var(--inchiostro);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; }
+
+/* ---------- scena ---------- */
+#scena {
+  position: fixed; inset: 0; overflow: hidden; background: #d9d1cc;
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+}
+#scena canvas { display: block; width: 100%; height: 100%; outline: none; }
+#scena.trascina { cursor: grabbing; }
+#scena.indica { cursor: pointer; }
+#scena.cammina { cursor: default; }
+#velo {
+  position: absolute; inset: 0; background: #0b0a0a; opacity: 1; pointer-events: none;
+  transition: opacity .9s ease;
+}
+#velo.via { opacity: 0; }
+#velo.lampo { transition: opacity .22s ease; }
+
+/* ---------- controlli ---------- */
+.ui { position: fixed; z-index: 10; }
+.pill {
+  display: inline-flex; align-items: center; gap: .5em;
+  background: rgba(250,245,247,.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(14,13,13,.08); border-radius: 999px;
+  padding: .55em 1em; font-size: 13px; line-height: 1; font-weight: 500; min-height: 36px;
+  text-decoration: none; color: var(--inchiostro); cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+button.pill:hover, a.pill:hover { background: #fff; }
+#alto { top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
+#alto > * { pointer-events: auto; }
+#basso {
+  bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+}
+.tondo {
+  width: 42px; height: 42px; border-radius: 50%; padding: 0; display: grid; place-items: center; cursor: pointer;
+  background: rgba(250,245,247,.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(14,13,13,.08); box-shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+.tondo:hover { background: #fff; }
+.tondo svg { width: 18px; height: 18px; }
+#indicatore { cursor: default; font-variant-numeric: tabular-nums; min-width: 6.5em; justify-content: center; }
+#indicatore b { font-weight: 650; }
+#indicatore .tit { color: var(--g2); max-width: 30vw; overflow: hidden; text-overflow: ellipsis; }
+#indicatore .tit:empty { display: none; }
+
+/* didascalia HTML davanti al quadro */
+#didascalia {
+  position: fixed; z-index: 9; left: 0; top: 0; text-align: left; cursor: pointer;
+  background: #fffefd; border: 0; border-radius: 2px; padding: .75em .95em .8em; width: 15.5em;
+  font-size: 12px; line-height: 1.3; color: var(--inchiostro);
+  box-shadow: 0 1px 2px rgba(40,25,20,.18), 0 6px 18px rgba(40,25,20,.14);
+  opacity: 0; visibility: hidden; transform: translate3d(0,0,0);
+  transition: opacity .35s ease, visibility 0s .35s, box-shadow .2s ease;
+}
+#didascalia.su { opacity: 1; visibility: visible; transition: opacity .35s ease .1s, box-shadow .2s ease; }
+#didascalia:hover { box-shadow: 0 2px 4px rgba(40,25,20,.2), 0 10px 26px rgba(40,25,20,.2); }
+#didascalia strong { display: block; font-size: 1.4em; font-weight: 650; font-stretch: 85%; letter-spacing: -.01em; line-height: 1.1; margin-bottom: .3em; }
+#didascalia span { display: block; color: var(--g2); }
+#didascalia em {
+  display: inline-flex; align-items: center; gap: .4em; font-style: normal; font-weight: 600; margin-top: .7em;
+  background: var(--inchiostro); color: var(--muro); border-radius: 999px; padding: .45em .85em;
+}
+#didascalia em::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--rosa); }
+
+/* aiuto */
+#aiuto {
+  top: calc(max(12px, env(safe-area-inset-top)) + 50px); left: 50%; transform: translate(-50%, -6px);
+  max-width: min(92vw, 30em); text-align: center; pointer-events: none;
+  background: rgba(14,13,13,.78); color: var(--muro); border-radius: 12px; padding: .7em 1em;
+  font-size: 13px; line-height: 1.35; opacity: 0; transition: opacity .4s ease, transform .4s ease;
+}
+#aiuto.su { opacity: 1; transform: translate(-50%, 0); }
+
+/* sale / mappa */
+#sale {
+  position: fixed; z-index: 12; inset: 0; display: grid; place-items: center; padding: 16px;
+  background: rgba(14,13,13,.42); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s;
+}
+#sale.aperte { opacity: 1; visibility: visible; transition: opacity .2s ease; }
+#sale .foglio {
+  background: var(--muro); border-radius: 16px; padding: 16px; width: min(760px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+#sale header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+#sale h2 { margin: 0; font-size: 20px; font-weight: 650; font-stretch: 88%; letter-spacing: -.01em; }
+#sale .chiudi { border: 0; background: rgba(14,13,13,.06); }
+#pianta { display: block; width: 100%; height: auto; margin-bottom: 14px; background: #efe8e4; border-radius: 10px; }
+#pianta .q { cursor: pointer; }
+#pianta .q:hover rect, #pianta .q:focus rect { fill: var(--rosa); }
+#miniature { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+#miniature button {
+  display: flex; gap: 10px; align-items: center; width: 100%; padding: 6px; text-align: left; cursor: pointer;
+  background: #fff; border: 1px solid rgba(14,13,13,.08); border-radius: 10px; font-size: 13px; line-height: 1.2;
+}
+#miniature button:hover { border-color: var(--rosa); }
+#miniature button[aria-current="true"] { border-color: var(--rosa); box-shadow: inset 0 0 0 1px var(--rosa); }
+#miniature img { width: 46px; height: 46px; object-fit: cover; border-radius: 5px; flex: none; background: #ddd; }
+#miniature img.tonda { border-radius: 50%; }
+#miniature small { display: block; color: var(--g2); margin-top: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- ingresso ---------- */
+#ingresso {
+  position: fixed; inset: 0; z-index: 20; background: var(--inchiostro); color: var(--muro);
+  display: grid; place-items: center; text-align: center; padding: 24px;
+  transition: opacity .6s ease .2s, visibility 0s .8s;
+}
+#ingresso.via { opacity: 0; visibility: hidden; }
+#ingresso .porta {
+  width: 92px; height: 168px; margin: 0 auto 34px; position: relative;
+  border: 1px solid rgba(250,245,247,.16); border-bottom: 0;
+  background: linear-gradient(to bottom, #151313, #1b1818);
+}
+#ingresso .porta::after {
+  content: ""; position: absolute; left: -24px; right: -24px; bottom: -14px; height: 16px;
+  background: radial-gradient(closest-side, rgba(255,236,214,.55), rgba(255,236,214,0));
+}
+#ingresso .porta::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,240,222,.75); }
+#ingresso.apre .porta { animation: porta .75s cubic-bezier(.5,0,.2,1) forwards; }
+@keyframes porta { to { transform: scale(9, 6); background: #fbf3ec; border-color: transparent; } }
+#ingresso h1 { margin: 0; font-weight: 300; font-size: clamp(30px, 6vw, 54px); letter-spacing: -.02em; font-stretch: 90%; }
+#ingresso h1 b { font-weight: 700; }
+#ingresso p { margin: .7em 0 0; color: var(--g1); font-size: 15px; }
+#entra {
+  margin-top: 30px; background: var(--muro); color: var(--inchiostro); border: 0; border-radius: 999px;
+  padding: .8em 2.1em; font-size: 16px; font-weight: 600; cursor: pointer; letter-spacing: .01em; min-width: 11em;
+  transition: background .2s, transform .2s, opacity .2s;
+}
+#entra:hover:not([aria-disabled="true"]) { background: var(--rosa); color: #fff; }
+#entra:active { transform: scale(.97); }
+#entra[aria-disabled="true"] { opacity: .55; cursor: progress; }
+#carica { width: 180px; height: 2px; margin: 18px auto 0; background: rgba(250,245,247,.14); border-radius: 2px; overflow: hidden; }
+#carica i { display: block; height: 100%; width: 0; background: var(--rosa); transition: width .3s ease; }
+#stato-carica { font-size: 12px !important; color: var(--g2) !important; font-variant-numeric: tabular-nums; min-height: 1.3em; }
+#ingresso .aiuto { font-size: 13px; color: var(--g1); margin-top: 22px; max-width: 26em; margin-inline: auto; line-height: 1.4; }
+#ingresso .link { position: absolute; top: max(14px, env(safe-area-inset-top)); font-size: 12px; color: var(--g1); text-decoration: none; }
+#ingresso .link:hover { color: var(--muro); }
+#ingresso .sx { left: 16px; } #ingresso .dx { right: 16px; }
+
+@media (max-width: 600px) {
+  .pill { font-size: 12px; padding: .5em .85em; }
+  #indicatore .tit { display: none; }
+  #didascalia { font-size: 11px; width: 14.5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ingresso.apre .porta { animation: none; }
+  #velo { transition-duration: .3s; }
+  #aiuto { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="scena" aria-label="Sala della galleria in 3D">
+  <div id="velo" aria-hidden="true"></div>
+</main>
+
+<div id="alto" class="ui">
+  <a class="pill" href="../../" aria-label="Torna al sito di Marco Bomben">← Torna al sito</a>
+  <button id="btn-sale" class="pill" type="button" aria-haspopup="dialog" aria-controls="sale" aria-label="Sale: mappa e tutte le opere">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z"/><path d="M9 3v16M15 5v16"/></svg>Sale
+  </button>
+</div>
+<div id="basso" class="ui">
+  <button id="prec" class="tondo" type="button" aria-label="Quadro precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span id="indicatore" class="pill" role="status"><b id="num">12 opere</b><span class="tit" id="tit"></span></span>
+  <button id="succ" class="tondo" type="button" aria-label="Quadro successivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<button id="didascalia" type="button" tabindex="-1"><strong id="d-tit"></strong><span id="d-aut"></span><span id="d-tec"></span><em>Passaporto dell’opera</em></button>
+<p id="aiuto" class="ui" aria-hidden="true">Tocca un quadro per avvicinarti, il pavimento per spostarti, trascina per guardarti attorno</p>
+<p id="annuncio" class="sr" aria-live="polite"></p>
+
+<section id="sale" role="dialog" aria-modal="true" aria-labelledby="sale-tit">
+  <div class="foglio">
+    <header>
+      <h2 id="sale-tit">La sala · 12 opere</h2>
+      <button class="pill chiudi" type="button" aria-label="Chiudi la mappa">Chiudi</button>
+    </header>
+    <svg id="pianta" viewBox="0 0 100 70" role="img" aria-label="Pianta della sala con la tua posizione"></svg>
+    <ul id="miniature"></ul>
+  </div>
+</section>
+
+<section id="ingresso" aria-labelledby="titolo-ingresso">
+  <a class="link sx" href="../../">← Torna al sito</a>
+  <a class="link dx" href="../">Versione 2D</a>
+  <div>
+    <div class="porta" aria-hidden="true"></div>
+    <h1 id="titolo-ingresso"><b>Galleria</b> · Marco Bomben</h1>
+    <p>Una sala in 3D, dodici tele appese a misura reale.</p>
+    <button id="entra" type="button" aria-disabled="true">Preparo la sala…</button>
+    <div id="carica" aria-hidden="true"><i></i></div>
+    <p id="stato-carica" aria-live="polite"></p>
+    <p class="aiuto">Tocca un quadro per avvicinarti, il pavimento per spostarti, trascina per guardarti attorno. Frecce ← → per passare da un quadro all’altro.</p>
+  </div>
+</section>
+
+<script type="module" src="galleria3d.js"></script>
+</body>
+</html>
