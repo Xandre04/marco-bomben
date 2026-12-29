@@ -5,11 +5,14 @@ import { RoomEnvironment } from './three/RoomEnvironment.js';
 import { GLTFLoader } from './three/GLTFLoader.js';
 
 const base = new URL('./', import.meta.url);
+let glb = null;
 
 export async function mount(stage, opts = {}) {
   const reduce = !!opts.reduce, guide = !!opts.guide;
   const canvas = stage.querySelector('canvas');
-  const gltf = await new GLTFLoader().loadAsync(new URL('mascotte.glb?v=2', base).href);
+  // guida e «Esce dalla tela» usano lo stesso file: si scarica una volta sola, poi ognuno costruisce il suo
+  const buf = await (glb ??= fetch(new URL('mascotte.glb?v=2', base)).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(e => { glb = null; throw e; }));
+  const gltf = await new GLTFLoader().parseAsync(buf.slice(0), base.href);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power', preserveDrawingBuffer: !!opts.preserve });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, guide ? 2 : 1.75));
