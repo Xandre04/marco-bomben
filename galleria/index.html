@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Galleria · Marco Bomben</title>
+<meta name="theme-color" content="#0e0d0d">
+<meta name="description" content="Bozza: una galleria digitale con le tele di Marco Bomben appese a misura reale.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2e88'/%3E%3Cpath d='M14 46V18h8l10 14 10-14h8v28h-8V31l-10 13-10-13v15z' fill='%230a0a0a'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url('../fonts/bricolage-latin.woff2') format('woff2');
+}
+:root {
+  --rosa: #ff2e88;
+  --inchiostro: #0e0d0d;
+  --muro: #faf5f7;
+  --g1: #9e8b93; --g2: #61565b; --g3: #3c3538;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--inchiostro); }
+body {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  color: var(--inchiostro);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; }
+
+/* ---------- scena ---------- */
+#scena {
+  position: fixed; inset: 0; overflow: hidden;
+  background: #e9e2df;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  cursor: grab;
+}
+#scena.trascina { cursor: grabbing; }
+#scena:focus { outline: none; }
+#mondo { position: absolute; inset: 0; transform-origin: 50% 40%; }
+#scena.entra #mondo { animation: passo 1.3s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes passo { from { transform: scale(1.07); } to { transform: none; } }
+
+#pav3d { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+#pavimento {
+  position: absolute; transform-origin: 0 0; backface-visibility: hidden;
+  background-color: #d4bc9b;
+}
+#muro {
+  position: absolute; left: 0; right: 0; z-index: 2; will-change: transform;
+  background:
+    linear-gradient(to bottom, #ddd5d2 0%, #ebe4e1 45%, #f1ebe8 100%);
+}
+#muro::after { /* battiscopa */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--battiscopa, 24px);
+  background: linear-gradient(to bottom, #f6f1ef 0, #ece5e2 70%, #d9d0cc 100%);
+  box-shadow: 0 -1px 0 rgba(60,40,30,.10), 0 1px 0 rgba(40,25,15,.35);
+}
+#pav-luce {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(40,24,10,.32) 0, rgba(40,24,10,0) 10px),
+    linear-gradient(to bottom, rgba(255,248,236,.18), rgba(30,18,8,.28));
+}
+#sale { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.stanza { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.stanza > * { position: absolute; }
+.spot {
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,250,242,.95), rgba(255,248,238,.55) 45%, rgba(255,246,234,0));
+}
+.cono {
+  pointer-events: none; opacity: .5;
+  background: linear-gradient(to bottom, rgba(255,251,244,.0), rgba(255,251,244,.55) 70%, rgba(255,251,244,0));
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  filter: blur(6px);
+}
+.pozza {
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,246,228,.55), rgba(255,246,228,0));
+}
+.riflesso { pointer-events: none; opacity: .16; filter: blur(10px) saturate(1.2); transform: scaleY(-1); overflow: hidden; }
+.riflesso img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ombra-quadro { pointer-events: none; background: rgba(45,28,20,.30); filter: blur(var(--sb, 8px)); }
+.quadro { background: #ccc; overflow: hidden; }
+.quadro img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
+.quadro::after { /* luce dall'alto sulla superficie */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,250,240,.10), rgba(0,0,0,0) 40%, rgba(20,10,0,.10));
+}
+.tonda, .tonda::after, .tonda + .ombra-quadro { border-radius: 50%; }
+.bordo { pointer-events: none; background: linear-gradient(to bottom, #e9e2de, #b9aea8); transform-origin: 0 0; }
+.didascalia {
+  pointer-events: auto; cursor: pointer; text-align: left;
+  background: #fffefd; border: 0; border-radius: 1px;
+  box-shadow: 0 1px 2px rgba(40,25,20,.18), 0 3px 8px rgba(40,25,20,.08);
+  padding: .7em .85em .75em; width: 13.5em; font-size: var(--fs, 11px); line-height: 1.3;
+  color: var(--inchiostro);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.didascalia:hover { box-shadow: 0 2px 4px rgba(40,25,20,.2), 0 8px 18px rgba(40,25,20,.12); }
+.didascalia strong { display: block; font-size: 1.32em; font-weight: 650; font-stretch: 85%; letter-spacing: -.01em; line-height: 1.1; margin-bottom: .3em; }
+.didascalia span { display: block; color: var(--g2); }
+.didascalia em { display: block; font-style: normal; color: var(--rosa); font-weight: 600; margin-top: .55em; }
+
+#folla { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.visitatore { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.visitatore svg { position: absolute; display: block; overflow: visible; }
+.visitatore .piedi { position: absolute; border-radius: 50%; background: rgba(30,18,10,.38); filter: blur(4px); }
+
+#vignetta {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background:
+    radial-gradient(120% 95% at 50% 42%, rgba(0,0,0,0) 55%, rgba(30,20,16,.28) 100%),
+    linear-gradient(to bottom, rgba(20,12,8,.10), rgba(0,0,0,0) 22%);
+}
+#buio { position: absolute; inset: 0; z-index: 6; background: #0b0a0a; opacity: 0; pointer-events: none; }
+#scena.entra #buio { animation: accendi 1.4s linear both; }
+@keyframes accendi {
+  0% { opacity: 1; } 22% { opacity: .92; } 26% { opacity: .45; } 30% { opacity: .8; }
+  38% { opacity: .3; } 60% { opacity: .12; } 100% { opacity: 0; }
+}
+#buio.salto { transition: opacity .16s ease; }
+
+/* ---------- controlli ---------- */
+.ui { position: fixed; z-index: 10; }
+.pill {
+  display: inline-flex; align-items: center; gap: .45em;
+  background: rgba(250,245,247,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(14,13,13,.08); border-radius: 999px;
+  padding: .5em .9em; font-size: 13px; line-height: 1; font-weight: 500;
+  text-decoration: none; color: var(--inchiostro); cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+button.pill:hover, a.pill:hover { background: #fff; }
+.pill[aria-pressed="true"] { background: var(--inchiostro); color: var(--muro); }
+.pill[aria-pressed="true"] .punto { background: var(--rosa); }
+.punto { width: 7px; height: 7px; border-radius: 50%; background: var(--g1); }
+#alto { top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
+#alto > * { pointer-events: auto; }
+#alto .destra { display: flex; gap: 8px; }
+#basso {
+  bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+}
+#indicatore { cursor: default; font-variant-numeric: tabular-nums; }
+#indicatore b { font-weight: 650; }
+#indicatore .tit { color: var(--g2); max-width: 34vw; overflow: hidden; text-overflow: ellipsis; }
+#btn-passaporto { background: var(--inchiostro); color: var(--muro); border-color: transparent; }
+#btn-passaporto:hover { background: #2a2526; }
+.freccia {
+  top: 50%; margin-top: -24px; width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; padding: 0; cursor: pointer;
+  background: rgba(250,245,247,.7); border: 1px solid rgba(14,13,13,.08);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: background .2s, opacity .2s;
+}
+.freccia:hover { background: #fff; }
+.freccia:disabled { opacity: 0; pointer-events: none; }
+.freccia svg { width: 20px; height: 20px; }
+#prec { left: 14px; } #succ { right: 14px; }
+#striscia {
+  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 46px); left: 50%; transform: translate(-50%, 8px);
+  display: flex; gap: 6px; padding: 6px; max-width: calc(100vw - 24px); overflow-x: auto;
+  background: rgba(250,245,247,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-radius: 12px; border: 1px solid rgba(14,13,13,.08);
+  opacity: 0; visibility: hidden; transition: opacity .2s ease, transform .2s ease, visibility 0s .2s;
+  scrollbar-width: none;
+}
+#striscia.aperta { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .2s ease, transform .2s ease; }
+#striscia button {
+  flex: none; width: 46px; height: 46px; padding: 0; border: 2px solid transparent; border-radius: 6px;
+  background: #ddd center/cover no-repeat; cursor: pointer;
+}
+#striscia button[aria-current="true"] { border-color: var(--rosa); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- ingresso ---------- */
+#ingresso {
+  position: fixed; inset: 0; z-index: 20; background: var(--inchiostro); color: var(--muro);
+  display: grid; place-items: center; text-align: center; padding: 24px;
+  transition: opacity .5s ease .25s, visibility 0s .75s;
+}
+#ingresso.via { opacity: 0; visibility: hidden; }
+#ingresso .porta {
+  width: 92px; height: 168px; margin: 0 auto 34px; position: relative;
+  border: 1px solid rgba(250,245,247,.16); border-bottom: 0;
+  background: linear-gradient(to bottom, #151313, #1b1818);
+}
+#ingresso .porta::after { /* luce sotto la porta */
+  content: ""; position: absolute; left: -24px; right: -24px; bottom: -14px; height: 16px;
+  background: radial-gradient(closest-side, rgba(255,236,214,.55), rgba(255,236,214,0));
+}
+#ingresso .porta::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,240,222,.75); }
+#ingresso.apre .porta { animation: porta .75s cubic-bezier(.5,0,.2,1) forwards; }
+@keyframes porta { to { transform: scale(9, 6); background: #fbf3ec; border-color: transparent; } }
+#ingresso h1 { margin: 0; font-weight: 300; font-size: clamp(30px, 6vw, 54px); letter-spacing: -.02em; font-stretch: 90%; }
+#ingresso h1 b { font-weight: 700; }
+#ingresso p { margin: .7em 0 0; color: var(--g1); font-size: 15px; }
+#entra {
+  margin-top: 30px; background: var(--muro); color: var(--inchiostro); border: 0; border-radius: 999px;
+  padding: .8em 2.1em; font-size: 16px; font-weight: 600; cursor: pointer; letter-spacing: .01em;
+  transition: background .2s, transform .2s;
+}
+#entra:hover { background: var(--rosa); color: #fff; }
+#entra:active { transform: scale(.97); }
+#ingresso .aiuto { font-size: 13px; color: var(--g2); margin-top: 22px; }
+#ingresso .bozza { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 16px; font-size: 12px; color: var(--g2); text-decoration: none; }
+#ingresso .bozza:hover { color: var(--muro); }
+
+@media (max-width: 600px) {
+  .freccia { width: 40px; height: 40px; margin-top: -20px; }
+  #prec { left: 8px; } #succ { right: 8px; }
+  .pill { font-size: 12px; padding: .5em .8em; }
+  #indicatore .tit { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #scena.entra #mondo { animation: none; }
+  #scena.entra #buio { animation: spegni .5s ease both; }
+  @keyframes spegni { from { opacity: 1; } to { opacity: 0; } }
+  #ingresso.apre .porta { animation: none; }
+}
+</style>
+</head>
+<body>
+<main id="scena" tabindex="-1" aria-label="Sala della galleria">
+  <div id="mondo">
+    <div id="pav3d" aria-hidden="true"><div id="pavimento"></div></div>
+    <div id="muro" aria-hidden="true"></div>
+    <div id="pav-luce" aria-hidden="true"></div>
+    <div id="sale"></div>
+    <div id="folla" aria-hidden="true"></div>
+    <div id="vignetta" aria-hidden="true"></div>
+  </div>
+  <div id="buio" aria-hidden="true"></div>
+</main>
+
+<div id="alto" class="ui">
+  <a class="pill" href="../">← Torna al sito</a>
+  <div class="destra">
+    <button id="btn-brusio" class="pill" type="button" aria-pressed="false" aria-label="Brusio di sala: spento"><span class="punto"></span>Brusio</button>
+    <button id="btn-sale" class="pill" type="button" aria-expanded="false" aria-controls="striscia" aria-label="Mostra tutte le sale">Sale</button>
+  </div>
+</div>
+<button id="prec" class="ui freccia" type="button" aria-label="Sala precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="succ" class="ui freccia" type="button" aria-label="Sala successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<nav id="striscia" class="ui" aria-label="Tutte le sale"></nav>
+<div id="basso" class="ui">
+  <span id="indicatore" class="pill"><b id="num">Sala 1 / 1</b><span class="tit" id="tit"></span></span>
+  <button id="btn-passaporto" class="pill" type="button">Passaporto dell’opera</button>
+</div>
+<p id="annuncio" class="sr" aria-live="polite"></p>
+
+<section id="ingresso" aria-labelledby="titolo-ingresso">
+  <a class="bozza" href="../">← Torna al sito</a>
+  <div>
+    <div class="porta" aria-hidden="true"></div>
+    <h1 id="titolo-ingresso"><b>Galleria</b> · Marco Bomben</h1>
+    <p id="sottotitolo">Le tele appese a misura reale, una sala per opera.</p>
+    <button id="entra" type="button" aria-label="Entra nella galleria">Entra</button>
+    <p class="aiuto">Frecce ← → o scorri per cambiare sala</p>
+  </div>
+</section>
+
+<script type="module" src="sala.js"></script>
+</body>
+</html>
